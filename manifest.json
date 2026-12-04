@@ -1,0 +1,24 @@
+{
+  "name": "TA2FLAK Private Studio | Bronx 10465",
+  "short_name": "TA2FLAK",
+  "description": "Private Tattoo & Body Piercing Studio in Throggs Neck / Bronx, NY (10465). Appointment booking, loyalty rewards, and giveaways.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%2309090b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='76' fill='none' stroke='%23ffffff' stroke-width='12'/%3E%3Ctext x='256' y='290' font-family='Arial Black, sans-serif' font-weight='900' font-size='112' fill='%23ffffff' text-anchor='middle' letter-spacing='-4'%3ETA2FLAK%3C/text%3E%3Ctext x='256' y='355' font-family='monospace' font-size='32' fill='%23a1a1aa' text-anchor='middle' letter-spacing='8'%3EBX 10465%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%2309090b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='76' fill='none' stroke='%23ffffff' stroke-width='12'/%3E%3Ctext x='256' y='290' font-family='Arial Black, sans-serif' font-weight='900' font-size='112' fill='%23ffffff' text-anchor='middle' letter-spacing='-4'%3ETA2FLAK%3C/text%3E%3Ctext x='256' y='355' font-family='monospace' font-size='32' fill='%23a1a1aa' text-anchor='middle' letter-spacing='8'%3EBX 10465%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
