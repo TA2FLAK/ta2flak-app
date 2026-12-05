@@ -1,45 +1,1075 @@
-<!-- 1. Add inside your Tattoo Booking Form (above the Time Slot grid) -->
-<div class="form-group">
-  <label for="tattoo-duration">Estimated Session Length / Tamaño de Sesión</label>
-  <select id="tattoo-duration" onchange="renderAvailableSlots()">
-    <option value="60">Small / Flash (1 Hour)</option>
-    <option value="120">Medium Piece (2 Hours)</option>
-    <option value="180">Large Piece (3 Hours)</option>
-    <option value="240">Half-Day Session (4 Hours)</option>
-    <option value="360">Big Custom Session (6 Hours)</option>
-    <option value="480">Full-Day Tap-Out (8 Hours)</option>
-  </select>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TA2FLAK" />
+  <title>TA2FLAK | Private Studio — Bronx 10465</title>
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
 
-<!-- Time Slot Container -->
-<div id="time-slots-grid" class="slots-grid"></div>
+    /* White Background + Black Double-Edged Swords & Russian Orthodox Crosses */
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #111111;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23000000' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round' opacity='0.14'%3E%3C!-- Double-Edged Sword (Top-Left, angled) --%3E%3Cg transform='translate(58,62) rotate(-28)'%3E%3Ccircle cx='0' cy='-44' r='3.5'/%3E%3Cpath d='M-2.2 -40 V-24 M2.2 -40 V-24'/%3E%3Cpath d='M-15 -24 Q0 -21 15 -24 L13 -20 Q0 -18 -13 -20 Z'/%3E%3Cpath d='M-5.5 -20 L-4.5 34 L0 48 L4.5 34 L5.5 -20 Z'/%3E%3Cline x1='0' y1='-18' x2='0' y2='34' stroke-width='1'/%3E%3C/g%3E%3C!-- Russian Orthodox Cross (Top-Right) --%3E%3Cg transform='translate(178,60)'%3E%3Cline x1='0' y1='-36' x2='0' y2='38'/%3E%3Cline x1='-10' y1='-22' x2='10' y2='-22'/%3E%3Cline x1='-22' y1='-8' x2='22' y2='-8'/%3E%3Cline x1='-11' y1='14' x2='11' y2='22'/%3E%3C/g%3E%3C!-- Russian Orthodox Cross (Bottom-Left) --%3E%3Cg transform='translate(60,180)'%3E%3Cline x1='0' y1='-36' x2='0' y2='38'/%3E%3Cline x1='-10' y1='-22' x2='10' y2='-22'/%3E%3Cline x1='-22' y1='-8' x2='22' y2='-8'/%3E%3Cline x1='-11' y1='14' x2='11' y2='22'/%3E%3C/g%3E%3C!-- Double-Edged Sword (Bottom-Right, opposite angle) --%3E%3Cg transform='translate(180,180) rotate(28)'%3E%3Ccircle cx='0' cy='-44' r='3.5'/%3E%3Cpath d='M-2.2 -40 V-24 M2.2 -40 V-24'/%3E%3Cpath d='M-15 -24 Q0 -21 15 -24 L13 -20 Q0 -18 -13 -20 Z'/%3E%3Cpath d='M-5.5 -20 L-4.5 34 L0 48 L4.5 34 L5.5 -20 Z'/%3E%3Cline x1='0' y1='-18' x2='0' y2='34' stroke-width='1'/%3E%3C/g%3E%3C!-- Subtle Fine-Line Sparkle Dots Between Motifs --%3E%3Cpath d='M120 26 V34 M116 30 H124' stroke-width='1.1'/%3E%3Cpath d='M120 116 V124 M116 120 H124' stroke-width='1.1'/%3E%3Cpath d='M120 206 V214 M116 210 H124' stroke-width='1.1'/%3E%3Ccircle cx='24' cy='120' r='1.3' fill='%23000000'/%3E%3Ccircle cx='216' cy='120' r='1.3' fill='%23000000'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 240px 240px;
+    }
 
-<!-- 2. Add inside your Admin / Artist Dashboard tab -->
-<div class="admin-card" style="margin-top: 16px; padding: 14px; border: 1px solid #333; border-radius: 10px;">
-  <h3 style="margin-top: 0;">Block Multi-Hour Session (Artist Lock)</h3>
-  <input type="date" id="admin-block-date" />
-  <select id="admin-block-start">
-    <option value="600">10:00 AM</option>
-    <option value="660">11:00 AM</option>
-    <option value="720">12:00 PM</option>
-    <option value="780">1:00 PM</option>
-    <option value="840">2:00 PM</option>
-    <option value="900">3:00 PM</option>
-    <option value="960">4:00 PM</option>
-    <option value="1020">5:00 PM</option>
-    <option value="1080">6:00 PM</option>
-    <option value="1140">7:00 PM (VIP)</option>
-    <option value="1200">8:00 PM (VIP)</option>
-    <option value="1260">9:00 PM (VIP)</option>
-  </select>
-  <select id="admin-block-hours">
-    <option value="120">2 Hours (+30m buffer)</option>
-    <option value="180">3 Hours (+30m buffer)</option>
-    <option value="240">4 Hours (+30m buffer)</option>
-    <option value="300">5 Hours (+30m buffer)</option>
-    <option value="360">6 Hours (+30m buffer)</option>
-    <option value="480">8 Hours (+30m buffer)</option>
-  </select>
-  <input type="text" id="admin-block-note" placeholder="Client name / Large sleeve session" />
-  <button type="button" onclick="adminBlockSession()">Lock Time Window</button>
-</div>
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .animate-pulse-slow { animation: pulseGlow 2.4s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center text-zinc-900">
+
+  <!-- Mobile App Shell -->
+  <div class="w-full max-w-md min-h-screen border-x border-zinc-200/80 flex flex-col relative pb-24">
+
+    <!-- Top Brand Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-zinc-200 px-4 py-3.5 flex items-center justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-black tracking-tighter text-zinc-950">TA2FLAK</span>
+          <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-zinc-950 text-white font-bold">10465 STUDIO</span>
+        </div>
+        <p class="text-[11px] text-zinc-600 mt-0.5 flex items-center gap-1.5 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-slow"></span>
+          <span data-en="Private Studio • Throggs Neck, Bronx" data-es="Estudio Privado • Throggs Neck, Bronx">Private Studio • Throggs Neck, Bronx</span>
+        </p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button id="global-lang-toggle" onclick="toggleAppLang()" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 border border-zinc-950 text-[10px] font-black text-zinc-950 uppercase tracking-wider shrink-0">
+          ESPAÑOL
+        </button>
+        <div class="text-right">
+          <div class="text-[10px] font-mono uppercase text-zinc-500" data-en="Loyalty" data-es="Puntos">Loyalty</div>
+          <div class="text-sm font-extrabold text-zinc-950 font-mono"><span id="headerPoints">150</span> PTS</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content Container -->
+    <main class="flex-1 px-4 pt-4 space-y-5 overflow-y-auto no-scrollbar">
+
+      <!-- ==================== TAB 1: BOOK ==================== -->
+      <section id="tab-book" class="space-y-4">
+        <!-- Privacy Notice Banner -->
+        <div class="p-3.5 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-zinc-100 border border-zinc-300 flex items-center justify-center shrink-0 text-sm">🔒</div>
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-950" data-en="Deposit-Gated Private Location" data-es="Ubicación Privada con Depósito">Deposit-Gated Private Location</h2>
+            <p class="text-xs text-zinc-600 mt-0.5 leading-relaxed" data-en="Exact Throggs Neck (10465) street address & entry code unlock automatically once your deposit clears." data-es="La dirección exacta en Throggs Neck (10465) y el código de entrada se desbloquean al confirmar tu depósito.">
+              Exact Throggs Neck (10465) street address &amp; entry code unlock automatically once your deposit clears.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Toggle -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/95 border border-zinc-300 shadow-sm">
+          <button onclick="setServiceCategory('tattoo')" id="cat-tattoo" class="py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-zinc-950 text-white transition" data-en="Tattoo Sessions" data-es="Sesiones de Tatuaje">
+            Tattoo Sessions
+          </button>
+          <button onclick="setServiceCategory('piercing')" id="cat-piercing" class="py-2 text-xs font-bold uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition" data-en="Body Piercing" data-es="Perforaciones">
+            Body Piercing
+          </button>
+        </div>
+
+        <!-- Tattoo Service Section (Shown when Tattoo Sessions is active) -->
+        <div id="tattooSection" class="space-y-3">
+          <!-- Sub-Tabs inside Tattoo Section: Standard Sessions vs AI Custom Quote -->
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-100/95 border border-zinc-300">
+            <button onclick="setTattooSubTab('sessions')" id="sub-sessions" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition" data-en="📋 Studio Sessions" data-es="📋 Sesiones">
+              📋 Studio Sessions
+            </button>
+            <button onclick="setTattooSubTab('quote')" id="sub-quote" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition" data-en="✨ Custom Idea & AI Quote" data-es="✨ Idea y Cotización IA">
+              ✨ Custom Idea &amp; AI Quote
+            </button>
+          </div>
+
+          <!-- Sub-View A: Standard Tattoo Sessions -->
+          <div id="tattooSessionsView" class="space-y-2.5">
+            <div id="serviceList" class="space-y-2.5"></div>
+            <div class="p-3 rounded-xl bg-white/90 border border-zinc-300 text-[11px] text-zinc-600 flex items-center justify-between">
+              <span data-en="Custom flash, fine-line lettering, Chicano script & realism" data-es="Diseños personalizados, línea fina, letras chicanas y realismo">Custom flash, fine-line lettering, Chicano script &amp; realism</span>
+              <span class="font-mono font-bold text-zinc-950 shrink-0 ml-2">18+ ID</span>
+            </div>
+          </div>
+
+          <!-- Sub-View B: Custom Tattoo Idea & AI Quote Assistant -->
+          <div id="tattooQuoteView" class="hidden p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="TA2FLAK AI STUDIO ESTIMATOR" data-es="COTIZADOR IA DEL ESTUDIO TA2FLAK">TA2FLAK AI STUDIO ESTIMATOR</span>
+                <h3 class="text-base font-black tracking-tight text-zinc-950" data-en="DESCRIBE YOUR TATTOO IDEA" data-es="DESCRIBE TU IDEA DE TATUAJE">DESCRIBE YOUR TATTOO IDEA</h3>
+                <p class="text-[11px] text-zinc-500" data-en="Get an instant price range, session time & deposit quote" data-es="Obtén precio estimado, duración y depósito al instante">Get an instant price range, session time &amp; deposit quote</p>
+              </div>
+              <span class="text-lg">🤖</span>
+            </div>
+
+            <!-- Idea Description Box -->
+            <div class="space-y-1">
+              <label class="text-[11px] font-bold uppercase tracking-wider text-zinc-800 block" data-en="1. Your Idea, Lettering, or Concept" data-es="1. Tu Idea, Letras o Concepto">1. Your Idea, Lettering, or Concept</label>
+              <textarea id="aiIdeaInput" rows="3" placeholder="e.g. Chicano script 'Bronx' with a fine-line rose and clock on my inner forearm..." class="w-full p-3 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 leading-relaxed focus:outline-none focus:border-zinc-950 select-text"></textarea>
+            </div>
+
+            <!-- Optional Reference Image Upload -->
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-50 border border-dashed border-zinc-400">
+              <div class="text-[11px] text-zinc-600 truncate">
+                <span class="font-bold text-zinc-900" data-en="Reference Photo:" data-es="Foto de Referencia:">Reference Photo:</span>
+                <span id="refFileName" data-en="Optional" data-es="Opcional">Optional</span>
+              </div>
+              <label class="px-2.5 py-1.5 rounded-lg bg-white border border-zinc-950 text-[10px] font-black uppercase text-zinc-950 cursor-pointer shrink-0">
+                <span data-en="+ Attach Photo" data-es="+ Subir Foto">+ Attach Photo</span>
+                <input type="file" id="aiRefPhoto" accept="image/*" onchange="handleRefPhoto(event)" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="space-y-1.5">
+              <label class="text-[11px] font-bold uppercase tracking-wider text-zinc-800 block" data-en="2. Approximate Size" data-es="2. Tamaño Aproximado">2. Approximate Size</label>
+              <div id="quoteSizeChips" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+
+            <!-- Placement Selector -->
+            <div class="space-y-1.5">
+              <label class="text-[11px] font-bold uppercase tracking-wider text-zinc-800 block" data-en="3. Body Placement" data-es="3. Zona del Cuerpo">3. Body Placement</label>
+              <div id="quotePlacementChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Style & Detail Selector -->
+            <div class="space-y-1.5">
+              <label class="text-[11px] font-bold uppercase tracking-wider text-zinc-800 block" data-en="4. Style & Shading" data-es="4. Estilo y Sombreado">4. Style &amp; Shading</label>
+              <div id="quoteStyleChips" class="grid grid-cols-2 gap-1.5"></div>
+            </div>
+
+            <!-- Generate AI Quote CTA -->
+            <button onclick="generateAiTattooQuote()" id="aiQuoteBtn" class="w-full py-3 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
+              <span>✨</span>
+              <span data-en="Get Instant AI Quote" data-es="Obtener Cotización IA">Get Instant AI Quote</span>
+            </button>
+
+            <!-- AI Assistant Quote Response Card -->
+            <div id="aiQuoteResultCard" class="hidden p-3.5 rounded-xl bg-zinc-950 text-white space-y-3 border border-zinc-800">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold" data-en="🤖 TA2FLAK AI ESTIMATE" data-es="🤖 COTIZACIÓN IA TA2FLAK">🤖 TA2FLAK AI ESTIMATE</span>
+                <span id="aiQuoteDuration" class="text-[11px] font-mono text-zinc-300">~2.5 Hrs</span>
+              </div>
+
+              <div class="flex items-baseline justify-between">
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-zinc-400" data-en="Estimated Total" data-es="Total Estimado">Estimated Total</div>
+                  <div id="aiQuoteRange" class="text-2xl font-black tracking-tight text-white font-mono">$220 – $280</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] font-mono uppercase text-zinc-400" data-en="Deposit to Lock" data-es="Depósito">Deposit to Lock</div>
+                  <div id="aiQuoteDeposit" class="text-lg font-extrabold text-emerald-400 font-mono">$50</div>
+                </div>
+              </div>
+
+              <p id="aiQuoteNotes" class="text-xs text-zinc-300 leading-relaxed bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800"></p>
+
+              <button onclick="applyAiQuoteToBooking()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-black uppercase tracking-wider hover:bg-emerald-400 transition" data-en="✓ Lock This AI Quote Into Booking" data-es="✓ Usar Esta Cotización para Reservar">
+                ✓ Lock This AI Quote Into Booking
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Bilingual Piercing Menu (Shown directly when Body Piercing tab is active) -->
+        <div id="piercingMenuCard" class="hidden p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="STERILE • TITANIUM INCLUDED" data-es="ESTÉRIL • TITANIO INCLUIDO">STERILE • TITANIUM INCLUDED</span>
+              <h3 class="text-base font-black tracking-tight text-zinc-950" data-en="PIERCING MENU" data-es="MENÚ DE PERFORACIONES">PIERCING MENU</h3>
+              <p class="text-[11px] text-zinc-500" data-en="Tap any option below to select for booking • 18+ ID" data-es="Toca una opción para reservar • ID 18+">Tap any option below to select for booking • 18+ ID</p>
+            </div>
+            <button id="ta2-lang-toggle" onclick="toggleAppLang()" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 border border-zinc-950 text-[11px] font-bold text-zinc-950 uppercase shrink-0">
+              ESPAÑOL
+            </button>
+          </div>
+
+          <!-- Mix & Match Promo (Tappable Deals) -->
+          <div class="p-3 rounded-xl bg-zinc-950 text-white space-y-2">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-zinc-300 text-center" data-en="MIX & MATCH SPECIAL (TAP TO SELECT)" data-es="ESPECIAL COMBINA (TOCA PARA ELEGIR)">MIX &amp; MATCH SPECIAL (TAP TO SELECT)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="selectPiercingItem('Mix & Match: 2 Piercings', 'Combina: 2 Perforaciones', '$65')" data-piercing-name="Mix & Match: 2 Piercings" class="piercing-opt py-2 px-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-bold text-white hover:border-white transition">
+                2 <span data-en="Piercings" data-es="Perforaciones">Piercings</span> — $65
+              </button>
+              <button onclick="selectPiercingItem('Mix & Match: 3 Piercings', 'Combina: 3 Perforaciones', '$90')" data-piercing-name="Mix & Match: 3 Piercings" class="piercing-opt py-2 px-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-bold text-white hover:border-white transition">
+                3 <span data-en="Piercings" data-es="Perforaciones">Piercings</span> — $90
+              </button>
+            </div>
+            <div class="text-[10px] text-zinc-400 text-center" data-en="*Excludes pairs (Lobes, Double Nostril, Nipples)" data-es="*No incluye pares (Lóbulos, Doble Fosa Nasal, Pezones)">*Excludes pairs (Lobes, Double Nostril, Nipples)</div>
+          </div>
+
+          <!-- Ear Piercings -->
+          <div class="space-y-1">
+            <h4 class="text-[11px] font-black uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1" data-en="EAR PIERCINGS" data-es="PERFORACIONES DE OREJA">EAR PIERCINGS</h4>
+            <div id="earPiercingRows" class="space-y-1"></div>
+          </div>
+
+          <!-- Nose & Body -->
+          <div class="space-y-1">
+            <h4 class="text-[11px] font-black uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1" data-en="NOSE & BODY" data-es="NARIZ Y CUERPO">NOSE &amp; BODY</h4>
+            <div id="bodyPiercingRows" class="space-y-1"></div>
+          </div>
+
+          <!-- Upgrades & Aftercare -->
+          <div class="space-y-1">
+            <h4 class="text-[11px] font-black uppercase tracking-wider text-zinc-950 border-b border-zinc-200 pb-1" data-en="UPGRADES & AFTERCARE" data-es="EXTRAS Y CUIDADO">UPGRADES &amp; AFTERCARE</h4>
+            <ul class="text-xs divide-y divide-zinc-100 text-zinc-700">
+              <li class="py-1.5 flex justify-between"><span data-en="Jewelry Upgrade (CZ, Opals, Gold/Black)" data-es="Joyería Especial (CZ, Ópalo, Oro/Negro)">Jewelry Upgrade (CZ, Opals, Gold/Black)</span><span class="font-mono font-bold text-zinc-950">+$15–$35</span></li>
+              <li class="py-1.5 flex justify-between"><span data-en="Downsize / Post Swap (4–8 wks)" data-es="Cambio de Poste (4–8 sem)">Downsize / Post Swap (4–8 wks)</span><span class="font-mono font-bold text-zinc-950">$15</span></li>
+              <li class="py-1.5 flex justify-between"><span data-en="Jewelry Change / Removal" data-es="Cambio o Retiro de Joyería">Jewelry Change / Removal</span><span class="font-mono font-bold text-zinc-950">$15</span></li>
+              <li class="py-1.5 flex justify-between"><span data-en="Sterile Saline Spray (4 oz)" data-es="Spray Salino Estéril (4 oz)">Sterile Saline Spray (4 oz)</span><span class="font-mono font-bold text-zinc-950">$10–$15</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Date & Time Picker -->
+        <div class="p-4 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-900" data-en="Select Date & Slot" data-es="Selecciona Fecha y Hora">Select Date &amp; Slot</span>
+            <span class="text-[11px] font-mono text-zinc-500" data-en="30m Sterile Buffer" data-es="30m Esterilización">30m Sterile Buffer</span>
+          </div>
+          <div id="datePills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="timeSlots" class="grid grid-cols-3 gap-2 pt-1"></div>
+        </div>
+
+        <!-- Studio Waiver Checklist -->
+        <div class="p-4 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-zinc-900 block" data-en="1-on-1 Studio Protocol" data-es="Protocolo del Estudio 1-a-1">1-on-1 Studio Protocol</span>
+          <label class="flex items-start gap-2.5 text-xs text-zinc-700 cursor-pointer">
+            <input type="checkbox" id="waiver1" class="mt-0.5 accent-zinc-950 rounded" />
+            <span data-en="I am 18+ with valid government photo ID." data-es="Tengo 18+ años con identificación oficial con foto.">I am 18+ with valid government photo ID.</span>
+          </label>
+          <label class="flex items-start gap-2.5 text-xs text-zinc-700 cursor-pointer">
+            <input type="checkbox" id="waiver2" class="mt-0.5 accent-zinc-950 rounded" />
+            <span data-en="Solo appointment only (no extra guests in private studio)." data-es="Cita individual solamente (sin acompañantes en el estudio privado).">Solo appointment only (no extra guests in private studio).</span>
+          </label>
+          <label class="flex items-start gap-2.5 text-xs text-zinc-700 cursor-pointer">
+            <input type="checkbox" id="waiver3" class="mt-0.5 accent-zinc-950 rounded" />
+            <span data-en="Deposit goes toward final total & is non-refundable under 48h notice." data-es="El depósito se abona al total y no es reembolsable con menos de 48h de aviso.">Deposit goes toward final total &amp; is non-refundable under 48h notice.</span>
+          </label>
+        </div>
+
+        <!-- Selected Summary + Checkout CTA -->
+        <div class="space-y-1.5">
+          <div id="selectedSummaryBar" class="text-[11px] font-mono text-center text-zinc-700 bg-white/90 border border-zinc-200 py-1.5 px-3 rounded-xl">
+            <span data-en="Selected:" data-es="Seleccionado:">Selected:</span> <strong id="selectedServiceLabel" class="text-zinc-950">Fine-Line / Chicano Script ($180+)</strong>
+          </div>
+          <button onclick="handleBookingCheckout()" class="w-full py-4 rounded-2xl bg-zinc-950 text-white font-black text-sm uppercase tracking-wider shadow-lg active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <span id="bookBtnLabel">Lock Slot &amp; Pay $50 Deposit</span>
+            <span>→</span>
+          </button>
+        </div>
+        <p class="text-[11px] text-center text-zinc-600 bg-white/80 py-1 px-3 rounded-full mx-auto w-fit">
+          <span data-en="Direct Square / Apple Pay checkout • Earns" data-es="Pago directo Square / Apple Pay • Gana">Direct Square / Apple Pay checkout • Earns</span> <span class="text-zinc-950 font-bold">+50 Loyalty PTS</span>
+        </p>
+      </section>
+
+      <!-- ==================== TAB 2: STUDIO PASS ==================== -->
+      <section id="tab-pass" class="hidden space-y-4">
+        <div class="p-5 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-widest text-zinc-600 font-bold" data-en="TA2FLAK ACCESS PASS" data-es="PASE DE ACCESO TA2FLAK">TA2FLAK ACCESS PASS</span>
+            <span id="passStatusBadge" class="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold">
+              DEPOSIT REQUIRED
+            </span>
+          </div>
+
+          <!-- Locked State -->
+          <div id="passLockedView" class="space-y-4">
+            <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
+              <div class="text-xs text-zinc-500 uppercase font-mono" data-en="Studio Zone" data-es="Zona del Estudio">Studio Zone</div>
+              <div class="text-base font-bold text-zinc-950">Throggs Neck / Bronx, NY 10465</div>
+              <div class="pt-2 border-t border-zinc-200">
+                <div class="text-[11px] text-zinc-500 uppercase font-mono" data-en="Exact Street & Entry Code" data-es="Calle Exacta y Código de Entrada">Exact Street &amp; Entry Code</div>
+                <div class="text-sm font-mono text-zinc-400 blur-sm select-none mt-0.5">525 Hollywood Ave, Studio Suite • Code #4650</div>
+              </div>
+            </div>
+            <p class="text-xs text-zinc-600 leading-relaxed" data-en="To protect private studio security and 1-on-1 sessions, your exact address and buzzer instructions reveal here immediately after your deposit clears." data-es="Para proteger la seguridad del estudio privado, la dirección exacta y el código se revelan aquí al confirmar tu depósito.">
+              To protect private studio security and 1-on-1 sessions, your exact address and buzzer instructions reveal here immediately after your deposit clears.
+            </p>
+            <button onclick="switchTab('book')" class="w-full py-3 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase tracking-wider" data-en="Book Session to Unlock Address" data-es="Reservar Sesión para Ver Dirección">
+              Book Session to Unlock Address
+            </button>
+          </div>
+
+          <!-- Unlocked State -->
+          <div id="passUnlockedView" class="hidden space-y-4">
+            <div class="p-4 rounded-xl bg-zinc-50 border-2 border-emerald-600 space-y-2.5">
+              <div class="flex justify-between items-start">
+                <div>
+                  <div class="text-[11px] text-emerald-700 font-mono uppercase font-bold" data-en="Confirmed Studio Address" data-es="Dirección Confirmada del Estudio">Confirmed Studio Address</div>
+                  <div class="text-base font-extrabold text-zinc-950 mt-0.5">525 Hollywood Ave (Private Studio)</div>
+                  <div class="text-xs text-zinc-600">Throggs Neck, Bronx, NY 10465</div>
+                </div>
+                <button onclick="copyText('525 Hollywood Ave, Bronx, NY 10465')" class="px-2.5 py-1.5 rounded-lg bg-zinc-950 text-[11px] font-mono text-white font-bold" data-en="Copy" data-es="Copiar">
+                  Copy
+                </button>
+              </div>
+              <div class="pt-2.5 border-t border-zinc-200 grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <span class="text-zinc-500 block text-[10px] font-mono uppercase" data-en="Session" data-es="Sesión">Session</span>
+                  <span id="passSessionInfo" class="font-bold text-zinc-950">Fine-Line / Script</span>
+                </div>
+                <div>
+                  <span class="text-zinc-500 block text-[10px] font-mono uppercase" data-en="Entry Check-In" data-es="Entrada">Entry Check-In</span>
+                  <span class="font-mono font-bold text-emerald-700" data-en="Text @ Arrival" data-es="Mensaje al Llegar">Text @ Arrival</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sterile Prep & Aftercare Checklist -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-zinc-900" data-en="Session Prep & Aftercare" data-es="Preparación y Cuidado Posterior">Session Prep &amp; Aftercare</div>
+              <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-700 space-y-1.5">
+                <div data-en="• Eat a full meal & hydrate 90 mins before arrival." data-es="• Come bien e hidrátate 90 minutos antes de tu cita.">• Eat a full meal &amp; hydrate 90 mins before arrival.</div>
+                <div data-en="• Arrive right on time (not early) for station sanitation." data-es="• Llega puntual (no antes) para la desinfección de la estación.">• Arrive right on time (not early) for station sanitation.</div>
+                <div data-en="• Leave SecondSkin wrap on for 24–48 hrs; wash with unscented soap." data-es="• Deja el parche SecondSkin 24–48 hrs; lava con jabón neutro sin olor.">• Leave SecondSkin wrap on for 24–48 hrs; wash with unscented soap.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: REWARDS ==================== -->
+      <section id="tab-rewards" class="hidden space-y-4">
+        <!-- Points Card -->
+        <div class="p-5 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-mono uppercase text-zinc-600 font-bold" data-en="TA2FLAK LOYALTY" data-es="LEALTAD TA2FLAK">TA2FLAK LOYALTY</span>
+            <span id="tierBadge" class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-zinc-950 text-white font-bold">
+              10465 INSIDER
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="rewardsPointsBig" class="text-4xl font-black tracking-tight text-zinc-950 font-mono">150</span>
+            <span class="text-xs font-mono text-zinc-600 uppercase font-bold" data-en="Points Available" data-es="Puntos Disponibles">Points Available</span>
+          </div>
+          <div class="w-full bg-zinc-200 h-2 rounded-full overflow-hidden">
+            <div id="tierProgressBar" class="bg-zinc-950 h-full transition-all duration-300" style="width: 30%;"></div>
+          </div>
+          <p id="tierNextText" class="text-[11px] text-zinc-600">350 pts until VIP Priority Weekend Access (500 pts)</p>
+        </div>
+
+        <!-- Redeemable Perks -->
+        <div class="space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950 bg-white/80 px-2 py-1 rounded w-fit" data-en="Redeem Studio Perks" data-es="Canjear Beneficios del Estudio">Redeem Studio Perks</h3>
+          <div id="perksList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Referral Card -->
+        <div class="p-4 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-950" data-en="Refer a Client (+100 PTS)" data-es="Refiere un Cliente (+100 PTS)">Refer a Client (+100 PTS)</span>
+            <span class="text-[10px] font-mono text-emerald-700 font-bold" data-en="BOTH EARN" data-es="AMBOS GANAN">BOTH EARN</span>
+          </div>
+          <p class="text-xs text-zinc-600" data-en="Share your private studio referral code. When a friend books & completes a session, you both get 100 PTS." data-es="Comparte tu código de referido. Cuando un amigo reserve y complete su sesión, ambos reciben 100 PTS.">Share your private studio referral code. When a friend books &amp; completes a session, you both get 100 PTS.</p>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 px-3 py-2.5 rounded-xl bg-zinc-100 border border-zinc-300 font-mono text-xs text-zinc-950 font-bold">
+              FLAK-BX10465
+            </div>
+            <button onclick="copyText('FLAK-BX10465')" class="px-4 py-2.5 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase" data-en="Copy" data-es="Copiar">
+              Copy
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: GIVEAWAYS ==================== -->
+      <section id="tab-giveaways" class="hidden space-y-4">
+        <!-- Monthly Raffle -->
+        <div class="p-5 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold" data-en="LIVE RAFFLE" data-es="RIFA EN VIVO">LIVE RAFFLE</span>
+            <span class="text-xs font-mono text-zinc-600"><span data-en="Your Entries:" data-es="Tus Entradas:">Your Entries:</span> <strong id="raffleEntries" class="text-zinc-950">1</strong></span>
+          </div>
+          <div>
+            <h2 class="text-lg font-black tracking-tight text-zinc-950" data-en="Free Palm-Size Tattoo or Double Piercing" data-es="Tatuaje Tamaño Palma o Doble Perforación Gratis">Free Palm-Size Tattoo or Double Piercing</h2>
+            <p class="text-xs text-zinc-600 mt-1" data-en="Exclusive giveaway for @ta2flak private studio clients in the Bronx. Winner drawn live on IG." data-es="Sorteo exclusivo para clientes de @ta2flak en el Bronx. Ganador anunciado en vivo por IG.">Exclusive giveaway for @ta2flak private studio clients in the Bronx. Winner drawn live on IG.</p>
+          </div>
+          <div id="raffleTasks" class="space-y-2 pt-1"></div>
+        </div>
+
+        <!-- Roll the Dice Flash Promo -->
+        <div class="p-5 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-zinc-950" data-en="🎲 Roll The Dice Flash Deal" data-es="🎲 Tira los Dados Oferta Flash">🎲 Roll The Dice Flash Deal</span>
+            <span class="text-[11px] font-mono text-zinc-500" data-en="$60 Roll • +$10 Re-Roll" data-es="$60 Tirada • +$10 Re-Tirar">$60 Roll • +$10 Re-Roll</span>
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed" data-en="Roll for a random flash tattoo or piercing bundle deal. Lock in your rolled promo code for your next 10465 session." data-es="Tira los dados por una oferta sorpresa en tatuaje flash o combo de perforaciones.">
+            Roll for a random flash tattoo or piercing bundle deal. Lock in your rolled promo code for your next 10465 session.
+          </p>
+          <div id="diceResultBox" class="p-3.5 rounded-xl bg-zinc-100 border border-zinc-300 text-center">
+            <span id="diceResultText" class="text-xs font-mono text-zinc-600" data-en="Tap below to roll your studio deal" data-es="Toca abajo para tirar por tu oferta">Tap below to roll your studio deal</span>
+          </div>
+          <button onclick="rollStudioDice()" id="diceBtn" class="w-full py-3 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase tracking-wider" data-en="Roll Flash Deal ($60)" data-es="Tirar Oferta Flash ($60)">
+            Roll Flash Deal ($60)
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-zinc-200 px-2 py-2 grid grid-cols-4 gap-1 z-40">
+      <button onclick="switchTab('book')" id="nav-book" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-white bg-zinc-950">
+        <span class="text-base">📅</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5" data-en="Book" data-es="Reservar">Book</span>
+      </button>
+      <button onclick="switchTab('pass')" id="nav-pass" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-zinc-500">
+        <span class="text-base">🔑</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5" data-en="Pass" data-es="Pase">Pass</span>
+      </button>
+      <button onclick="switchTab('rewards')" id="nav-rewards" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-zinc-500">
+        <span class="text-base">⭐</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5" data-en="Rewards" data-es="Puntos">Rewards</span>
+      </button>
+      <button onclick="switchTab('giveaways')" id="nav-giveaways" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-zinc-500">
+        <span class="text-base">🎲</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5" data-en="Promos" data-es="Ofertas">Promos</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-950 text-white text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
+      Notification
+    </div>
+  </div>
+
+  <script>
+    const SQUARE_BOOKING_URL = "";
+
+    const defaultState = {
+      points: 150,
+      depositPaid: false,
+      selectedCategory: 'tattoo',
+      tattooSubTab: 'sessions',
+      selectedServiceIdx: 0,
+      aiQuoteSummary: '',
+      aiQuotePriceRange: '',
+      aiQuoteDepositAmt: 50,
+      selectedPiercingName: 'Ear Lobes (Pair)',
+      selectedPiercingNameEs: 'Lóbulos (Par)',
+      selectedPiercingPrice: '$45',
+      selectedDate: 'Fri, Dec 11',
+      selectedTime: '2:00 PM',
+      bookedServiceName: 'Fine-Line / Chicano Script',
+      raffleEntries: 1,
+      completedTasks: [],
+      diceRolls: 0,
+      redeemedCodes: [],
+      lang: 'en'
+    };
+
+    const slots = [
+      '10:00 AM',
+      '11:00 AM',
+      '12:00 PM',
+      '1:00 PM',
+      '2:00 PM',
+      '3:00 PM',
+      '4:00 PM',
+      '5:00 PM',
+      '6:00 PM',
+      '7:00 PM (VIP)',
+      '8:00 PM',
+      '9:00 PM',
+      '10:00 PM'
+    ];
+
+    let state = JSON.parse(localStorage.getItem('ta2flak_state')) || defaultState;
+    if (!state.lang) state.lang = 'en';
+    if (!state.tattooSubTab || state.tattooSubTab === 'builder') state.tattooSubTab = 'sessions';
+    if (!slots.includes(state.selectedTime)) state.selectedTime = '2:00 PM';
+    if (!state.selectedPiercingName) {
+      state.selectedPiercingName = 'Ear Lobes (Pair)';
+      state.selectedPiercingNameEs = 'Lóbulos (Par)';
+      state.selectedPiercingPrice = '$45';
+    }
+
+    const tattooServices = [
+      {
+        en: 'Fine-Line / Chicano Script',
+        es: 'Línea Fina / Letras Chicanas',
+        durEn: '2 Hrs',
+        durEs: '2 Horas',
+        deposit: 50,
+        total: '$180+'
+      },
+      {
+        en: 'Black & Grey Custom Piece',
+        es: 'Pieza Personalizada Blanco y Negro',
+        durEn: '3 Hrs',
+        durEs: '3 Horas',
+        deposit: 75,
+        total: '$300+'
+      },
+      {
+        en: 'Half-Day Realism / Portrait',
+        es: 'Medio Día Realismo / Retrato',
+        durEn: '5 Hrs',
+        durEs: '5 Horas',
+        deposit: 100,
+        total: '$550'
+      }
+    ];
+
+    const earPiercings = [
+      { en: 'Ear Lobes (Single)', es: 'Lóbulos (Individual)', price: '$25' },
+      { en: 'Ear Lobes (Pair)', es: 'Lóbulos (Par)', price: '$45', badgeEn: 'Save $5', badgeEs: 'Ahorra $5' },
+      { en: 'Upper Lobe / Stacked (Each)', es: 'Lóbulo Superior (c/u)', price: '$25' },
+      { en: 'Helix / Outer Rim', es: 'Hélix / Borde Exterior', price: '$35' },
+      { en: 'Forward Helix', es: 'Hélix Frontal', price: '$40' },
+      { en: 'Flat / Scapha', es: 'Cartílago Plano (Flat)', price: '$40' },
+      { en: 'Conch', es: 'Concha (Conch)', price: '$40' },
+      { en: 'Tragus', es: 'Trago (Tragus)', price: '$40' },
+      { en: 'Rook', es: 'Rook', price: '$45' },
+      { en: 'Daith', es: 'Daith', price: '$45' },
+      { en: 'Anti-Tragus', es: 'Antitrago (Anti-Tragus)', price: '$50' },
+      { en: 'Snug', es: 'Snug', price: '$50' }
+    ];
+
+    const bodyPiercings = [
+      { en: 'Nostril (Single)', es: 'Fosa Nasal (Individual)', price: '$30' },
+      { en: 'Double Nostril (Same Session)', es: 'Doble Fosa Nasal (Misma Sesión)', price: '$50', badgeEn: 'Save $10', badgeEs: 'Ahorra $10' },
+      { en: 'Navel (Belly Button)', es: 'Ombligo (Navel)', price: '$45' },
+      { en: 'Nipple (Single)', es: 'Pezón (Individual)', price: '$50' },
+      { en: 'Nipple (Pair)', es: 'Pezón (Par)', price: '$90', badgeEn: 'Save $10', badgeEs: 'Ahorra $10' }
+    ];
+
+    const dates = ['Fri, Dec 11', 'Sat, Dec 12', 'Sun, Dec 13', 'Tue, Dec 15', 'Thu, Dec 17'];
+
+    const perks = [
+      { id: 'p1', en: 'Free Basic Piercing or Numbing Add-On', es: 'Perforación Básica o Crema Anestésica Gratis', cost: 100, code: 'FLAK-100PERK' },
+      { id: 'p2', en: '$50 Off Any Palm-Sized Tattoo Session', es: '$50 de Descuento en Tatuaje Tamaño Palma', cost: 250, code: 'FLAK-50OFF' },
+      { id: 'p3', en: '$150 Off Half-Day + VIP Weekend Slot', es: '$150 de Descuento Medio Día + Horario VIP', cost: 500, code: 'FLAK-VIP150' }
+    ];
+
+    const tasks = [
+      { id: 't1', en: 'Follow @ta2flak on Instagram', es: 'Seguir a @ta2flak en Instagram', bonus: 2 },
+      { id: 't2', en: 'Share Private Studio Flyer to IG Story', es: 'Compartir Flyer del Estudio en Historia de IG', bonus: 3 },
+      { id: 't3', en: 'Tag 2 Friends in Bronx / NYC', es: 'Etiquetar 2 Amigos en Bronx / NYC', bonus: 2 }
+    ];
+
+    const diceDeals = [
+      '2x Small Fine-Line Tattoos for $120 (Code: DICE-2X120)',
+      'Free Nostril or Lobe Piercing w/ Any Tattoo (Code: DICE-PIERCE)',
+      '$75 Off Any Custom Script Piece (Code: DICE-SCRIPT75)',
+      'VIP After-Hours Slot + $50 Off Session (Code: DICE-VIP50)'
+    ];
+
+    // =========================================================================
+    // AI TATTOO QUOTE ESTIMATOR LOGIC
+    // =========================================================================
+    const quoteSizes = [
+      { id: 'micro', en: 'Tiny / Micro (1–2")', es: 'Mini / Micro (1–2")', min: 100, max: 140, hrs: '1 Hr', dep: 50 },
+      { id: 'palm', en: 'Palm-Sized (3–4")', es: 'Tamaño Palma (3–4")', min: 180, max: 240, hrs: '2 Hrs', dep: 50 },
+      { id: 'hand', en: 'Hand-Sized (5–7")', es: 'Tamaño Mano (5–7")', min: 280, max: 380, hrs: '3–3.5 Hrs', dep: 75 },
+      { id: 'half', en: 'Half-Sleeve / Large', es: 'Media Manga / Grande', min: 500, max: 650, hrs: '5 Hrs', dep: 100 }
+    ];
+
+    const quotePlacements = [
+      { id: 'forearm', en: 'Forearm / Wrist', es: 'Antebrazo / Muñeca', mult: 1.0 },
+      { id: 'shoulder', en: 'Upper Arm / Shoulder', es: 'Hombro / Brazo', mult: 1.0 },
+      { id: 'leg', en: 'Calf / Thigh', es: 'Pantorrilla / Muslo', mult: 1.05 },
+      { id: 'ribs', en: 'Chest / Ribs / Sternum', es: 'Pecho / Costillas', mult: 1.15 },
+      { id: 'neck', en: 'Hand / Neck', es: 'Mano / Cuello', mult: 1.15 }
+    ];
+
+    const quoteStyles = [
+      { id: 'fineline', en: 'Fine-Line / Script', es: 'Línea Fina / Letras', mult: 1.0 },
+      { id: 'trad', en: 'American Traditional', es: 'Tradicional Americano', mult: 1.05 },
+      { id: 'bg', en: 'Black & Grey Shading', es: 'Sombreado Blanco y Negro', mult: 1.15 },
+      { id: 'realism', en: 'Portrait / Realism / Color', es: 'Retrato / Realismo / Color', mult: 1.25 }
+    ];
+
+    let quoteSelection = {
+      size: 'palm',
+      placement: 'forearm',
+      style: 'fineline',
+      hasRefPhoto: false
+    };
+
+    function setTattooSubTab(sub) {
+      state.tattooSubTab = sub;
+      saveState();
+    }
+
+    function setQuoteOption(field, id) {
+      quoteSelection[field] = id;
+      renderQuoteChips();
+    }
+
+    function handleRefPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      const label = document.getElementById('refFileName');
+      if (file) {
+        quoteSelection.hasRefPhoto = true;
+        label.textContent = file.name;
+      } else {
+        quoteSelection.hasRefPhoto = false;
+        label.textContent = state.lang === 'es' ? 'Opcional' : 'Optional';
+      }
+    }
+
+    function renderQuoteChips() {
+      const lang = state.lang || 'en';
+      const sContainer = document.getElementById('quoteSizeChips');
+      const pContainer = document.getElementById('quotePlacementChips');
+      const stContainer = document.getElementById('quoteStyleChips');
+      if (!sContainer || !pContainer || !stContainer) return;
+
+      sContainer.innerHTML = quoteSizes.map(item => {
+        const active = quoteSelection.size === item.id;
+        return `<button onclick="setQuoteOption('size', '${item.id}')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold border text-left transition ${
+          active ? 'bg-zinc-950 text-white border-zinc-950' : 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-zinc-950'
+        }">${item[lang]}</button>`;
+      }).join('');
+
+      pContainer.innerHTML = quotePlacements.map(item => {
+        const active = quoteSelection.placement === item.id;
+        return `<button onclick="setQuoteOption('placement', '${item.id}')" class="py-1.5 px-2.5 rounded-lg text-[11px] font-bold border transition ${
+          active ? 'bg-zinc-950 text-white border-zinc-950' : 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-zinc-950'
+        }">${item[lang]}</button>`;
+      }).join('');
+
+      stContainer.innerHTML = quoteStyles.map(item => {
+        const active = quoteSelection.style === item.id;
+        return `<button onclick="setQuoteOption('style', '${item.id}')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold border text-left transition ${
+          active ? 'bg-zinc-950 text-white border-zinc-950' : 'bg-zinc-50 text-zinc-800 border-zinc-300 hover:border-zinc-950'
+        }">${item[lang]}</button>`;
+      }).join('');
+    }
+
+    function generateAiTattooQuote() {
+      const lang = state.lang || 'en';
+      const ideaRaw = (document.getElementById('aiIdeaInput').value || '').trim();
+      if (!ideaRaw) {
+        showToast(lang === 'es' ? 'Describe tu idea de tatuaje primero' : 'Describe your tattoo idea first');
+        return;
+      }
+
+      const sizeObj = quoteSizes.find(s => s.id === quoteSelection.size);
+      const placeObj = quotePlacements.find(p => p.id === quoteSelection.placement);
+      const styleObj = quoteStyles.find(st => st.id === quoteSelection.style);
+
+      const lower = ideaRaw.toLowerCase();
+      let keywordMult = 1.0;
+      let extraNoteEn = '';
+      let extraNoteEs = '';
+
+      if (lower.includes('cover') || lower.includes('coverup') || lower.includes('tapar')) {
+        keywordMult += 0.15;
+        extraNoteEn = ' Includes custom stencil layering for clean cover-up coverage.';
+        extraNoteEs = ' Incluye diseño de plantilla por capas para cubrir bien el tatuaje anterior.';
+      } else if (lower.includes('portrait') || lower.includes('retrato') || lower.includes('face') || lower.includes('rostro')) {
+        keywordMult += 0.15;
+        extraNoteEn = ' High-detail reference mapping included before stencil placement.';
+        extraNoteEs = ' Incluye mapeo de alta precisión antes de colocar la plantilla.';
+      } else if (lower.includes('script') || lower.includes('lettering') || lower.includes('name') || lower.includes('nombre') || lower.includes('letras')) {
+        extraNoteEn = ' Custom hand-drawn lettering tailored to follow your natural muscle flow.';
+        extraNoteEs = ' Letras dibujadas a mano adaptadas al flujo natural de tu cuerpo.';
+      } else {
+        extraNoteEn = ' Includes custom stencil sizing & sterile single-use setup at 10465.';
+        extraNoteEs = ' Incluye ajuste de plantilla a medida y material estéril desechable en 10465.';
+      }
+
+      if (quoteSelection.hasRefPhoto) {
+        extraNoteEn += ' Reference photo noted for stencil prep.';
+        extraNoteEs += ' Foto de referencia registrada para preparar tu plantilla.';
+      }
+
+      const rawMin = sizeObj.min * placeObj.mult * styleObj.mult * keywordMult;
+      const rawMax = sizeObj.max * placeObj.mult * styleObj.mult * keywordMult;
+      const estMin = Math.round(rawMin / 10) * 10;
+      const estMax = Math.round(rawMax / 10) * 10;
+      const priceRange = `$${estMin} – $${estMax}`;
+
+      document.getElementById('aiQuoteRange').textContent = priceRange;
+      document.getElementById('aiQuoteDeposit').textContent = `$${sizeObj.dep}`;
+      document.getElementById('aiQuoteDuration').textContent = `~${sizeObj.hrs}`;
+
+      const noteText = lang === 'es'
+        ? `Para "${ideaRaw.slice(0, 65)}${ideaRaw.length > 65 ? '...' : ''}" (${sizeObj.es}, ${placeObj.es}, ${styleObj.es}): calculamos aprox. ${sizeObj.hrs}.${extraNoteEs}`
+        : `For "${ideaRaw.slice(0, 65)}${ideaRaw.length > 65 ? '...' : ''}" (${sizeObj.en}, ${placeObj.en}, ${styleObj.en}): estimated ~${sizeObj.hrs} session.${extraNoteEn}`;
+
+      document.getElementById('aiQuoteNotes').textContent = noteText;
+      document.getElementById('aiQuoteResultCard').classList.remove('hidden');
+
+      state.aiQuoteSummary = `AI Quote: ${ideaRaw.slice(0, 42)}${ideaRaw.length > 42 ? '...' : ''} (${placeObj[lang]})`;
+      state.aiQuotePriceRange = priceRange;
+      state.aiQuoteDepositAmt = sizeObj.dep;
+      showToast(lang === 'es' ? '¡Cotización IA lista!' : 'AI Quote generated!');
+    }
+
+    function applyAiQuoteToBooking() {
+      const lang = state.lang || 'en';
+      if (!state.aiQuoteSummary) return;
+      state.selectedServiceIdx = -1;
+      saveState();
+      showToast(lang === 'es' ? '¡Cotización aplicada a tu cita!' : 'AI Quote locked into booking!');
+    }
+
+    // =========================================================================
+    // APP STATE & NAVIGATION HANDLERS
+    // =========================================================================
+    function saveState() {
+      localStorage.setItem('ta2flak_state', JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2600);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      showToast((state.lang === 'es' ? 'Copiado: ' : 'Copied: ') + txt);
+    }
+
+    function toggleAppLang() {
+      state.lang = state.lang === 'es' ? 'en' : 'es';
+      saveState();
+    }
+
+    function switchTab(tabName) {
+      ['book', 'pass', 'rewards', 'giveaways'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        const nav = document.getElementById('nav-' + t);
+        if (t === tabName) {
+          nav.classList.add('text-white', 'bg-zinc-950');
+          nav.classList.remove('text-zinc-500');
+        } else {
+          nav.classList.remove('text-white', 'bg-zinc-950');
+          nav.classList.add('text-zinc-500');
+        }
+      });
+    }
+
+    function setServiceCategory(cat) {
+      state.selectedCategory = cat;
+      saveState();
+    }
+
+    function selectService(idx) {
+      state.selectedServiceIdx = idx;
+      saveState();
+    }
+
+    function selectPiercingItem(nameEn, nameEs, price) {
+      state.selectedPiercingName = nameEn;
+      state.selectedPiercingNameEs = nameEs;
+      state.selectedPiercingPrice = price;
+      saveState();
+      const label = state.lang === 'es' ? nameEs : nameEn;
+      showToast(`${state.lang === 'es' ? 'Seleccionado' : 'Selected'}: ${label} (${price})`);
+    }
+
+    function selectDate(d) {
+      state.selectedDate = d;
+      saveState();
+    }
+
+    function selectTime(t) {
+      state.selectedTime = t;
+      saveState();
+    }
+
+    function handleBookingCheckout() {
+      const lang = state.lang || 'en';
+      const w1 = document.getElementById('waiver1').checked;
+      const w2 = document.getElementById('waiver2').checked;
+      const w3 = document.getElementById('waiver3').checked;
+      if (!w1 || !w2 || !w3) {
+        showToast(lang === 'es' ? 'Marca las 3 casillas del protocolo primero' : 'Please check all 3 studio protocol boxes first');
+        return;
+      }
+
+      if (state.selectedCategory === 'tattoo') {
+        if (state.selectedServiceIdx === -1 && state.aiQuoteSummary) {
+          state.bookedServiceName = `${state.aiQuoteSummary} [${state.aiQuotePriceRange}] (${state.selectedDate} • ${state.selectedTime})`;
+        } else {
+          const idx = Math.max(0, state.selectedServiceIdx);
+          const svc = tattooServices[idx];
+          state.bookedServiceName = `${svc[lang]} (${state.selectedDate} • ${state.selectedTime})`;
+        }
+      } else {
+        const pName = lang === 'es' ? (state.selectedPiercingNameEs || state.selectedPiercingName) : state.selectedPiercingName;
+        state.bookedServiceName = `${lang === 'es' ? 'Perforación' : 'Piercing'}: ${pName} (${state.selectedDate} • ${state.selectedTime})`;
+      }
+
+      if (SQUARE_BOOKING_URL && SQUARE_BOOKING_URL.startsWith('http')) {
+        window.open(SQUARE_BOOKING_URL, '_blank');
+        return;
+      }
+
+      state.depositPaid = true;
+      state.points += 50;
+      saveState();
+      showToast(lang === 'es' ? '¡Depósito Pagado! Dirección 10465 Desbloqueada +50 PTS' : 'Deposit Paid! 10465 Address Unlocked +50 PTS');
+      switchTab('pass');
+    }
+
+    function redeemPerk(idx) {
+      const lang = state.lang || 'en';
+      const perk = perks[idx];
+      if (state.points < perk.cost) {
+        showToast(lang === 'es' ? `Faltan ${perk.cost - state.points} PTS` : `Need ${perk.cost - state.points} more PTS`);
+        return;
+      }
+      state.points -= perk.cost;
+      state.redeemedCodes.push(perk.code);
+      saveState();
+      copyText(perk.code);
+      showToast(lang === 'es' ? `¡Canjeado! Código ${perk.code} copiado` : `Redeemed! Code ${perk.code} copied`);
+    }
+
+    function toggleTask(taskId, bonus) {
+      if (state.completedTasks.includes(taskId)) return;
+      state.completedTasks.push(taskId);
+      state.raffleEntries += bonus;
+      saveState();
+      showToast(state.lang === 'es' ? `+${bonus} Entradas Añadidas!` : `+${bonus} Giveaway Entries Added!`);
+    }
+
+    function rollStudioDice() {
+      const lang = state.lang || 'en';
+      state.diceRolls += 1;
+      const deal = diceDeals[Math.floor(Math.random() * diceDeals.length)];
+      document.getElementById('diceResultText').textContent = deal;
+      document.getElementById('diceResultText').className = 'text-xs font-mono font-bold text-emerald-700';
+      document.getElementById('diceBtn').textContent = lang === 'es' ? 'Volver a Tirar (+$10)' : 'Re-Roll Deal (+$10)';
+      showToast(lang === 'es' ? '¡Oferta Flash Ganada!' : 'Flash Deal Rolled!');
+    }
+
+    function renderPiercingRows(items, containerId) {
+      const lang = state.lang || 'en';
+      document.getElementById(containerId).innerHTML = items
+        .map(item => {
+          const isSelected = state.selectedPiercingName === item.en;
+          const badge = lang === 'es' ? item.badgeEs : item.badgeEn;
+          return `
+            <button onclick="selectPiercingItem('${item.en.replace(/'/g, "\\'")}', '${item.es.replace(/'/g, "\\'")}', '${item.price}')" class="w-full py-2 px-2.5 rounded-lg flex items-center justify-between text-xs transition ${
+              isSelected
+                ? 'bg-zinc-950 text-white font-bold shadow-sm'
+                : 'bg-zinc-50 hover:bg-zinc-100 text-zinc-900 border border-zinc-200/80'
+            }">
+              <span class="text-left">${item[lang]}</span>
+              <span class="font-mono font-bold shrink-0 ml-2 flex items-center gap-1.5">
+                ${badge ? `<span class="text-[10px] px-1.5 py-0.5 rounded ${isSelected ? 'bg-emerald-500 text-zinc-950' : 'bg-emerald-100 text-emerald-800'}">${badge}</span>` : ''}
+                <span>${item.price}</span>
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function renderAll() {
+      const lang = state.lang || 'en';
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+
+      const ideaBox = document.getElementById('aiIdeaInput');
+      if (ideaBox) {
+        ideaBox.placeholder = lang === 'es'
+          ? 'ej. Letras chicanas "Bronx" con una rosa en línea fina y reloj en mi antebrazo...'
+          : 'e.g. Chicano script "Bronx" with a fine-line rose and clock on my inner forearm...';
+      }
+
+      const toggleLabel = lang === 'es' ? 'ENGLISH' : 'ESPAÑOL';
+      document.getElementById('global-lang-toggle').textContent = toggleLabel;
+      document.getElementById('ta2-lang-toggle').textContent = toggleLabel;
+
+      document.getElementById('headerPoints').textContent = state.points;
+      document.getElementById('rewardsPointsBig').textContent = state.points;
+
+      const pct = Math.min(100, Math.round((state.points / 500) * 100));
+      document.getElementById('tierProgressBar').style.width = pct + '%';
+      document.getElementById('tierNextText').textContent =
+        state.points >= 500
+          ? (lang === 'es' ? 'Estado VIP Activo: Acceso Prioritario de Fin de Semana' : 'VIP Status Active: Priority Weekend Booking Unlocked')
+          : (lang === 'es'
+              ? `Faltan ${500 - state.points} pts para Acceso Prioritario VIP (500 pts)`
+              : `${500 - state.points} pts until VIP Priority Weekend Access (500 pts)`);
+
+      const isTattoo = state.selectedCategory === 'tattoo';
+      document.getElementById('cat-tattoo').className = isTattoo
+        ? 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-zinc-950 text-white transition'
+        : 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+      document.getElementById('cat-piercing').className = !isTattoo
+        ? 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-zinc-950 text-white transition'
+        : 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+
+      document.getElementById('tattooSection').classList.toggle('hidden', !isTattoo);
+      document.getElementById('piercingMenuCard').classList.toggle('hidden', isTattoo);
+
+      if (isTattoo) {
+        const isQuoteTab = state.tattooSubTab === 'quote';
+        document.getElementById('sub-sessions').className = !isQuoteTab
+          ? 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition'
+          : 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+        document.getElementById('sub-quote').className = isQuoteTab
+          ? 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition'
+          : 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+
+        document.getElementById('tattooSessionsView').classList.toggle('hidden', isQuoteTab);
+        document.getElementById('tattooQuoteView').classList.toggle('hidden', !isQuoteTab);
+        renderQuoteChips();
+
+        document.getElementById('serviceList').innerHTML = tattooServices
+          .map((s, i) => {
+            const active = i === state.selectedServiceIdx;
+            const dur = lang === 'es' ? s.durEs : s.durEn;
+            return `
+              <div onclick="selectService(${i})" class="p-3.5 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between shadow-sm ${
+                active ? 'bg-white border-zinc-950' : 'bg-white/90 border-zinc-200 hover:border-zinc-400'
+              }">
+                <div>
+                  <div class="text-sm font-bold text-zinc-950">${s[lang]}</div>
+                  <div class="text-xs text-zinc-500 mt-0.5">${dur} • Est. ${s.total}</div>
+                </div>
+                <div class="text-right shrink-0 ml-2">
+                  <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg ${
+                    active ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-800 border border-zinc-300'
+                  }">$${s.deposit} DEP</span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        if (state.selectedServiceIdx === -1 && state.aiQuoteSummary) {
+          document.getElementById('selectedServiceLabel').textContent = `${state.aiQuoteSummary} (${state.aiQuotePriceRange})`;
+          document.getElementById('bookBtnLabel').textContent =
+            lang === 'es'
+              ? `Reservar y Pagar Depósito de $${state.aiQuoteDepositAmt}`
+              : `Lock Slot & Pay $${state.aiQuoteDepositAmt} Deposit`;
+        } else {
+          const idx = Math.max(0, state.selectedServiceIdx);
+          const activeSvc = tattooServices[idx];
+          document.getElementById('selectedServiceLabel').textContent = `${activeSvc[lang]} (${activeSvc.total})`;
+          document.getElementById('bookBtnLabel').textContent =
+            lang === 'es'
+              ? `Reservar y Pagar Depósito de $${activeSvc.deposit}`
+              : `Lock Slot & Pay $${activeSvc.deposit} Deposit`;
+        }
+      } else {
+        renderPiercingRows(earPiercings, 'earPiercingRows');
+        renderPiercingRows(bodyPiercings, 'bodyPiercingRows');
+
+        document.querySelectorAll('.piercing-opt').forEach(btn => {
+          const match = btn.getAttribute('data-piercing-name') === state.selectedPiercingName;
+          btn.className = match
+            ? 'piercing-opt py-2 px-2.5 rounded-lg bg-white text-zinc-950 border-2 border-white text-xs font-black transition'
+            : 'piercing-opt py-2 px-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-bold text-white hover:border-white transition';
+        });
+
+        const selectedP = lang === 'es' ? (state.selectedPiercingNameEs || state.selectedPiercingName) : state.selectedPiercingName;
+        document.getElementById('selectedServiceLabel').textContent = `${selectedP} (${state.selectedPiercingPrice})`;
+        document.getElementById('bookBtnLabel').textContent =
+          lang === 'es' ? 'Reservar y Pagar Depósito de $20' : 'Lock Slot & Pay $20 Deposit';
+      }
+
+      document.getElementById('datePills').innerHTML = dates
+        .map(d => {
+          const active = d === state.selectedDate;
+          return `<button onclick="selectDate('${d}')" class="px-3 py-1.5 rounded-xl text-xs font-mono shrink-0 border transition ${
+            active ? 'bg-zinc-950 text-white border-zinc-950 font-bold' : 'bg-zinc-50 text-zinc-700 border-zinc-300'
+          }">${d}</button>`;
+        })
+        .join('');
+
+      document.getElementById('timeSlots').innerHTML = slots
+        .map(t => {
+          const active = t === state.selectedTime;
+          return `<button onclick="selectTime('${t}')" class="py-2 px-2 rounded-xl text-[11px] font-mono border transition ${
+            active ? 'bg-zinc-950 text-white border-zinc-950 font-bold' : 'bg-zinc-50 text-zinc-700 border-zinc-300'
+          }">${t}</button>`;
+        })
+        .join('');
+
+      const badge = document.getElementById('passStatusBadge');
+      if (state.depositPaid) {
+        document.getElementById('passLockedView').classList.add('hidden');
+        document.getElementById('passUnlockedView').classList.remove('hidden');
+        document.getElementById('passSessionInfo').textContent = state.bookedServiceName;
+        badge.textContent = lang === 'es' ? 'DESBLOQUEADO • 10465' : 'UNLOCKED • 10465';
+        badge.className = 'text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold';
+      } else {
+        badge.textContent = lang === 'es' ? 'DEPÓSITO REQUERIDO' : 'DEPOSIT REQUIRED';
+      }
+
+      document.getElementById('perksList').innerHTML = perks
+        .map((p, idx) => {
+          const canAfford = state.points >= p.cost;
+          return `
+            <div class="p-3.5 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-zinc-950">${p[lang]}</div>
+                <div class="text-[11px] font-mono text-zinc-500 mt-0.5">${p.cost} PTS</div>
+              </div>
+              <button onclick="redeemPerk(${idx})" class="px-3 py-2 rounded-xl text-xs font-black uppercase shrink-0 ${
+                canAfford ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-400 border border-zinc-200'
+              }">
+                ${lang === 'es' ? 'Canjear' : 'Redeem'}
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.getElementById('raffleEntries').textContent = state.raffleEntries;
+      document.getElementById('raffleTasks').innerHTML = tasks
+        .map(t => {
+          const done = state.completedTasks.includes(t.id);
+          return `
+            <button onclick="toggleTask('${t.id}', ${t.bonus})" class="w-full p-3 rounded-xl border text-left flex items-center justify-between transition ${
+              done ? 'bg-emerald-50 border-emerald-400 text-zinc-600' : 'bg-zinc-50 border-zinc-300 text-zinc-950 hover:border-zinc-950'
+            }">
+              <span class="text-xs font-medium">${done ? '✓ ' : ''}${t[lang]}</span>
+              <span class="text-[11px] font-mono font-bold ${done ? 'text-emerald-700' : 'text-zinc-950'}">+${t.bonus} PTS</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
