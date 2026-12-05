@@ -1,11 +1,10 @@
-const CACHE_NAME = 'ta2flak-cache-v5.6';
+const CACHE_NAME = 'ta2flak-cache-v5.7';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json'
 ];
 
-// Install new cache and force immediate activation
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
@@ -13,7 +12,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Delete old caches and take control of all open clients immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -26,7 +24,6 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-first strategy for HTML so layout updates appear right away
 self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate') {
     event.respondWith(
@@ -42,6 +39,6 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => cached || fetch(event.request))
   );
 });
