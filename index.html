@@ -494,9 +494,9 @@
       '5:00 PM',
       '6:00 PM',
       '7:00 PM (VIP)',
-      '8:00 PM',
-      '9:00 PM',
-      '10:00 PM'
+      '8:00 PM (VIP)',
+      '9:00 PM (VIP)',
+      '10:00 PM (VIP)'
     ];
 
     let state = JSON.parse(localStorage.getItem('ta2flak_state')) || defaultState;
@@ -1011,9 +1011,18 @@
       document.getElementById('timeSlots').innerHTML = slots
         .map(t => {
           const active = t === state.selectedTime;
-          return `<button onclick="selectTime('${t}')" class="py-2 px-2 rounded-xl text-[11px] font-mono border transition ${
-            active ? 'bg-zinc-950 text-white border-zinc-950 font-bold' : 'bg-zinc-50 text-zinc-700 border-zinc-300'
-          }">${t}</button>`;
+          const isVip = t.includes('VIP');
+          let btnClass = 'py-2 px-2 rounded-xl text-[11px] font-mono border transition ';
+          if (active) {
+            btnClass += isVip
+              ? 'bg-red-600 text-white border-red-600 font-bold shadow-sm'
+              : 'bg-zinc-950 text-white border-zinc-950 font-bold';
+          } else {
+            btnClass += isVip
+              ? 'bg-red-50 text-red-700 border-red-300 font-bold hover:border-red-600'
+              : 'bg-zinc-50 text-zinc-700 border-zinc-300';
+          }
+          return `<button onclick="selectTime('${t}')" class="${btnClass}">${t}</button>`;
         })
         .join('');
 
