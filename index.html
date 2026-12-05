@@ -95,34 +95,25 @@
 
         <!-- Tattoo Service Section (Shown when Tattoo Sessions is active) -->
         <div id="tattooSection" class="space-y-3">
-          <!-- Sub-Tabs inside Tattoo Section: Standard Sessions vs AI Custom Quote -->
+          <!-- Sub-Tabs inside Tattoo Section: Custom Idea & Free Quote FIRST, Studio Sessions SECOND -->
           <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-100/95 border border-zinc-300">
-            <button onclick="setTattooSubTab('sessions')" id="sub-sessions" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition" data-en="📋 Studio Sessions" data-es="📋 Sesiones">
+            <button onclick="setTattooSubTab('quote')" id="sub-quote" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition" data-en="✨ Custom Idea & Free Quote" data-es="✨ Idea y Cotización Gratis">
+              ✨ Custom Idea &amp; Free Quote
+            </button>
+            <button onclick="setTattooSubTab('sessions')" id="sub-sessions" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition" data-en="📋 Studio Sessions" data-es="📋 Sesiones">
               📋 Studio Sessions
             </button>
-            <button onclick="setTattooSubTab('quote')" id="sub-quote" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition" data-en="✨ Custom Idea & AI Quote" data-es="✨ Idea y Cotización IA">
-              ✨ Custom Idea &amp; AI Quote
-            </button>
           </div>
 
-          <!-- Sub-View A: Standard Tattoo Sessions -->
-          <div id="tattooSessionsView" class="space-y-2.5">
-            <div id="serviceList" class="space-y-2.5"></div>
-            <div class="p-3 rounded-xl bg-white/90 border border-zinc-300 text-[11px] text-zinc-600 flex items-center justify-between">
-              <span data-en="Custom flash, fine-line lettering, Chicano script & realism" data-es="Diseños personalizados, línea fina, letras chicanas y realismo">Custom flash, fine-line lettering, Chicano script &amp; realism</span>
-              <span class="font-mono font-bold text-zinc-950 shrink-0 ml-2">18+ ID</span>
-            </div>
-          </div>
-
-          <!-- Sub-View B: Custom Tattoo Idea & AI Quote Assistant -->
-          <div id="tattooQuoteView" class="hidden p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3.5">
+          <!-- Sub-View A: Custom Tattoo Idea & Free Quote Assistant -->
+          <div id="tattooQuoteView" class="p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3.5">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="TA2FLAK AI STUDIO ESTIMATOR" data-es="COTIZADOR IA DEL ESTUDIO TA2FLAK">TA2FLAK AI STUDIO ESTIMATOR</span>
+                <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="TA2FLAK FREE STUDIO ESTIMATOR" data-es="COTIZADOR GRATIS DEL ESTUDIO TA2FLAK">TA2FLAK FREE STUDIO ESTIMATOR</span>
                 <h3 class="text-base font-black tracking-tight text-zinc-950" data-en="DESCRIBE YOUR TATTOO IDEA" data-es="DESCRIBE TU IDEA DE TATUAJE">DESCRIBE YOUR TATTOO IDEA</h3>
-                <p class="text-[11px] text-zinc-500" data-en="Get an instant price range, session time & deposit quote" data-es="Obtén precio estimado, duración y depósito al instante">Get an instant price range, session time &amp; deposit quote</p>
+                <p class="text-[11px] text-zinc-500" data-en="Get a free instant price range, session time & deposit quote" data-es="Obtén precio estimado gratis, duración y depósito al instante">Get a free instant price range, session time &amp; deposit quote</p>
               </div>
-              <span class="text-lg">🤖</span>
+              <span class="text-lg">✨</span>
             </div>
 
             <!-- Idea Description Box -->
@@ -161,16 +152,16 @@
               <div id="quoteStyleChips" class="grid grid-cols-2 gap-1.5"></div>
             </div>
 
-            <!-- Generate AI Quote CTA -->
+            <!-- Generate Free Quote CTA -->
             <button onclick="generateAiTattooQuote()" id="aiQuoteBtn" class="w-full py-3 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
               <span>✨</span>
-              <span data-en="Get Instant AI Quote" data-es="Obtener Cotización IA">Get Instant AI Quote</span>
+              <span data-en="Get Instant Free Quote" data-es="Obtener Cotización Gratis">Get Instant Free Quote</span>
             </button>
 
-            <!-- AI Assistant Quote Response Card -->
+            <!-- Free Quote Response Card -->
             <div id="aiQuoteResultCard" class="hidden p-3.5 rounded-xl bg-zinc-950 text-white space-y-3 border border-zinc-800">
               <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-                <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold" data-en="🤖 TA2FLAK AI ESTIMATE" data-es="🤖 COTIZACIÓN IA TA2FLAK">🤖 TA2FLAK AI ESTIMATE</span>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold" data-en="✨ TA2FLAK FREE ESTIMATE" data-es="✨ COTIZACIÓN GRATIS TA2FLAK">✨ TA2FLAK FREE ESTIMATE</span>
                 <span id="aiQuoteDuration" class="text-[11px] font-mono text-zinc-300">~2.5 Hrs</span>
               </div>
 
@@ -187,9 +178,18 @@
 
               <p id="aiQuoteNotes" class="text-xs text-zinc-300 leading-relaxed bg-zinc-900/90 p-2.5 rounded-lg border border-zinc-800"></p>
 
-              <button onclick="applyAiQuoteToBooking()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-black uppercase tracking-wider hover:bg-emerald-400 transition" data-en="✓ Lock This AI Quote Into Booking" data-es="✓ Usar Esta Cotización para Reservar">
-                ✓ Lock This AI Quote Into Booking
+              <button onclick="applyAiQuoteToBooking()" class="w-full py-2.5 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-black uppercase tracking-wider hover:bg-emerald-400 transition" data-en="✓ Lock This Free Quote Into Booking" data-es="✓ Usar Esta Cotización para Reservar">
+                ✓ Lock This Free Quote Into Booking
               </button>
+            </div>
+          </div>
+
+          <!-- Sub-View B: Standard Tattoo Sessions -->
+          <div id="tattooSessionsView" class="hidden space-y-2.5">
+            <div id="serviceList" class="space-y-2.5"></div>
+            <div class="p-3 rounded-xl bg-white/90 border border-zinc-300 text-[11px] text-zinc-600 flex items-center justify-between">
+              <span data-en="Custom flash, fine-line lettering, Chicano script & realism" data-es="Diseños personalizados, línea fina, letras chicanas y realismo">Custom flash, fine-line lettering, Chicano script &amp; realism</span>
+              <span class="font-mono font-bold text-zinc-950 shrink-0 ml-2">18+ ID</span>
             </div>
           </div>
         </div>
@@ -465,7 +465,7 @@
       points: 150,
       depositPaid: false,
       selectedCategory: 'tattoo',
-      tattooSubTab: 'sessions',
+      tattooSubTab: 'quote',
       selectedServiceIdx: 0,
       aiQuoteSummary: '',
       aiQuotePriceRange: '',
@@ -501,7 +501,7 @@
 
     let state = JSON.parse(localStorage.getItem('ta2flak_state')) || defaultState;
     if (!state.lang) state.lang = 'en';
-    if (!state.tattooSubTab || state.tattooSubTab === 'builder') state.tattooSubTab = 'sessions';
+    if (!state.tattooSubTab || state.tattooSubTab === 'builder') state.tattooSubTab = 'quote';
     if (!slots.includes(state.selectedTime)) state.selectedTime = '2:00 PM';
     if (!state.selectedPiercingName) {
       state.selectedPiercingName = 'Ear Lobes (Pair)';
@@ -581,7 +581,7 @@
     ];
 
     // =========================================================================
-    // AI TATTOO QUOTE ESTIMATOR LOGIC
+    // FREE TATTOO QUOTE ESTIMATOR LOGIC
     // =========================================================================
     const quoteSizes = [
       { id: 'micro', en: 'Tiny / Micro (1–2")', es: 'Mini / Micro (1–2")', min: 100, max: 140, hrs: '1 Hr', dep: 50 },
@@ -718,10 +718,10 @@
       document.getElementById('aiQuoteNotes').textContent = noteText;
       document.getElementById('aiQuoteResultCard').classList.remove('hidden');
 
-      state.aiQuoteSummary = `AI Quote: ${ideaRaw.slice(0, 42)}${ideaRaw.length > 42 ? '...' : ''} (${placeObj[lang]})`;
+      state.aiQuoteSummary = `Custom Idea: ${ideaRaw.slice(0, 42)}${ideaRaw.length > 42 ? '...' : ''} (${placeObj[lang]})`;
       state.aiQuotePriceRange = priceRange;
       state.aiQuoteDepositAmt = sizeObj.dep;
-      showToast(lang === 'es' ? '¡Cotización IA lista!' : 'AI Quote generated!');
+      showToast(lang === 'es' ? '¡Cotización gratis lista!' : 'Free quote generated!');
     }
 
     function applyAiQuoteToBooking() {
@@ -729,7 +729,7 @@
       if (!state.aiQuoteSummary) return;
       state.selectedServiceIdx = -1;
       saveState();
-      showToast(lang === 'es' ? '¡Cotización aplicada a tu cita!' : 'AI Quote locked into booking!');
+      showToast(lang === 'es' ? '¡Cotización aplicada a tu cita!' : 'Free quote locked into booking!');
     }
 
     // =========================================================================
@@ -934,15 +934,15 @@
 
       if (isTattoo) {
         const isQuoteTab = state.tattooSubTab === 'quote';
-        document.getElementById('sub-sessions').className = !isQuoteTab
-          ? 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition'
-          : 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
         document.getElementById('sub-quote').className = isQuoteTab
           ? 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition'
           : 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+        document.getElementById('sub-sessions').className = !isQuoteTab
+          ? 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition'
+          : 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
 
-        document.getElementById('tattooSessionsView').classList.toggle('hidden', isQuoteTab);
         document.getElementById('tattooQuoteView').classList.toggle('hidden', !isQuoteTab);
+        document.getElementById('tattooSessionsView').classList.toggle('hidden', isQuoteTab);
         renderQuoteChips();
 
         document.getElementById('serviceList').innerHTML = tattooServices
