@@ -412,23 +412,90 @@
           <div id="raffleTasks" class="space-y-2 pt-1"></div>
         </div>
 
-        <!-- Roll the Dice Flash Promo -->
-        <div class="p-5 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-black uppercase tracking-wider text-zinc-950" data-en="🎲 Roll The Dice Flash Deal" data-es="🎲 Tira los Dados Oferta Flash">🎲 Roll The Dice Flash Deal</span>
-            <span class="text-[11px] font-mono text-zinc-500" data-en="$60 Roll • +$10 Re-Roll" data-es="$60 Tirada • +$10 Re-Tirar">$60 Roll • +$10 Re-Roll</span>
-          </div>
-          <p class="text-xs text-zinc-600 leading-relaxed" data-en="Roll for a random flash tattoo or piercing bundle deal. Lock in your rolled promo code for your next 10465 session." data-es="Tira los dados por una oferta sorpresa en tatuaje flash o combo de perforaciones.">
-            Roll for a random flash tattoo or piercing bundle deal. Lock in your rolled promo code for your next 10465 session.
-          </p>
-          <div id="diceResultBox" class="p-3.5 rounded-xl bg-zinc-100 border border-zinc-300 text-center">
-            <span id="diceResultText" class="text-xs font-mono text-zinc-600" data-en="Tap below to roll your studio deal" data-es="Toca abajo para tirar por tu oferta">Tap below to roll your studio deal</span>
-          </div>
-          <button onclick="rollStudioDice()" id="diceBtn" class="w-full py-3 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase tracking-wider" data-en="Roll Flash Deal ($60)" data-es="Tirar Oferta Flash ($60)">
-            Roll Flash Deal ($60)
-          </button>
-        </div>
-      </section>
+        <!-- ROLL THE DICE (RECEIPT-GATED) -->
+<div id="dice-section" style="background:#fff; border:2px solid #111; border-radius:16px; padding:20px; margin:16px 0; text-align:center; color:#111;">
+  <div style="display:inline-block; background:#111; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
+    VIP CLIENT BOUNCE-BACK DEAL
+  </div>
+  <h3 style="margin:0 0 6px; font-size:22px; font-weight:800;">🎲 Roll the Dice</h3>
+  <p style="margin:0 0 16px; font-size:13px; color:#555;">
+    Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.
+  </p>
+
+  <!-- Step A: Code Entry -->
+  <div id="dice-gate-box">
+    <input
+      id="receipt-code-input"
+      type="text"
+      placeholder="FLAK-1234"
+      maxlength="12"
+      autocomplete="off"
+      style="width:100%; max-width:260px; padding:12px; font-size:16px; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:2px; border:2px solid #111; border-radius:10px; margin-bottom:10px;"
+    />
+    <br />
+    <button
+      id="unlock-dice-btn"
+      onclick="verifyAndRollDice()"
+      style="width:100%; max-width:260px; padding:13px 18px; background:#d90429; color:#fff; font-size:15px; font-weight:800; border:none; border-radius:10px; cursor:pointer;"
+    >
+      Unlock &amp; Roll Dice
+    </button>
+    <p id="dice-error-msg" style="color:#d90429; font-size:13px; font-weight:600; margin-top:10px; min-height:18px;"></p>
+  </div>
+
+  <!-- Step B: Rolling Animation & Result Coupon -->
+  <div id="dice-result-box" style="display:none; margin-top:10px;">
+    <div id="dice-face" style="font-size:56px; line-height:1.1; margin:10px 0;">🎲</div>
+    <div id="dice-coupon-card" style="display:none; background:#111; color:#fff; border-radius:12px; padding:16px; margin-top:12px; border:2px dashed #d90429;">
+      <div style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#ff4d6d; font-weight:700;">Unlocked Deal</div>
+      <div id="dice-prize-text" style="font-size:20px; font-weight:800; margin:6px 0;"></div>
+      <div id="dice-coupon-meta" style="font-size:12px; color:#ccc;"></div>
+      <p style="font-size:11px; color:#aaa; margin:10px 0 0;">
+        Screenshot this coupon or show it when booking your next session. One-time use.
+      </p>
+    </div>
+  </div>
+</div><!-- SECRET ADMIN BUTTON & PIN-LOCKED MODAL -->
+<div style="text-align:center; margin: 12px 0 90px;">
+  <button onclick="openAdminModal()" style="background:none; border:none; color:#777; font-size:11px; text-decoration:underline; cursor:pointer;">
+    Studio Admin
+  </button>
+</div>
+
+<div id="admin-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; padding:20px; overflow-y:auto;">
+  <div style="background:#fff; max-width:420px; margin:30px auto; border-radius:16px; padding:20px; color:#111; position:relative;">
+    <button onclick="document.getElementById('admin-modal').style.display='none'" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; font-weight:800; cursor:pointer;">✕</button>
+    <h3 style="margin:0 0 12px; font-size:18px; font-weight:800;">🔒 TA2FLAK Admin</h3>
+
+    <!-- PIN Gate -->
+    <div id="admin-pin-gate">
+      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter Admin PIN" style="width:100%; padding:10px; font-size:16px; border:1px solid #ccc; border-radius:8px; margin-bottom:10px; box-sizing:border-box;" />
+      <button onclick="unlockAdminModal()" style="width:100%; padding:12px; background:#d90429; color:#fff; font-weight:700; border:none; border-radius:8px; cursor:pointer;">Unlock Admin</button>
+    </div>
+
+    <!-- Hidden Admin Tools (Only shown after PIN) -->
+    <div id="admin-unlocked-content" style="display:none;">
+      
+      <!-- PASTE STEP 3 (GENERATE RECEIPT DICE CODE) RIGHT HERE -->
+
+    </div>
+  </div>
+</div>const STUDIO_ADMIN_PIN = "0422"; // Change to your private PIN
+
+function openAdminModal() {
+  document.getElementById("admin-modal").style.display = "block";
+}
+
+function unlockAdminModal() {
+  const entered = document.getElementById("admin-pin-input").value.trim();
+  if (entered === STUDIO_ADMIN_PIN) {
+    document.getElementById("admin-pin-gate").style.display = "none";
+    document.getElementById("admin-unlocked-content").style.display = "block";
+    loadRecentDiceCodes();
+  } else {
+    alert("Wrong PIN");
+  }
+}
 
     </main>
 
