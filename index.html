@@ -1134,70 +1134,7 @@ function unlockAdminModal() {
     alert("Wrong PIN");
   }
   }
-// Bilingual Dice Deals (EN + ES)
-const DICE_DEALS = [
-  {
-    face: "⚀",
-    en: "$60 Small Flash Tattoo (Up to 2 in)",
-    es: "Tatuaje Flash Pequeño de $60 (Hasta 2 pulgadas)"
-  },
-  {
-    face: "⚁",
-    en: "Free Basic Ear or Nostril Piercing (Jewelry Included)",
-    es: "Perforación Básica de Oreja o Nariz Gratis (Joyería Incluida)"
-  },
-  {
-    face: "⚂",
-    en: "$30 Off Any Tattoo Session ($120+)",
-    es: "$30 de Descuento en Cualquier Sesión de Tatuaje ($120+)"
-  },
-  {
-    face: "⚃",
-    en: "Buy 1 Piercing, Get 2nd Piercing 50% Off",
-    es: "Compra 1 Perforación y Obtén la 2da al 50% de Descuento"
-  },
-  {
-    face: "⚄",
-    en: "$40 Off Custom Fine-Line or Script Piece",
-    es: "$40 de Descuento en Pieza Personalizada Fine-Line o Letras"
-  },
-  {
-    face: "⚅",
-    en: "VIP Jackpot: $75 Off Next Tattoo + Free Aftercare",
-    es: "Premio Mayor VIP: $75 de Descuento en tu Próximo Tatuaje + Crema Gratis"
-  }
-];
 
-function isSpanishActive() {
-  // Checks your app's language state or the top toggle button text
-  if (typeof state !== "undefined" && (state.lang === "es" || state.language === "es")) return true;
-  if (typeof currentLang !== "undefined" && currentLang === "es") return true;
-  const langBtn = Array.from(document.querySelectorAll("button")).find(b =>
-    /español|english/i.test(b.textContent)
-  );
-  // When in Spanish mode, the top toggle button reads "ENGLISH"
-  return langBtn ? /english/i.test(langBtn.textContent.trim()) : false;
-}
-
-function updateDiceLanguage() {
-  const es = isSpanishActive();
-  const badge = document.getElementById("dice-badge");
-  const title = document.getElementById("dice-title");
-  const subtitle = document.getElementById("dice-subtitle");
-  const btn = document.getElementById("unlock-dice-btn");
-  const unlockedLabel = document.getElementById("dice-unlocked-label");
-  const couponNote = document.getElementById("dice-coupon-note");
-
-  if (badge) badge.textContent = es ? "OFERTA VIP PARA CLIENTES" : "VIP CLIENT BOUNCE-BACK DEAL";
-  if (title) title.textContent = es ? "🎲 Tira los Dados" : "🎲 Roll the Dice";
-  if (subtitle) {
-    subtitle.textContent = es
-      ? "Ingresa el código único de tu recibo digital de TA2FLAK para desbloquear una oferta flash para tu próxima sesión."
-      : "Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.";
-  }
-  if (btn && !btn.disabled) {
-    btn.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-  }
   if (unlockedLabel) unlockedLabel.textContent = es ? "Oferta Desbloqueada" : "Unlocked Deal";
   if (couponNote) {
     couponNote.textContent = es
