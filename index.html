@@ -1133,50 +1133,187 @@ function unlockAdminModal() {
   } else {
     alert("Wrong PIN");
   }
-}<!-- ROLL THE DICE (RECEIPT-GATED) -->
-<div id="dice-section" style="background:#fff; border:2px solid #111; border-radius:16px; padding:20px; margin:16px 0; text-align:center; color:#111;">
-  <div id="dice-badge" style="display:inline-block; background:#111; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
-    VIP CLIENT BOUNCE-BACK DEAL
-  </div>
-  <h3 id="dice-title" style="margin:0 0 6px; font-size:22px; font-weight:800;">🎲 Roll the Dice</h3>
-  <p id="dice-subtitle" style="margin:0 0 16px; font-size:13px; color:#555;">
-    Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.
-  </p>
+// Bilingual Dice Deals (EN + ES)
+const DICE_DEALS = [
+  {
+    face: "⚀",
+    en: "$60 Small Flash Tattoo (Up to 2 in)",
+    es: "Tatuaje Flash Pequeño de $60 (Hasta 2 pulgadas)"
+  },
+  {
+    face: "⚁",
+    en: "Free Basic Ear or Nostril Piercing (Jewelry Included)",
+    es: "Perforación Básica de Oreja o Nariz Gratis (Joyería Incluida)"
+  },
+  {
+    face: "⚂",
+    en: "$30 Off Any Tattoo Session ($120+)",
+    es: "$30 de Descuento en Cualquier Sesión de Tatuaje ($120+)"
+  },
+  {
+    face: "⚃",
+    en: "Buy 1 Piercing, Get 2nd Piercing 50% Off",
+    es: "Compra 1 Perforación y Obtén la 2da al 50% de Descuento"
+  },
+  {
+    face: "⚄",
+    en: "$40 Off Custom Fine-Line or Script Piece",
+    es: "$40 de Descuento en Pieza Personalizada Fine-Line o Letras"
+  },
+  {
+    face: "⚅",
+    en: "VIP Jackpot: $75 Off Next Tattoo + Free Aftercare",
+    es: "Premio Mayor VIP: $75 de Descuento en tu Próximo Tatuaje + Crema Gratis"
+  }
+];
 
-  <!-- Step A: Code Entry -->
-  <div id="dice-gate-box">
-    <input
-      id="receipt-code-input"
-      type="text"
-      placeholder="FLAK-1234"
-      maxlength="12"
-      autocomplete="off"
-      style="width:100%; max-width:260px; padding:12px; font-size:16px; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:2px; border:2px solid #111; border-radius:10px; margin-bottom:10px;"
-    />
-    <br />
-    <button
-      id="unlock-dice-btn"
-      onclick="verifyAndRollDice()"
-      style="width:100%; max-width:260px; padding:13px 18px; background:#d90429; color:#fff; font-size:15px; font-weight:800; border:none; border-radius:10px; cursor:pointer;"
-    >
-      Unlock &amp; Roll Dice
-    </button>
-    <p id="dice-error-msg" style="color:#d90429; font-size:13px; font-weight:600; margin-top:10px; min-height:18px;"></p>
-  </div>
+function isSpanishActive() {
+  // Checks your app's language state or the top toggle button text
+  if (typeof state !== "undefined" && (state.lang === "es" || state.language === "es")) return true;
+  if (typeof currentLang !== "undefined" && currentLang === "es") return true;
+  const langBtn = Array.from(document.querySelectorAll("button")).find(b =>
+    /español|english/i.test(b.textContent)
+  );
+  // When in Spanish mode, the top toggle button reads "ENGLISH"
+  return langBtn ? /english/i.test(langBtn.textContent.trim()) : false;
+}
 
-  <!-- Step B: Rolling Animation & Result Coupon -->
-  <div id="dice-result-box" style="display:none; margin-top:10px;">
-    <div id="dice-face" style="font-size:56px; line-height:1.1; margin:10px 0;">🎲</div>
-    <div id="dice-coupon-card" style="display:none; background:#111; color:#fff; border-radius:12px; padding:16px; margin-top:12px; border:2px dashed #d90429;">
-      <div id="dice-unlocked-label" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#ff4d6d; font-weight:700;">Unlocked Deal</div>
-      <div id="dice-prize-text" style="font-size:20px; font-weight:800; margin:6px 0;"></div>
-      <div id="dice-coupon-meta" style="font-size:12px; color:#ccc;"></div>
-      <p id="dice-coupon-note" style="font-size:11px; color:#aaa; margin:10px 0 0;">
-        Screenshot this coupon or show it when booking your next session. One-time use.
-      </p>
-    </div>
-  </div>
-</div>
+function updateDiceLanguage() {
+  const es = isSpanishActive();
+  const badge = document.getElementById("dice-badge");
+  const title = document.getElementById("dice-title");
+  const subtitle = document.getElementById("dice-subtitle");
+  const btn = document.getElementById("unlock-dice-btn");
+  const unlockedLabel = document.getElementById("dice-unlocked-label");
+  const couponNote = document.getElementById("dice-coupon-note");
+
+  if (badge) badge.textContent = es ? "OFERTA VIP PARA CLIENTES" : "VIP CLIENT BOUNCE-BACK DEAL";
+  if (title) title.textContent = es ? "🎲 Tira los Dados" : "🎲 Roll the Dice";
+  if (subtitle) {
+    subtitle.textContent = es
+      ? "Ingresa el código único de tu recibo digital de TA2FLAK para desbloquear una oferta flash para tu próxima sesión."
+      : "Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.";
+  }
+  if (btn && !btn.disabled) {
+    btn.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+  }
+  if (unlockedLabel) unlockedLabel.textContent = es ? "Oferta Desbloqueada" : "Unlocked Deal";
+  if (couponNote) {
+    couponNote.textContent = es
+      ? "Toma captura de pantalla de este cupón o muéstralo al reservar tu próxima sesión. Un solo uso."
+      : "Screenshot this coupon or show it when booking your next session. One-time use.";
+  }
+}
+
+// Automatically sync whenever user taps the top language toggle or page loads
+document.addEventListener("click", (e) => {
+  if (e.target && /español|english/i.test(e.target.textContent || "")) {
+    setTimeout(updateDiceLanguage, 30);
+  }
+});
+window.addEventListener("load", updateDiceLanguage);
+
+// CLIENT: Verify receipt code in Supabase, burn it, and roll (Bilingual)
+async function verifyAndRollDice() {
+  const es = isSpanishActive();
+  const inputEl = document.getElementById("receipt-code-input");
+  const errorEl = document.getElementById("dice-error-msg");
+  const btnEl = document.getElementById("unlock-dice-btn");
+  const code = inputEl.value.trim().toUpperCase();
+
+  errorEl.textContent = "";
+
+  if (!code) {
+    errorEl.textContent = es
+      ? "Por favor ingresa el código de tu recibo digital."
+      : "Please enter the code from your digital receipt.";
+    return;
+  }
+
+  btnEl.disabled = true;
+  btnEl.textContent = es ? "Verificando Código..." : "Checking Code...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("dice_codes")
+      .select("*")
+      .eq("code", code)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      errorEl.textContent = es
+        ? "Código inválido. Revisa tu recibo e inténtalo de nuevo."
+        : "Invalid code. Double-check your receipt and try again.";
+      btnEl.disabled = false;
+      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+      return;
+    }
+
+    if (data.used) {
+      errorEl.textContent = es
+        ? `El código ${code} ya fue usado (${data.prize_won || "Usado"}).`
+        : `Code ${code} was already rolled (${data.prize_won || "Used"}).`;
+      btnEl.disabled = false;
+      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+      return;
+    }
+
+    const rolled = DICE_DEALS[Math.floor(Math.random() * DICE_DEALS.length)];
+    const prizeText = es ? rolled.es : rolled.en;
+    const nowIso = new Date().toISOString();
+
+    const { data: updated, error: updateErr } = await supabaseClient
+      .from("dice_codes")
+      .update({
+        used: true,
+        prize_won: prizeText,
+        used_at: nowIso
+      })
+      .eq("code", code)
+      .eq("used", false)
+      .select();
+
+    if (updateErr || !updated || updated.length === 0) {
+      errorEl.textContent = es
+        ? "Este código ya fue canjeado."
+        : "This code has already been redeemed.";
+      btnEl.disabled = false;
+      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+      return;
+    }
+
+    document.getElementById("dice-gate-box").style.display = "none";
+    document.getElementById("dice-result-box").style.display = "block";
+
+    const faceEl = document.getElementById("dice-face");
+    const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    let ticks = 0;
+
+    const rollInterval = setInterval(() => {
+      faceEl.textContent = faces[ticks % faces.length];
+      ticks++;
+      if (ticks > 12) {
+        clearInterval(rollInterval);
+        faceEl.textContent = rolled.face;
+        document.getElementById("dice-prize-text").textContent = prizeText;
+        document.getElementById("dice-coupon-meta").textContent = es
+          ? `Código: ${code} • Tirado el ${new Date().toLocaleDateString()}`
+          : `Code: ${code} • Rolled ${new Date().toLocaleDateString()}`;
+        document.getElementById("dice-coupon-card").style.display = "block";
+      }
+    }, 90);
+
+  } catch (err) {
+    console.error("Dice verification error:", err);
+    errorEl.textContent = es
+      ? "Error de conexión. Inténtalo de nuevo."
+      : "Connection error. Please try again.";
+    btnEl.disabled = false;
+    btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+  }
+}
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
