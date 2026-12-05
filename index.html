@@ -1133,6 +1133,7 @@ function unlockAdminModal() {
   } else {
     alert("Wrong PIN");
   }
+, 90);
 // Bilingual Dice Deals (EN + ES)
 const DICE_DEALS = [
   {
@@ -1304,6 +1305,16 @@ async function verifyAndRollDice() {
         document.getElementById("dice-coupon-card").style.display = "block";
       }
     }, 90);
+
+  } catch (err) {
+    console.error("Dice verification error:", err);
+    errorEl.textContent = es
+      ? "Error de conexión. Inténtalo de nuevo."
+      : "Connection error. Please try again.";
+    btnEl.disabled = false;
+    btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+  }
+}
 
   } catch (err) {
     console.error("Dice verification error:", err);
