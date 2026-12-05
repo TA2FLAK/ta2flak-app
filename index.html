@@ -400,14 +400,13 @@
       <!-- ==================== TAB 4: GIVEAWAYS ==================== -->
       <section id="tab-giveaways" class="hidden space-y-4">
         
-
-        <!-- ROLL THE DICE (RECEIPT-GATED) -->
+<!-- ROLL THE DICE (RECEIPT-GATED) -->
 <div id="dice-section" style="background:#fff; border:2px solid #111; border-radius:16px; padding:20px; margin:16px 0; text-align:center; color:#111;">
-  <div style="display:inline-block; background:#111; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
+  <div id="dice-badge" style="display:inline-block; background:#111; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
     VIP CLIENT BOUNCE-BACK DEAL
   </div>
-  <h3 style="margin:0 0 6px; font-size:22px; font-weight:800;">🎲 Roll the Dice</h3>
-  <p style="margin:0 0 16px; font-size:13px; color:#555;">
+  <h3 id="dice-title" style="margin:0 0 6px; font-size:22px; font-weight:800;">🎲 Roll the Dice</h3>
+  <p id="dice-subtitle" style="margin:0 0 16px; font-size:13px; color:#555;">
     Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.
   </p>
 
@@ -436,8 +435,15 @@
   <div id="dice-result-box" style="display:none; margin-top:10px;">
     <div id="dice-face" style="font-size:56px; line-height:1.1; margin:10px 0;">🎲</div>
     <div id="dice-coupon-card" style="display:none; background:#111; color:#fff; border-radius:12px; padding:16px; margin-top:12px; border:2px dashed #d90429;">
-      <div style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#ff4d6d; font-weight:700;">Unlocked Deal</div>
+      <div id="dice-unlocked-label" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#ff4d6d; font-weight:700;">Unlocked Deal</div>
       <div id="dice-prize-text" style="font-size:20px; font-weight:800; margin:6px 0;"></div>
+      <div id="dice-coupon-meta" style="font-size:12px; color:#ccc;"></div>
+      <p id="dice-coupon-note" style="font-size:11px; color:#aaa; margin:10px 0 0;">
+        Screenshot this coupon or show it when booking your next session. One-time use.
+      </p>
+    </div>
+  </div>
+</div>
       <div id="dice-coupon-meta" style="font-size:12px; color:#ccc;"></div>
       <p style="font-size:11px; color:#aaa; margin:10px 0 0;">
         Screenshot this coupon or show it when booking your next session. One-time use.
@@ -1127,7 +1133,50 @@ function unlockAdminModal() {
   } else {
     alert("Wrong PIN");
   }
-}
+}<!-- ROLL THE DICE (RECEIPT-GATED) -->
+<div id="dice-section" style="background:#fff; border:2px solid #111; border-radius:16px; padding:20px; margin:16px 0; text-align:center; color:#111;">
+  <div id="dice-badge" style="display:inline-block; background:#111; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
+    VIP CLIENT BOUNCE-BACK DEAL
+  </div>
+  <h3 id="dice-title" style="margin:0 0 6px; font-size:22px; font-weight:800;">🎲 Roll the Dice</h3>
+  <p id="dice-subtitle" style="margin:0 0 16px; font-size:13px; color:#555;">
+    Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.
+  </p>
+
+  <!-- Step A: Code Entry -->
+  <div id="dice-gate-box">
+    <input
+      id="receipt-code-input"
+      type="text"
+      placeholder="FLAK-1234"
+      maxlength="12"
+      autocomplete="off"
+      style="width:100%; max-width:260px; padding:12px; font-size:16px; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:2px; border:2px solid #111; border-radius:10px; margin-bottom:10px;"
+    />
+    <br />
+    <button
+      id="unlock-dice-btn"
+      onclick="verifyAndRollDice()"
+      style="width:100%; max-width:260px; padding:13px 18px; background:#d90429; color:#fff; font-size:15px; font-weight:800; border:none; border-radius:10px; cursor:pointer;"
+    >
+      Unlock &amp; Roll Dice
+    </button>
+    <p id="dice-error-msg" style="color:#d90429; font-size:13px; font-weight:600; margin-top:10px; min-height:18px;"></p>
+  </div>
+
+  <!-- Step B: Rolling Animation & Result Coupon -->
+  <div id="dice-result-box" style="display:none; margin-top:10px;">
+    <div id="dice-face" style="font-size:56px; line-height:1.1; margin:10px 0;">🎲</div>
+    <div id="dice-coupon-card" style="display:none; background:#111; color:#fff; border-radius:12px; padding:16px; margin-top:12px; border:2px dashed #d90429;">
+      <div id="dice-unlocked-label" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#ff4d6d; font-weight:700;">Unlocked Deal</div>
+      <div id="dice-prize-text" style="font-size:20px; font-weight:800; margin:6px 0;"></div>
+      <div id="dice-coupon-meta" style="font-size:12px; color:#ccc;"></div>
+      <p id="dice-coupon-note" style="font-size:11px; color:#aaa; margin:10px 0 0;">
+        Screenshot this coupon or show it when booking your next session. One-time use.
+      </p>
+    </div>
+  </div>
+</div>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
