@@ -1133,7 +1133,7 @@ function unlockAdminModal() {
   } else {
     alert("Wrong PIN");
   }
-, 90);
+  }
 // Bilingual Dice Deals (EN + ES)
 const DICE_DEALS = [
   {
@@ -1206,6 +1206,115 @@ function updateDiceLanguage() {
   }
 }
 
+// Automatically sync whenever user taps the top language toggle or page loads
+document.addEventListener("click", (e) => {
+  if (e.target && /español|english/i.test(e.target.textContent || "")) {
+    setTimeout(updateDiceLanguage, 30);
+  }
+});
+window.addEventListener("load", updateDiceLanguage);
+
+// CLIENT: Verify receipt code in Supabase, burn it, and roll (Bilingual)
+async function verifyAndRollDice() {
+  const es = isSpanishActive();
+  const inputEl = document.getElementById("receipt-code-input");
+  const errorEl = document.getElementById("dice-error-msg");
+  const btnEl = document.getElementById("unlock-dice-btn");
+  const code = inputEl.value.trim().toUpperCase();
+
+  errorEl.textContent = "";
+
+  if (!code) {
+    errorEl.textContent = es
+      ? "Por favor ingresa el código de tu recibo digital."
+      : "Please enter the code from your digital receipt.";
+    return;
+  }
+
+  btnEl.disabled = true;
+  btnEl.textContent = es ? "Verificando Código..." : "Checking Code...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("dice_codes")
+      .select("*")
+      .eq("code", code)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      errorEl.textContent = es
+        ? "Código inválido. Revisa tu recibo e inténtalo de nuevo."
+        : "Invalid code. Double-check your receipt and try again.";
+      btnEl.disabled = false;
+      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+      return;
+    }
+
+    if (data.used) {
+      errorEl.textContent = es
+        ? `El código ${code} ya fue usado (${data.prize_won || "Usado"}).`
+        : `Code ${code} was already rolled (${data.prize_won || "Used"}).`;
+      btnEl.disabled = false;
+      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+      return;
+    }
+
+    const rolled = DICE_DEALS[Math.floor(Math.random() * DICE_DEALS.length)];
+    const prizeText = es ? rolled.es : rolled.en;
+    const nowIso = new Date().toISOString();
+
+    const { data: updated, error: updateErr } = await supabaseClient
+      .from("dice_codes")
+      .update({
+        used: true,
+        prize_won: prizeText,
+        used_at: nowIso
+      })
+      .eq("code", code)
+      .eq("used", false)
+      .select();
+
+    if (updateErr || !updated || updated.length === 0) {
+      errorEl.textContent = es
+        ? "Este código ya fue canjeado."
+        : "This code has already been redeemed.";
+      btnEl.disabled = false;
+      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+      return;
+    }
+
+    document.getElementById("dice-gate-box").style.display = "none";
+    document.getElementById("dice-result-box").style.display = "block";
+
+    const faceEl = document.getElementById("dice-face");
+    const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    let ticks = 0;
+
+    const rollInterval = setInterval(() => {
+      faceEl.textContent = faces[ticks % faces.length];
+      ticks++;
+      if (ticks > 12) {
+        clearInterval(rollInterval);
+        faceEl.textContent = rolled.face;
+        document.getElementById("dice-prize-text").textContent = prizeText;
+        document.getElementById("dice-coupon-meta").textContent = es
+          ? `Código: ${code} • Tirado el ${new Date().toLocaleDateString()}`
+          : `Code: ${code} • Rolled ${new Date().toLocaleDateString()}`;
+        document.getElementById("dice-coupon-card").style.display = "block";
+      }
+    }, 90);
+
+  } catch (err) {
+    console.error("Dice verification error:", err);
+    errorEl.textContent = es
+      ? "Error de conexión. Inténtalo de nuevo."
+      : "Connection error. Please try again.";
+    btnEl.disabled = false;
+    btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+  }
+}
 // Automatically sync whenever user taps the top language toggle or page loads
 document.addEventListener("click", (e) => {
   if (e.target && /español|english/i.test(e.target.textContent || "")) {
