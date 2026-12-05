@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=UnifrakturMaguntia&display=swap');
 
     /* White Background + Black Double-Edged Swords & Russian Orthodox Crosses */
     body {
@@ -31,6 +31,7 @@
     .font-mono { font-family: 'JetBrains Mono', monospace; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    #tattooCanvas { touch-action: none; }
 
     @keyframes pulseGlow {
       0%, 100% { opacity: 1; }
@@ -94,17 +95,109 @@
         </div>
 
         <!-- Tattoo Service Section (Shown when Tattoo Sessions is active) -->
-        <div id="tattooSection" class="space-y-2.5">
-          <div class="flex items-center justify-between px-1">
-            <span class="text-[11px] font-black uppercase tracking-wider text-zinc-950 bg-white/85 px-2 py-0.5 rounded" data-en="SELECT TATTOO SESSION" data-es="ELIGE TU SESIÓN DE TATUAJE">SELECT TATTOO SESSION</span>
-            <button onclick="toggleAppLang()" class="px-2 py-0.5 rounded bg-white border border-zinc-950 text-[10px] font-bold text-zinc-950 uppercase">
-              <span data-en="ESPAÑOL" data-es="ENGLISH">ESPAÑOL</span>
+        <div id="tattooSection" class="space-y-3">
+          <!-- Sub-Tabs inside Tattoo Section: Standard Sessions vs Interactive Custom Flash Game -->
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-100/95 border border-zinc-300">
+            <button onclick="setTattooSubTab('sessions')" id="sub-sessions" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition" data-en="📋 Studio Sessions" data-es="📋 Sesiones">
+              📋 Studio Sessions
+            </button>
+            <button onclick="setTattooSubTab('builder')" id="sub-builder" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition" data-en="🎨 Create Tattoo Game" data-es="🎨 Crear Tatuaje">
+              🎨 Create Tattoo Game
             </button>
           </div>
-          <div id="serviceList" class="space-y-2.5"></div>
-          <div class="p-3 rounded-xl bg-white/90 border border-zinc-300 text-[11px] text-zinc-600 flex items-center justify-between">
-            <span data-en="Custom flash, fine-line lettering, Chicano script & realism" data-es="Diseños personalizados, línea fina, letras chicanas y realismo">Custom flash, fine-line lettering, Chicano script &amp; realism</span>
-            <span class="font-mono font-bold text-zinc-950 shrink-0 ml-2">18+ ID</span>
+
+          <!-- Sub-View A: Standard Tattoo Sessions -->
+          <div id="tattooSessionsView" class="space-y-2.5">
+            <div id="serviceList" class="space-y-2.5"></div>
+            <div class="p-3 rounded-xl bg-white/90 border border-zinc-300 text-[11px] text-zinc-600 flex items-center justify-between">
+              <span data-en="Custom flash, fine-line lettering, Chicano script & realism" data-es="Diseños personalizados, línea fina, letras chicanas y realismo">Custom flash, fine-line lettering, Chicano script &amp; realism</span>
+              <span class="font-mono font-bold text-zinc-950 shrink-0 ml-2">18+ ID</span>
+            </div>
+          </div>
+
+          <!-- Sub-View B: Interactive Custom Tattoo Creator Game -->
+          <div id="tattooBuilderView" class="hidden p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="INTERACTIVE FLASH STUDIO" data-es="ESTUDIO INTERACTIVO DE FLASH">INTERACTIVE FLASH STUDIO</span>
+                <h3 class="text-base font-black tracking-tight text-zinc-950" data-en="BUILD YOUR CUSTOM TATTOO" data-es="CREA TU TATUAJE PERSONALIZADO">BUILD YOUR CUSTOM TATTOO</h3>
+                <p class="text-[11px] text-zinc-500" data-en="Drag pieces on skin, mix Traditional & Cartoons, then book it" data-es="Arrastra piezas en la piel, mezcla Tradicional y Caricaturas, y resérvalo">Drag pieces on skin, mix Traditional &amp; Cartoons, then book it</p>
+              </div>
+              <button onclick="clearTattooCanvas()" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-[10px] font-bold text-zinc-700 uppercase shrink-0" data-en="Clear" data-es="Limpiar">
+                Clear
+              </button>
+            </div>
+
+            <!-- Placement & Skin Tone Controls -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex gap-1">
+                <button onclick="setPlacement('arm')" id="place-arm" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-zinc-950 text-white" data-en="Forearm" data-es="Antebrazo">Forearm</button>
+                <button onclick="setPlacement('shoulder')" id="place-shoulder" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-zinc-100 text-zinc-700" data-en="Shoulder" data-es="Hombro">Shoulder</button>
+                <button onclick="setPlacement('chest')" id="place-chest" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-zinc-100 text-zinc-700" data-en="Chest" data-es="Pecho">Chest</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="setSkinTone('#f5d7c3')" class="w-5 h-5 rounded-full border-2 border-zinc-950" style="background:#f5d7c3;" title="Light"></button>
+                <button onclick="setSkinTone('#d8a684')" class="w-5 h-5 rounded-full border border-zinc-400" style="background:#d8a684;" title="Medium"></button>
+                <button onclick="setSkinTone('#a97453')" class="w-5 h-5 rounded-full border border-zinc-400" style="background:#a97453;" title="Tan"></button>
+                <button onclick="setSkinTone('#6b442c')" class="w-5 h-5 rounded-full border border-zinc-400" style="background:#6b442c;" title="Deep"></button>
+              </div>
+            </div>
+
+            <!-- Interactive Skin Canvas -->
+            <div class="relative rounded-2xl overflow-hidden border-2 border-zinc-950 bg-zinc-100 flex justify-center">
+              <canvas id="tattooCanvas" width="340" height="270" class="w-full h-auto block cursor-grab active:cursor-grabbing"></canvas>
+              <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
+                <span id="canvasItemCount" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white/90 text-zinc-950 border border-zinc-300">1 Piece • Est. $150</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-950/85 text-white" data-en="Drag to move" data-es="Arrastra para mover">Drag to move</span>
+              </div>
+            </div>
+
+            <!-- Active Piece Controls (Scale, Rotate, Ink Style, Delete) -->
+            <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10px] font-mono uppercase text-zinc-500 block" data-en="Size" data-es="Tamaño">Size</label>
+                  <input type="range" id="pieceScale" min="0.55" max="1.75" step="0.05" value="1" oninput="updateActivePiece('scale', this.value)" class="w-full accent-zinc-950" />
+                </div>
+                <div>
+                  <label class="text-[10px] font-mono uppercase text-zinc-500 block" data-en="Tilt / Angle" data-es="Ángulo">Tilt / Angle</label>
+                  <input type="range" id="pieceRotate" min="-180" max="180" step="5" value="0" oninput="updateActivePiece('rotate', this.value)" class="w-full accent-zinc-950" />
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div class="flex gap-1.5">
+                  <button onclick="setInkStyle('color')" id="ink-color" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-zinc-950 text-white" data-en="Trad Color" data-es="Color Trad.">Trad Color</button>
+                  <button onclick="setInkStyle('bw')" id="ink-bw" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-white border border-zinc-300 text-zinc-700" data-en="Black & Grey" data-es="Blanco y Negro">Black &amp; Grey</button>
+                </div>
+                <button onclick="removeSelectedPiece()" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-800 text-[10px] font-bold uppercase" data-en="Remove Piece" data-es="Quitar">Remove Piece</button>
+              </div>
+            </div>
+
+            <!-- Custom Script / Banner Text Input -->
+            <div class="flex gap-2">
+              <input type="text" id="customScriptInput" maxlength="18" placeholder="Add script / name (e.g. Bronx, Amor)" class="flex-1 px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-300 text-xs font-semibold text-zinc-950 focus:outline-none focus:border-zinc-950" />
+              <button onclick="addCustomScriptPiece()" class="px-3 py-2 rounded-xl bg-zinc-950 text-white text-[11px] font-black uppercase shrink-0" data-en="+ Script" data-es="+ Letras">
+                + Script
+              </button>
+            </div>
+
+            <!-- Flash Sticker Picker Tabs: American Traditional vs Cartoons -->
+            <div class="space-y-2">
+              <div class="flex gap-1.5">
+                <button onclick="setFlashPack('trad')" id="pack-trad" class="flex-1 py-1.5 rounded-lg text-[11px] font-black uppercase bg-zinc-950 text-white" data-en="⚓ American Traditional" data-es="⚓ Tradicional Americano">
+                  ⚓ American Traditional
+                </button>
+                <button onclick="setFlashPack('cartoon')" id="pack-cartoon" class="flex-1 py-1.5 rounded-lg text-[11px] font-black uppercase bg-zinc-100 text-zinc-700" data-en="🎀 Cartoons & Toons" data-es="🎀 Caricaturas">
+                  🎀 Cartoons &amp; Toons
+                </button>
+              </div>
+              <div id="flashPickerGrid" class="grid grid-cols-4 gap-2"></div>
+            </div>
+
+            <!-- Lock Custom Design Into Booking -->
+            <button onclick="applyCustomTattooToBooking()" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-[0.99] transition" data-en="✓ Use This Custom Design for Booking" data-es="✓ Usar Este Diseño para Mi Cita">
+              ✓ Use This Custom Design for Booking
+            </button>
           </div>
         </div>
 
@@ -379,7 +472,10 @@
       points: 150,
       depositPaid: false,
       selectedCategory: 'tattoo',
+      tattooSubTab: 'sessions',
       selectedServiceIdx: 0,
+      customTattooSummary: '',
+      customTattooPrice: 150,
       selectedPiercingName: 'Ear Lobes (Pair)',
       selectedPiercingNameEs: 'Lóbulos (Par)',
       selectedPiercingPrice: '$45',
@@ -395,6 +491,7 @@
 
     let state = JSON.parse(localStorage.getItem('ta2flak_state')) || defaultState;
     if (!state.lang) state.lang = state.piercingLang || 'en';
+    if (!state.tattooSubTab) state.tattooSubTab = 'sessions';
     if (!state.selectedPiercingName) {
       state.selectedPiercingName = 'Ear Lobes (Pair)';
       state.selectedPiercingNameEs = 'Lóbulos (Par)';
@@ -473,6 +570,699 @@
       'VIP After-Hours Slot + $50 Off Session (Code: DICE-VIP50)'
     ];
 
+    // =========================================================================
+    // CUSTOM TATTOO CREATOR GAME ENGINE (AMERICAN TRADITIONAL + CARTOONS)
+    // =========================================================================
+    const flashCatalog = {
+      trad: [
+        { id: 'dagger', label: 'Dagger', icon: '🗡️', price: 140 },
+        { id: 'rose', label: 'Trad Rose', icon: '🌹', price: 130 },
+        { id: 'swallow', label: 'Swallow', icon: '🕊️', price: 140 },
+        { id: 'heart', label: 'Sacred Heart', icon: '❤️‍🔥', price: 150 },
+        { id: 'panther', label: 'Panther', icon: '🐆', price: 180 },
+        { id: 'skull', label: 'Trad Skull', icon: '💀', price: 150 },
+        { id: 'horseshoe', label: 'Lucky 7', icon: '🧲', price: 120 },
+        { id: 'web', label: 'Spiderweb', icon: '🕸️', price: 120 }
+      ],
+      cartoon: [
+        { id: 'kitty', label: 'Kawaii Bow', icon: '🎀', price: 140 },
+        { id: 'bunny', label: 'Toon Bunny', icon: '🐰', price: 150 },
+        { id: 'duck', label: 'Mad Duck', icon: '🦆', price: 150 },
+        { id: 'bolt', label: 'Pika Bolt', icon: '⚡', price: 130 },
+        { id: 'devil', label: 'Lil Devil', icon: '😈', price: 140 },
+        { id: 'alien', label: '90s Alien', icon: '👽', price: 130 },
+        { id: 'ghost', label: 'Boo Ghost', icon: '👻', price: 120 },
+        { id: 'cherries', label: 'Toon Cherry', icon: '🍒', price: 120 }
+      ]
+    };
+
+    let builderState = {
+      placement: 'arm',
+      skinTone: '#d8a684',
+      inkStyle: 'color',
+      flashPack: 'trad',
+      pieces: [
+        { uid: 1, type: 'flash', id: 'dagger', label: 'Dagger', x: 170, y: 135, scale: 1.05, rotate: -15, price: 140 }
+      ],
+      activeUid: 1
+    };
+
+    let draggingUid = null;
+    let dragOffset = { x: 0, y: 0 };
+
+    function setTattooSubTab(sub) {
+      state.tattooSubTab = sub;
+      saveState();
+      if (sub === 'builder') {
+        renderFlashPicker();
+        drawTattooCanvas();
+      }
+    }
+
+    function setPlacement(p) {
+      builderState.placement = p;
+      ['arm', 'shoulder', 'chest'].forEach(id => {
+        const btn = document.getElementById('place-' + id);
+        btn.className = id === p
+          ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-zinc-950 text-white'
+          : 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-zinc-100 text-zinc-700';
+      });
+      drawTattooCanvas();
+    }
+
+    function setSkinTone(hex) {
+      builderState.skinTone = hex;
+      drawTattooCanvas();
+    }
+
+    function setInkStyle(style) {
+      builderState.inkStyle = style;
+      document.getElementById('ink-color').className = style === 'color'
+        ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-zinc-950 text-white'
+        : 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-white border border-zinc-300 text-zinc-700';
+      document.getElementById('ink-bw').className = style === 'bw'
+        ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-zinc-950 text-white'
+        : 'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase bg-white border border-zinc-300 text-zinc-700';
+      drawTattooCanvas();
+    }
+
+    function setFlashPack(pack) {
+      builderState.flashPack = pack;
+      document.getElementById('pack-trad').className = pack === 'trad'
+        ? 'flex-1 py-1.5 rounded-lg text-[11px] font-black uppercase bg-zinc-950 text-white'
+        : 'flex-1 py-1.5 rounded-lg text-[11px] font-black uppercase bg-zinc-100 text-zinc-700';
+      document.getElementById('pack-cartoon').className = pack === 'cartoon'
+        ? 'flex-1 py-1.5 rounded-lg text-[11px] font-black uppercase bg-zinc-950 text-white'
+        : 'flex-1 py-1.5 rounded-lg text-[11px] font-black uppercase bg-zinc-100 text-zinc-700';
+      renderFlashPicker();
+    }
+
+    function renderFlashPicker() {
+      const grid = document.getElementById('flashPickerGrid');
+      if (!grid) return;
+      const list = flashCatalog[builderState.flashPack];
+      grid.innerHTML = list.map(item => `
+        <button onclick="addFlashPiece('${item.id}')" class="p-2 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-300 flex flex-col items-center justify-center gap-0.5 active:scale-95 transition">
+          <span class="text-xl leading-none">${item.icon}</span>
+          <span class="text-[9px] font-bold text-zinc-900 truncate w-full text-center">${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function addFlashPiece(id) {
+      const all = [...flashCatalog.trad, ...flashCatalog.cartoon];
+      const item = all.find(f => f.id === id);
+      if (!item) return;
+      const uid = Date.now() + Math.random();
+      const offset = (builderState.pieces.length % 4) * 14 - 20;
+      builderState.pieces.push({
+        uid,
+        type: 'flash',
+        id: item.id,
+        label: item.label,
+        x: 170 + offset,
+        y: 135 + offset,
+        scale: 1,
+        rotate: 0,
+        price: item.price
+      });
+      builderState.activeUid = uid;
+      syncBuilderSliders();
+      drawTattooCanvas();
+    }
+
+    function addCustomScriptPiece() {
+      const input = document.getElementById('customScriptInput');
+      const text = (input.value || '').trim();
+      if (!text) {
+        showToast(state.lang === 'es' ? 'Escribe un nombre o palabra primero' : 'Type a word or name first');
+        return;
+      }
+      const uid = Date.now() + Math.random();
+      builderState.pieces.push({
+        uid,
+        type: 'text',
+        label: text,
+        x: 170,
+        y: 205,
+        scale: 1,
+        rotate: 0,
+        price: 80
+      });
+      builderState.activeUid = uid;
+      input.value = '';
+      syncBuilderSliders();
+      drawTattooCanvas();
+    }
+
+    function syncBuilderSliders() {
+      const active = builderState.pieces.find(p => p.uid === builderState.activeUid);
+      if (!active) return;
+      document.getElementById('pieceScale').value = active.scale;
+      document.getElementById('pieceRotate').value = active.rotate;
+    }
+
+    function updateActivePiece(prop, val) {
+      const active = builderState.pieces.find(p => p.uid === builderState.activeUid);
+      if (!active) return;
+      active[prop] = parseFloat(val);
+      drawTattooCanvas();
+    }
+
+    function removeSelectedPiece() {
+      if (!builderState.pieces.length) return;
+      builderState.pieces = builderState.pieces.filter(p => p.uid !== builderState.activeUid);
+      builderState.activeUid = builderState.pieces.length ? builderState.pieces[builderState.pieces.length - 1].uid : null;
+      syncBuilderSliders();
+      drawTattooCanvas();
+    }
+
+    function clearTattooCanvas() {
+      builderState.pieces = [];
+      builderState.activeUid = null;
+      drawTattooCanvas();
+    }
+
+    function getCustomEstimate() {
+      if (!builderState.pieces.length) return { count: 0, total: 120, names: 'Custom Flash' };
+      const base = builderState.pieces[0].price;
+      const extras = builderState.pieces.slice(1).reduce((sum, p) => sum + Math.round(p.price * 0.55), 0);
+      const total = base + extras;
+      const names = builderState.pieces.map(p => p.label).join(' + ');
+      return { count: builderState.pieces.length, total, names };
+    }
+
+    function applyCustomTattooToBooking() {
+      if (!builderState.pieces.length) {
+        showToast(state.lang === 'es' ? 'Agrega al menos un diseño primero' : 'Add at least one tattoo piece first');
+        return;
+      }
+      const est = getCustomEstimate();
+      const placeMap = { arm: 'Forearm', shoulder: 'Shoulder', chest: 'Chest' };
+      const styleTag = builderState.inkStyle === 'bw' ? 'B&G' : 'Color';
+      state.customTattooSummary = `Custom ${placeMap[builderState.placement]} (${styleTag}): ${est.names}`;
+      state.customTattooPrice = est.total;
+      state.selectedServiceIdx = -1; // Flag custom tattoo active
+      saveState();
+      showToast(state.lang === 'es' ? '¡Diseño guardado en tu reserva!' : 'Custom design locked into booking!');
+    }
+
+    // Vector Flash Renderer (Bold American Traditional + Cartoon Linework)
+    function drawFlashVector(ctx, p, isColor) {
+      const red = isColor ? '#c8102e' : '#3f3f46';
+      const gold = isColor ? '#eab308' : '#a1a1aa';
+      const green = isColor ? '#15803d' : '#52525b';
+      const blue = isColor ? '#1d4ed8' : '#71717a';
+      const pink = isColor ? '#ec4899' : '#a1a1aa';
+      const ink = '#111111';
+
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (p.type === 'text') {
+        ctx.font = 'bold 26px "UnifrakturMaguntia", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = ink;
+        ctx.fillText(p.label, 0, 0);
+        return;
+      }
+
+      switch (p.id) {
+        case 'dagger':
+          // Blade
+          ctx.fillStyle = isColor ? '#e4e4e7' : '#d4d4d8';
+          ctx.beginPath();
+          ctx.moveTo(-7, -10);
+          ctx.lineTo(0, 44);
+          ctx.lineTo(7, -10);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, -10);
+          ctx.lineTo(0, 38);
+          ctx.stroke();
+          // Guard & Hilt
+          ctx.fillStyle = gold;
+          ctx.fillRect(-18, -16, 36, 6);
+          ctx.strokeRect(-18, -16, 36, 6);
+          ctx.fillStyle = red;
+          ctx.fillRect(-5, -36, 10, 20);
+          ctx.strokeRect(-5, -36, 10, 20);
+          ctx.beginPath();
+          ctx.arc(0, -40, 5, 0, Math.PI * 2);
+          ctx.fillStyle = gold;
+          ctx.fill();
+          ctx.stroke();
+          break;
+
+        case 'rose':
+          // Leaves
+          ctx.fillStyle = green;
+          ctx.beginPath();
+          ctx.ellipse(-20, 14, 12, 6, -0.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(20, 14, 12, 6, 0.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Petals
+          ctx.fillStyle = red;
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0.3, Math.PI * 1.8);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 6, 0, Math.PI * 1.6);
+          ctx.stroke();
+          break;
+
+        case 'swallow':
+          ctx.fillStyle = blue;
+          ctx.beginPath();
+          ctx.moveTo(-34, -14);
+          ctx.quadraticCurveTo(-12, -22, 0, -6);
+          ctx.quadraticCurveTo(14, -22, 34, -12);
+          ctx.lineTo(14, 6);
+          ctx.lineTo(24, 24);
+          ctx.lineTo(2, 14);
+          ctx.lineTo(-16, 26);
+          ctx.lineTo(-10, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = red;
+          ctx.beginPath();
+          ctx.arc(-6, -4, 6, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+
+        case 'heart':
+          // Flames
+          ctx.fillStyle = gold;
+          ctx.beginPath();
+          ctx.moveTo(-12, -16);
+          ctx.quadraticCurveTo(-16, -34, -4, -26);
+          ctx.quadraticCurveTo(0, -42, 6, -26);
+          ctx.quadraticCurveTo(16, -34, 12, -16);
+          ctx.fill();
+          ctx.stroke();
+          // Heart
+          ctx.fillStyle = red;
+          ctx.beginPath();
+          ctx.moveTo(0, -10);
+          ctx.bezierCurveTo(-16, -28, -34, -10, 0, 24);
+          ctx.bezierCurveTo(34, -10, 16, -28, 0, -10);
+          ctx.fill();
+          ctx.stroke();
+          // Banner
+          ctx.fillStyle = '#fff9db';
+          ctx.fillRect(-26, -2, 52, 11);
+          ctx.strokeRect(-26, -2, 52, 11);
+          break;
+
+        case 'panther':
+          ctx.fillStyle = isColor ? '#18181b' : '#27272a';
+          ctx.beginPath();
+          ctx.arc(0, 0, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Ears
+          ctx.beginPath();
+          ctx.arc(-18, -18, 7, 0, Math.PI * 2);
+          ctx.arc(18, -18, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Eyes & Mouth
+          ctx.fillStyle = gold;
+          ctx.fillRect(-12, -8, 7, 4);
+          ctx.fillRect(5, -8, 7, 4);
+          ctx.fillStyle = red;
+          ctx.beginPath();
+          ctx.arc(0, 8, 10, 0, Math.PI);
+          ctx.fill();
+          ctx.stroke();
+          break;
+
+        case 'skull':
+          ctx.fillStyle = '#fafafa';
+          ctx.beginPath();
+          ctx.arc(0, -4, 20, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillRect(-11, 10, 22, 12);
+          ctx.strokeRect(-11, 10, 22, 12);
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.arc(-7, -4, 4.5, 0, Math.PI * 2);
+          ctx.arc(7, -4, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+
+        case 'horseshoe':
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 9;
+          ctx.beginPath();
+          ctx.arc(0, 0, 20, 0.8 * Math.PI, 2.2 * Math.PI);
+          ctx.stroke();
+          ctx.strokeStyle = gold;
+          ctx.lineWidth = 4;
+          ctx.stroke();
+          break;
+
+        case 'web':
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(a) * 28, Math.sin(a) * 28);
+            ctx.stroke();
+          }
+          [10, 20].forEach(r => {
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+          break;
+
+        case 'kitty':
+          // Kawaii Cat Face + Iconic Bow
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.moveTo(-22, -10);
+          ctx.lineTo(-24, -28);
+          ctx.lineTo(-10, -20);
+          ctx.quadraticCurveTo(0, -22, 10, -20);
+          ctx.lineTo(24, -28);
+          ctx.lineTo(22, -10);
+          ctx.quadraticCurveTo(28, 16, 0, 18);
+          ctx.quadraticCurveTo(-28, 16, -22, -10);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Bow
+          ctx.fillStyle = red;
+          ctx.beginPath();
+          ctx.arc(14, -18, 6, 0, Math.PI * 2);
+          ctx.arc(24, -14, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(19, -16, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Eyes, Nose, Whiskers
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.arc(-10, 2, 2.5, 0, Math.PI * 2);
+          ctx.arc(10, 2, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = gold;
+          ctx.beginPath();
+          ctx.ellipse(0, 7, 3.5, 2.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-28, 0); ctx.lineTo(-18, 2);
+          ctx.moveTo(-28, 7); ctx.lineTo(-18, 7);
+          ctx.moveTo(28, 0); ctx.lineTo(18, 2);
+          ctx.moveTo(28, 7); ctx.lineTo(18, 7);
+          ctx.stroke();
+          break;
+
+        case 'bunny':
+          // Looney-style Bunny Ears + Carrot
+          ctx.fillStyle = '#e4e4e7';
+          ctx.beginPath();
+          ctx.ellipse(-9, -16, 6, 20, -0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(9, -16, 6, 20, 0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = pink;
+          ctx.beginPath();
+          ctx.ellipse(-9, -16, 2.5, 13, -0.15, 0, Math.PI * 2);
+          ctx.ellipse(9, -16, 2.5, 13, 0.15, 0, Math.PI * 2);
+          ctx.fill();
+          // Head
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(0, 10, 15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = pink;
+          ctx.beginPath();
+          ctx.arc(0, 11, 3, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+
+        case 'duck':
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(0, -4, 17, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Angry brows
+          ctx.beginPath();
+          ctx.moveTo(-12, -10); ctx.lineTo(-3, -6);
+          ctx.moveTo(12, -10); ctx.lineTo(3, -6);
+          ctx.stroke();
+          // Orange bill
+          ctx.fillStyle = isColor ? '#f97316' : '#a1a1aa';
+          ctx.beginPath();
+          ctx.ellipse(0, 8, 16, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          break;
+
+        case 'bolt':
+          ctx.fillStyle = gold;
+          ctx.beginPath();
+          ctx.moveTo(4, -28);
+          ctx.lineTo(-14, 2);
+          ctx.lineTo(-2, 2);
+          ctx.lineTo(-8, 28);
+          ctx.lineTo(16, -4);
+          ctx.lineTo(2, -4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          break;
+
+        case 'devil':
+          ctx.fillStyle = red;
+          ctx.beginPath();
+          ctx.arc(0, 2, 18, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-14, -12); ctx.lineTo(-20, -26); ctx.lineTo(-6, -15);
+          ctx.moveTo(14, -12); ctx.lineTo(20, -26); ctx.lineTo(6, -15);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = gold;
+          ctx.beginPath();
+          ctx.arc(-6, 0, 2.5, 0, Math.PI * 2);
+          ctx.arc(6, 0, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+
+        case 'alien':
+          ctx.fillStyle = isColor ? '#4ade80' : '#d4d4d8';
+          ctx.beginPath();
+          ctx.moveTo(0, 24);
+          ctx.bezierCurveTo(-24, 6, -24, -24, 0, -24);
+          ctx.bezierCurveTo(24, -24, 24, 6, 0, 24);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.ellipse(-8, -4, 5, 8, -0.3, 0, Math.PI * 2);
+          ctx.ellipse(8, -4, 5, 8, 0.3, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+
+        case 'ghost':
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(0, -6, 18, Math.PI, 0);
+          ctx.lineTo(18, 18);
+          ctx.lineTo(9, 12);
+          ctx.lineTo(0, 18);
+          ctx.lineTo(-9, 12);
+          ctx.lineTo(-18, 18);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.arc(-6, -6, 3, 0, Math.PI * 2);
+          ctx.arc(6, -6, 3, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+
+        case 'cherries':
+          ctx.strokeStyle = green;
+          ctx.beginPath();
+          ctx.moveTo(-10, 8);
+          ctx.quadraticCurveTo(-4, -14, 6, -22);
+          ctx.quadraticCurveTo(10, -10, 12, 10);
+          ctx.stroke();
+          ctx.strokeStyle = ink;
+          ctx.fillStyle = red;
+          ctx.beginPath();
+          ctx.arc(-11, 12, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(12, 14, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          break;
+      }
+    }
+
+    function drawTattooCanvas() {
+      const canvas = document.getElementById('tattooCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle background grid
+      ctx.fillStyle = '#f4f4f5';
+      ctx.fillRect(0, 0, w, h);
+
+      // Draw Body Placement Silhouette with chosen Skin Tone
+      ctx.fillStyle = builderState.skinTone;
+      ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      if (builderState.placement === 'arm') {
+        // Forearm silhouette
+        ctx.moveTo(95, 0);
+        ctx.quadraticCurveTo(82, 135, 105, h);
+        ctx.lineTo(235, h);
+        ctx.quadraticCurveTo(258, 135, 245, 0);
+        ctx.closePath();
+      } else if (builderState.placement === 'shoulder') {
+        // Shoulder / Upper Arm cap
+        ctx.moveTo(75, h);
+        ctx.quadraticCurveTo(70, 55, 170, 32);
+        ctx.quadraticCurveTo(270, 55, 265, h);
+        ctx.closePath();
+      } else {
+        // Chest / Sternum silhouette
+        ctx.moveTo(30, 35);
+        ctx.quadraticCurveTo(170, 75, 310, 35);
+        ctx.lineTo(290, h);
+        ctx.lineTo(50, h);
+        ctx.closePath();
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      // Render Each Tattoo Piece
+      const isColor = builderState.inkStyle === 'color';
+      builderState.pieces.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotate * Math.PI) / 180);
+        ctx.scale(p.scale, p.scale);
+
+        // Ink blend realism on skin
+        ctx.globalAlpha = 0.88;
+        drawFlashVector(ctx, p, isColor);
+
+        // Selection ring around active piece
+        if (p.uid === builderState.activeUid) {
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = '#111111';
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-36, -36, 72, 72);
+        }
+        ctx.restore();
+      });
+
+      const est = getCustomEstimate();
+      const countEl = document.getElementById('canvasItemCount');
+      if (countEl) {
+        countEl.textContent = state.lang === 'es'
+          ? `${est.count} Pieza(s) • Est. $${est.total}`
+          : `${est.count} Piece(s) • Est. $${est.total}`;
+      }
+    }
+
+    function initCanvasTouch() {
+      const canvas = document.getElementById('tattooCanvas');
+      if (!canvas) return;
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      };
+
+      const startDrag = (e) => {
+        const pos = getPos(e);
+        // Find topmost piece near touch point
+        for (let i = builderState.pieces.length - 1; i >= 0; i--) {
+          const p = builderState.pieces[i];
+          const hitRadius = 42 * p.scale;
+          if (Math.hypot(pos.x - p.x, pos.y - p.y) <= hitRadius) {
+            draggingUid = p.uid;
+            builderState.activeUid = p.uid;
+            dragOffset = { x: pos.x - p.x, y: pos.y - p.y };
+            syncBuilderSliders();
+            drawTattooCanvas();
+            break;
+          }
+        }
+      };
+
+      const moveDrag = (e) => {
+        if (!draggingUid) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        const p = builderState.pieces.find(item => item.uid === draggingUid);
+        if (p) {
+          p.x = Math.max(30, Math.min(canvas.width - 30, pos.x - dragOffset.x));
+          p.y = Math.max(30, Math.min(canvas.height - 30, pos.y - dragOffset.y));
+          drawTattooCanvas();
+        }
+      };
+
+      const endDrag = () => { draggingUid = null; };
+
+      canvas.addEventListener('mousedown', startDrag);
+      canvas.addEventListener('mousemove', moveDrag);
+      window.addEventListener('mouseup', endDrag);
+
+      canvas.addEventListener('touchstart', startDrag, { passive: false });
+      canvas.addEventListener('touchmove', moveDrag, { passive: false });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    // =========================================================================
+    // APP STATE & NAVIGATION HANDLERS
+    // =========================================================================
     function saveState() {
       localStorage.setItem('ta2flak_state', JSON.stringify(state));
       renderAll();
@@ -493,6 +1283,7 @@
     function toggleAppLang() {
       state.lang = state.lang === 'es' ? 'en' : 'es';
       saveState();
+      if (state.tattooSubTab === 'builder') drawTattooCanvas();
     }
 
     function switchTab(tabName) {
@@ -549,8 +1340,13 @@
       }
 
       if (state.selectedCategory === 'tattoo') {
-        const svc = tattooServices[state.selectedServiceIdx];
-        state.bookedServiceName = `${svc[lang]} (${state.selectedDate} • ${state.selectedTime})`;
+        if (state.selectedServiceIdx === -1 && state.customTattooSummary) {
+          state.bookedServiceName = `${state.customTattooSummary} (${state.selectedDate} • ${state.selectedTime})`;
+        } else {
+          const idx = Math.max(0, state.selectedServiceIdx);
+          const svc = tattooServices[idx];
+          state.bookedServiceName = `${svc[lang]} (${state.selectedDate} • ${state.selectedTime})`;
+        }
       } else {
         const pName = lang === 'es' ? (state.selectedPiercingNameEs || state.selectedPiercingName) : state.selectedPiercingName;
         state.bookedServiceName = `${lang === 'es' ? 'Perforación' : 'Piercing'}: ${pName} (${state.selectedDate} • ${state.selectedTime})`;
@@ -627,7 +1423,6 @@
       const lang = state.lang || 'en';
       document.documentElement.lang = lang;
 
-      // Update all static elements with data-en / data-es
       document.querySelectorAll('[data-en]').forEach(el => {
         el.textContent = el.getAttribute(`data-${lang}`);
       });
@@ -660,11 +1455,21 @@
       document.getElementById('piercingMenuCard').classList.toggle('hidden', isTattoo);
 
       if (isTattoo) {
+        const isBuilder = state.tattooSubTab === 'builder';
+        document.getElementById('sub-sessions').className = !isBuilder
+          ? 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition'
+          : 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+        document.getElementById('sub-builder').className = isBuilder
+          ? 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition'
+          : 'py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+
+        document.getElementById('tattooSessionsView').classList.toggle('hidden', isBuilder);
+        document.getElementById('tattooBuilderView').classList.toggle('hidden', !isBuilder);
+
         document.getElementById('serviceList').innerHTML = tattooServices
           .map((s, i) => {
             const active = i === state.selectedServiceIdx;
             const dur = lang === 'es' ? s.durEs : s.durEn;
-            const depLabel = lang === 'es' ? 'DEP' : 'DEP';
             return `
               <div onclick="selectService(${i})" class="p-3.5 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between shadow-sm ${
                 active ? 'bg-white border-zinc-950' : 'bg-white/90 border-zinc-200 hover:border-zinc-400'
@@ -676,19 +1481,26 @@
                 <div class="text-right shrink-0 ml-2">
                   <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg ${
                     active ? 'bg-zinc-950 text-white' : 'bg-zinc-100 text-zinc-800 border border-zinc-300'
-                  }">$${s.deposit} ${depLabel}</span>
+                  }">$${s.deposit} DEP</span>
                 </div>
               </div>
             `;
           })
           .join('');
 
-        const activeSvc = tattooServices[state.selectedServiceIdx];
-        document.getElementById('selectedServiceLabel').textContent = `${activeSvc[lang]} (${activeSvc.total})`;
-        document.getElementById('bookBtnLabel').textContent =
-          lang === 'es'
-            ? `Reservar y Pagar Depósito de $${activeSvc.deposit}`
-            : `Lock Slot & Pay $${activeSvc.deposit} Deposit`;
+        if (state.selectedServiceIdx === -1 && state.customTattooSummary) {
+          document.getElementById('selectedServiceLabel').textContent = `${state.customTattooSummary} (Est. $${state.customTattooPrice})`;
+          document.getElementById('bookBtnLabel').textContent =
+            lang === 'es' ? 'Reservar y Pagar Depósito de $50' : 'Lock Slot & Pay $50 Deposit';
+        } else {
+          const idx = Math.max(0, state.selectedServiceIdx);
+          const activeSvc = tattooServices[idx];
+          document.getElementById('selectedServiceLabel').textContent = `${activeSvc[lang]} (${activeSvc.total})`;
+          document.getElementById('bookBtnLabel').textContent =
+            lang === 'es'
+              ? `Reservar y Pagar Depósito de $${activeSvc.deposit}`
+              : `Lock Slot & Pay $${activeSvc.deposit} Deposit`;
+        }
       } else {
         renderPiercingRows(earPiercings, 'earPiercingRows');
         renderPiercingRows(bodyPiercings, 'bodyPiercingRows');
@@ -776,6 +1588,9 @@
       });
     }
 
+    initCanvasTouch();
+    renderFlashPicker();
+    drawTattooCanvas();
     renderAll();
   </script>
 </body>
