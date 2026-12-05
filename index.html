@@ -10,6 +10,7 @@
   <title>TA2FLAK | Private Studio — Bronx 10465</title>
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
 
@@ -93,9 +94,8 @@
           </button>
         </div>
 
-        <!-- Tattoo Service Section (Shown when Tattoo Sessions is active) -->
+        <!-- Tattoo Service Section -->
         <div id="tattooSection" class="space-y-3">
-          <!-- Sub-Tabs inside Tattoo Section: Custom Idea & Free Quote FIRST, Studio Sessions SECOND -->
           <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-100/95 border border-zinc-300">
             <button onclick="setTattooSubTab('quote')" id="sub-quote" class="py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg bg-white text-zinc-950 shadow-sm transition" data-en="✨ Custom Idea & Free Quote" data-es="✨ Idea y Cotización Gratis">
               ✨ Custom Idea &amp; Free Quote
@@ -116,13 +116,11 @@
               <span class="text-lg">✨</span>
             </div>
 
-            <!-- Idea Description Box -->
             <div class="space-y-1">
               <label class="text-[11px] font-bold uppercase tracking-wider text-zinc-800 block" data-en="1. Your Idea, Lettering, or Concept" data-es="1. Tu Idea, Letras o Concepto">1. Your Idea, Lettering, or Concept</label>
               <textarea id="aiIdeaInput" rows="3" placeholder="e.g. Chicano script 'Bronx' with a fine-line rose and clock on my inner forearm..." class="w-full p-3 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 leading-relaxed focus:outline-none focus:border-zinc-950 select-text"></textarea>
             </div>
 
-            <!-- Optional Reference Image Upload -->
             <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-50 border border-dashed border-zinc-400">
               <div class="text-[11px] text-zinc-600 truncate">
                 <span class="font-bold text-zinc-900" data-en="Reference Photo:" data-es="Foto de Referencia:">Reference Photo:</span>
@@ -134,31 +132,26 @@
               </label>
             </div>
 
-            <!-- Size Selector -->
             <div class="space-y-1.5">
               <label class="text-[11px] font-bold uppercase tracking-wider text-zinc-800 block" data-en="2. Approximate Size" data-es="2. Tamaño Aproximado">2. Approximate Size</label>
               <div id="quoteSizeChips" class="grid grid-cols-2 gap-1.5"></div>
             </div>
 
-            <!-- Placement Selector -->
             <div class="space-y-1.5">
               <label class="text-[11px] font-bold uppercase tracking-wider text-zinc-800 block" data-en="3. Body Placement" data-es="3. Zona del Cuerpo">3. Body Placement</label>
               <div id="quotePlacementChips" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- Style & Detail Selector -->
             <div class="space-y-1.5">
               <label class="text-[11px] font-bold uppercase tracking-wider text-zinc-800 block" data-en="4. Style & Shading" data-es="4. Estilo y Sombreado">4. Style &amp; Shading</label>
               <div id="quoteStyleChips" class="grid grid-cols-2 gap-1.5"></div>
             </div>
 
-            <!-- Generate Free Quote CTA -->
             <button onclick="generateAiTattooQuote()" id="aiQuoteBtn" class="w-full py-3 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
               <span>✨</span>
               <span data-en="Get Instant Free Quote" data-es="Obtener Cotización Gratis">Get Instant Free Quote</span>
             </button>
 
-            <!-- Free Quote Response Card -->
             <div id="aiQuoteResultCard" class="hidden p-3.5 rounded-xl bg-zinc-950 text-white space-y-3 border border-zinc-800">
               <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
                 <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold" data-en="✨ TA2FLAK FREE ESTIMATE" data-es="✨ COTIZACIÓN GRATIS TA2FLAK">✨ TA2FLAK FREE ESTIMATE</span>
@@ -194,7 +187,7 @@
           </div>
         </div>
 
-        <!-- Interactive Bilingual Piercing Menu (Shown directly when Body Piercing tab is active) -->
+        <!-- Interactive Bilingual Piercing Menu -->
         <div id="piercingMenuCard" class="hidden p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-4">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -207,7 +200,7 @@
             </button>
           </div>
 
-          <!-- Mix & Match Promo (Tappable Deals) -->
+          <!-- Mix & Match Promo -->
           <div class="p-3 rounded-xl bg-zinc-950 text-white space-y-2">
             <div class="text-[10px] font-mono uppercase tracking-widest text-zinc-300 text-center" data-en="MIX & MATCH SPECIAL (TAP TO SELECT)" data-es="ESPECIAL COMBINA (TOCA PARA ELEGIR)">MIX &amp; MATCH SPECIAL (TAP TO SELECT)</div>
             <div class="grid grid-cols-2 gap-2">
@@ -355,7 +348,6 @@
 
       <!-- ==================== TAB 3: REWARDS ==================== -->
       <section id="tab-rewards" class="hidden space-y-4">
-        <!-- Points Card -->
         <div class="p-5 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3">
           <div class="flex justify-between items-center">
             <span class="text-xs font-mono uppercase text-zinc-600 font-bold" data-en="TA2FLAK LOYALTY" data-es="LEALTAD TA2FLAK">TA2FLAK LOYALTY</span>
@@ -373,13 +365,11 @@
           <p id="tierNextText" class="text-[11px] text-zinc-600">350 pts until VIP Priority Weekend Access (500 pts)</p>
         </div>
 
-        <!-- Redeemable Perks -->
         <div class="space-y-2.5">
           <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950 bg-white/80 px-2 py-1 rounded w-fit" data-en="Redeem Studio Perks" data-es="Canjear Beneficios del Estudio">Redeem Studio Perks</h3>
           <div id="perksList" class="space-y-2.5"></div>
         </div>
 
-        <!-- Referral Card -->
         <div class="p-4 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-zinc-950" data-en="Refer a Client (+100 PTS)" data-es="Refiere un Cliente (+100 PTS)">Refer a Client (+100 PTS)</span>
@@ -397,85 +387,59 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: GIVEAWAYS ==================== -->
+      <!-- ==================== TAB 4: PROMOS (ROLL THE DICE) ==================== -->
       <section id="tab-giveaways" class="hidden space-y-4">
-        
-<!-- ROLL THE DICE (RECEIPT-GATED) -->
-<div id="dice-section" style="background:#fff; border:2px solid #111; border-radius:16px; padding:20px; margin:16px 0; text-align:center; color:#111;">
-  <div id="dice-badge" style="display:inline-block; background:#111; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
-    VIP CLIENT BOUNCE-BACK DEAL
-  </div>
-  <h3 id="dice-title" style="margin:0 0 6px; font-size:22px; font-weight:800;">🎲 Roll the Dice</h3>
-  <p id="dice-subtitle" style="margin:0 0 16px; font-size:13px; color:#555;">
-    Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.
-  </p>
+        <div id="dice-section" style="background:#fff; border:2px solid #111; border-radius:16px; padding:20px; margin:16px 0; text-align:center; color:#111;">
+          <div id="dice-badge" style="display:inline-block; background:#111; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
+            VIP CLIENT BOUNCE-BACK DEAL
+          </div>
+          <h3 id="dice-title" style="margin:0 0 6px; font-size:22px; font-weight:800;">🎲 Roll the Dice</h3>
+          <p id="dice-subtitle" style="margin:0 0 16px; font-size:13px; color:#555;">
+            Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.
+          </p>
 
-  <!-- Step A: Code Entry -->
-  <div id="dice-gate-box">
-    <input
-      id="receipt-code-input"
-      type="text"
-      placeholder="FLAK-1234"
-      maxlength="12"
-      autocomplete="off"
-      style="width:100%; max-width:260px; padding:12px; font-size:16px; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:2px; border:2px solid #111; border-radius:10px; margin-bottom:10px;"
-    />
-    <br />
-    <button
-      id="unlock-dice-btn"
-      onclick="verifyAndRollDice()"
-      style="width:100%; max-width:260px; padding:13px 18px; background:#d90429; color:#fff; font-size:15px; font-weight:800; border:none; border-radius:10px; cursor:pointer;"
-    >
-      Unlock &amp; Roll Dice
-    </button>
-    <p id="dice-error-msg" style="color:#d90429; font-size:13px; font-weight:600; margin-top:10px; min-height:18px;"></p>
-  </div>
+          <!-- Step A: Code Entry -->
+          <div id="dice-gate-box">
+            <input
+              id="receipt-code-input"
+              type="text"
+              placeholder="FLAK-1234"
+              maxlength="12"
+              autocomplete="off"
+              style="width:100%; max-width:260px; padding:12px; font-size:16px; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:2px; border:2px solid #111; border-radius:10px; margin-bottom:10px;"
+            />
+            <br />
+            <button
+              id="unlock-dice-btn"
+              onclick="verifyAndRollDice()"
+              style="width:100%; max-width:260px; padding:13px 18px; background:#d90429; color:#fff; font-size:15px; font-weight:800; border:none; border-radius:10px; cursor:pointer;"
+            >
+              Unlock &amp; Roll Dice
+            </button>
+            <p id="dice-error-msg" style="color:#d90429; font-size:13px; font-weight:600; margin-top:10px; min-height:18px;"></p>
+          </div>
 
-  <!-- Step B: Rolling Animation & Result Coupon -->
-  <div id="dice-result-box" style="display:none; margin-top:10px;">
-    <div id="dice-face" style="font-size:56px; line-height:1.1; margin:10px 0;">🎲</div>
-    <div id="dice-coupon-card" style="display:none; background:#111; color:#fff; border-radius:12px; padding:16px; margin-top:12px; border:2px dashed #d90429;">
-      <div id="dice-unlocked-label" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#ff4d6d; font-weight:700;">Unlocked Deal</div>
-      <div id="dice-prize-text" style="font-size:20px; font-weight:800; margin:6px 0;"></div>
-      <div id="dice-coupon-meta" style="font-size:12px; color:#ccc;"></div>
-      <p id="dice-coupon-note" style="font-size:11px; color:#aaa; margin:10px 0 0;">
-        Screenshot this coupon or show it when booking your next session. One-time use.
-      </p>
-    </div>
-  </div>
-</div>
-      <div id="dice-coupon-meta" style="font-size:12px; color:#ccc;"></div>
-      <p style="font-size:11px; color:#aaa; margin:10px 0 0;">
-        Screenshot this coupon or show it when booking your next session. One-time use.
-      </p>
-    </div>
-  </div>
-</div><!-- SECRET ADMIN BUTTON & PIN-LOCKED MODAL -->
-<div style="text-align:center; margin: 12px 0 90px;">
-  <button onclick="openAdminModal()" style="background:none; border:none; color:#777; font-size:11px; text-decoration:underline; cursor:pointer;">
-    Studio Admin
-  </button>
-</div>
+          <!-- Step B: Rolling Animation & Result Coupon -->
+          <div id="dice-result-box" style="display:none; margin-top:10px;">
+            <div id="dice-face" style="font-size:56px; line-height:1.1; margin:10px 0;">🎲</div>
+            <div id="dice-coupon-card" style="display:none; background:#111; color:#fff; border-radius:12px; padding:16px; margin-top:12px; border:2px dashed #d90429;">
+              <div id="dice-unlocked-label" style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#ff4d6d; font-weight:700;">Unlocked Deal</div>
+              <div id="dice-prize-text" style="font-size:20px; font-weight:800; margin:6px 0;"></div>
+              <div id="dice-coupon-meta" style="font-size:12px; color:#ccc;"></div>
+              <p id="dice-coupon-note" style="font-size:11px; color:#aaa; margin:10px 0 0;">
+                Screenshot this coupon or show it when booking your next session. One-time use.
+              </p>
+            </div>
+          </div>
+        </div>
 
-<div id="admin-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; padding:20px; overflow-y:auto;">
-  <div style="background:#fff; max-width:420px; margin:30px auto; border-radius:16px; padding:20px; color:#111; position:relative;">
-    <button onclick="document.getElementById('admin-modal').style.display='none'" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; font-weight:800; cursor:pointer;">✕</button>
-    <h3 style="margin:0 0 12px; font-size:18px; font-weight:800;">🔒 TA2FLAK Admin</h3>
-
-    <!-- PIN Gate -->
-    <div id="admin-pin-gate">
-      <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter Admin PIN" style="width:100%; padding:10px; font-size:16px; border:1px solid #ccc; border-radius:8px; margin-bottom:10px; box-sizing:border-box;" />
-      <button onclick="unlockAdminModal()" style="width:100%; padding:12px; background:#d90429; color:#fff; font-weight:700; border:none; border-radius:8px; cursor:pointer;">Unlock Admin</button>
-    </div>
-
-    <!-- Hidden Admin Tools (Only shown after PIN) -->
-    <div id="admin-unlocked-content" style="display:none;">
-      
-      <!-- PASTE STEP 3 (GENERATE RECEIPT DICE CODE) RIGHT HERE -->
-
-    </div>
-  </div>
-</div>
+        <!-- Secret Admin Trigger -->
+        <div style="text-align:center; margin: 12px 0 20px;">
+          <button onclick="openAdminModal()" style="background:none; border:none; color:#777; font-size:11px; text-decoration:underline; cursor:pointer;">
+            Studio Admin
+          </button>
+        </div>
+      </section>
 
     </main>
 
@@ -505,8 +469,64 @@
     </div>
   </div>
 
+  <!-- PIN-LOCKED STUDIO ADMIN MODAL -->
+  <div id="admin-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; padding:20px; overflow-y:auto;">
+    <div style="background:#fff; max-width:420px; margin:30px auto; border-radius:16px; padding:20px; color:#111; position:relative;">
+      <button onclick="document.getElementById('admin-modal').style.display='none'" style="position:absolute; top:14px; right:16px; background:none; border:none; font-size:20px; font-weight:800; cursor:pointer;">✕</button>
+      <h3 style="margin:0 0 12px; font-size:18px; font-weight:800;">🔒 TA2FLAK Admin</h3>
+
+      <!-- PIN Gate -->
+      <div id="admin-pin-gate">
+        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter Admin PIN" style="width:100%; padding:10px; font-size:16px; border:1px solid #ccc; border-radius:8px; margin-bottom:10px; box-sizing:border-box;" />
+        <button onclick="unlockAdminModal()" style="width:100%; padding:12px; background:#d90429; color:#fff; font-weight:700; border:none; border-radius:8px; cursor:pointer;">Unlock Admin</button>
+      </div>
+
+      <!-- Hidden Admin Tools (Only shown after PIN) -->
+      <div id="admin-unlocked-content" style="display:none;">
+        <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:12px; padding:16px; margin-top:8px; text-align:left; color:#111;">
+          <h4 style="margin:0 0 8px; font-size:16px; font-weight:800;">🎟️ Generate Receipt Dice Code</h4>
+          <input
+            id="admin-dice-client"
+            type="text"
+            placeholder="Client name or IG handle (optional)"
+            style="width:100%; padding:10px; font-size:14px; border:1px solid #ccc; border-radius:8px; margin-bottom:10px; box-sizing:border-box;"
+          />
+          <button
+            onclick="generateReceiptDiceCode()"
+            style="width:100%; padding:12px; background:#111; color:#fff; font-size:14px; font-weight:700; border:none; border-radius:8px; cursor:pointer;"
+          >
+            + Create Code &amp; Copy Receipt Text
+          </button>
+
+          <div id="admin-generated-code-box" style="display:none; margin-top:12px; background:#fff; border:1px dashed #111; border-radius:8px; padding:10px;">
+            <div style="font-size:12px; color:#555;">Generated Code (Copied to Clipboard):</div>
+            <div id="admin-generated-code-val" style="font-size:20px; font-weight:800; color:#d90429; letter-spacing:2px; margin-top:2px;"></div>
+          </div>
+
+          <!-- Recent Codes Log -->
+          <div style="margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:12px; font-weight:700; color:#555;">RECENT RECEIPT CODES</span>
+              <button onclick="loadRecentDiceCodes()" style="font-size:11px; background:none; border:none; color:#d90429; font-weight:700; cursor:pointer;">Refresh</button>
+            </div>
+            <div id="admin-dice-codes-list" style="font-size:12px; max-height:180px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SQUARE_BOOKING_URL = "";
+
+    // PASTE YOUR SUPABASE URL & ANON KEY BELOW (Falls back to local device storage if blank)
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const supabaseClient = (window.supabase && SUPABASE_URL.startsWith("http"))
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const STUDIO_ADMIN_PIN = "0422"; // Change to your new private 4-digit PIN
 
     const defaultState = {
       points: 150,
@@ -523,9 +543,6 @@
       selectedDate: 'Fri, Dec 11',
       selectedTime: '2:00 PM',
       bookedServiceName: 'Fine-Line / Chicano Script',
-      raffleEntries: 1,
-      completedTasks: [],
-      diceRolls: 0,
       redeemedCodes: [],
       lang: 'en'
     };
@@ -612,19 +629,6 @@
       { id: 'p1', en: 'Free Basic Piercing or Numbing Add-On', es: 'Perforación Básica o Crema Anestésica Gratis', cost: 100, code: 'FLAK-100PERK' },
       { id: 'p2', en: '$50 Off Any Palm-Sized Tattoo Session', es: '$50 de Descuento en Tatuaje Tamaño Palma', cost: 250, code: 'FLAK-50OFF' },
       { id: 'p3', en: '$150 Off Half-Day + VIP Weekend Slot', es: '$150 de Descuento Medio Día + Horario VIP', cost: 500, code: 'FLAK-VIP150' }
-    ];
-
-    const tasks = [
-      { id: 't1', en: 'Follow @ta2flak on Instagram', es: 'Seguir a @ta2flak en Instagram', bonus: 2 },
-      { id: 't2', en: 'Share Private Studio Flyer to IG Story', es: 'Compartir Flyer del Estudio en Historia de IG', bonus: 3 },
-      { id: 't3', en: 'Tag 2 Friends in Bronx / NYC', es: 'Etiquetar 2 Amigos en Bronx / NYC', bonus: 2 }
-    ];
-
-    const diceDeals = [
-      '2x Small Fine-Line Tattoos for $120 (Code: DICE-2X120)',
-      'Free Nostril or Lobe Piercing w/ Any Tattoo (Code: DICE-PIERCE)',
-      '$75 Off Any Custom Script Piece (Code: DICE-SCRIPT75)',
-      'VIP After-Hours Slot + $50 Off Session (Code: DICE-VIP50)'
     ];
 
     // =========================================================================
@@ -795,7 +799,9 @@
     }
 
     function copyText(txt) {
-      navigator.clipboard.writeText(txt);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
       showToast((state.lang === 'es' ? 'Copiado: ' : 'Copied: ') + txt);
     }
 
@@ -896,24 +902,6 @@
       showToast(lang === 'es' ? `¡Canjeado! Código ${perk.code} copiado` : `Redeemed! Code ${perk.code} copied`);
     }
 
-    function toggleTask(taskId, bonus) {
-      if (state.completedTasks.includes(taskId)) return;
-      state.completedTasks.push(taskId);
-      state.raffleEntries += bonus;
-      saveState();
-      showToast(state.lang === 'es' ? `+${bonus} Entradas Añadidas!` : `+${bonus} Giveaway Entries Added!`);
-    }
-
-    function rollStudioDice() {
-      const lang = state.lang || 'en';
-      state.diceRolls += 1;
-      const deal = diceDeals[Math.floor(Math.random() * diceDeals.length)];
-      document.getElementById('diceResultText').textContent = deal;
-      document.getElementById('diceResultText').className = 'text-xs font-mono font-bold text-emerald-700';
-      document.getElementById('diceBtn').textContent = lang === 'es' ? 'Volver a Tirar (+$10)' : 'Re-Roll Deal (+$10)';
-      showToast(lang === 'es' ? '¡Oferta Flash Ganada!' : 'Flash Deal Rolled!');
-    }
-
     function renderPiercingRows(items, containerId) {
       const lang = state.lang || 'en';
       document.getElementById(containerId).innerHTML = items
@@ -937,6 +925,301 @@
         .join('');
     }
 
+    // =========================================================================
+    // BILINGUAL RECEIPT-GATED ROLL THE DICE + ADMIN GENERATOR
+    // =========================================================================
+    const DICE_DEALS = [
+      {
+        face: "⚀",
+        en: "$60 Small Flash Tattoo (Up to 2 in)",
+        es: "Tatuaje Flash Pequeño de $60 (Hasta 2 pulgadas)"
+      },
+      {
+        face: "⚁",
+        en: "Free Basic Ear or Nostril Piercing (Jewelry Included)",
+        es: "Perforación Básica de Oreja o Nariz Gratis (Joyería Incluida)"
+      },
+      {
+        face: "⚂",
+        en: "$30 Off Any Tattoo Session ($120+)",
+        es: "$30 de Descuento en Cualquier Sesión de Tatuaje ($120+)"
+      },
+      {
+        face: "⚃",
+        en: "Buy 1 Piercing, Get 2nd Piercing 50% Off",
+        es: "Compra 1 Perforación y Obtén la 2da al 50% de Descuento"
+      },
+      {
+        face: "⚄",
+        en: "$40 Off Custom Fine-Line or Script Piece",
+        es: "$40 de Descuento en Pieza Personalizada Fine-Line o Letras"
+      },
+      {
+        face: "⚅",
+        en: "VIP Jackpot: $75 Off Next Tattoo + Free Aftercare",
+        es: "Premio Mayor VIP: $75 de Descuento en tu Próximo Tatuaje + Crema Gratis"
+      }
+    ];
+
+    function updateDiceLanguage() {
+      const es = (state.lang || 'en') === 'es';
+      const badge = document.getElementById("dice-badge");
+      const title = document.getElementById("dice-title");
+      const subtitle = document.getElementById("dice-subtitle");
+      const btn = document.getElementById("unlock-dice-btn");
+      const unlockedLabel = document.getElementById("dice-unlocked-label");
+      const couponNote = document.getElementById("dice-coupon-note");
+
+      if (badge) badge.textContent = es ? "OFERTA VIP PARA CLIENTES" : "VIP CLIENT BOUNCE-BACK DEAL";
+      if (title) title.textContent = es ? "🎲 Tira los Dados" : "🎲 Roll the Dice";
+      if (subtitle) {
+        subtitle.textContent = es
+          ? "Ingresa el código único de tu recibo digital de TA2FLAK para desbloquear una oferta flash para tu próxima sesión."
+          : "Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.";
+      }
+      if (btn && !btn.disabled) {
+        btn.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+      }
+      if (unlockedLabel) unlockedLabel.textContent = es ? "Oferta Desbloqueada" : "Unlocked Deal";
+      if (couponNote) {
+        couponNote.textContent = es
+          ? "Toma captura de pantalla de este cupón o muéstralo al reservar tu próxima sesión. Un solo uso."
+          : "Screenshot this coupon or show it when booking your next session. One-time use.";
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById("admin-modal").style.display = "block";
+    }
+
+    function unlockAdminModal() {
+      const entered = document.getElementById("admin-pin-input").value.trim();
+      if (entered === STUDIO_ADMIN_PIN) {
+        document.getElementById("admin-pin-gate").style.display = "none";
+        document.getElementById("admin-unlocked-content").style.display = "block";
+        loadRecentDiceCodes();
+      } else {
+        alert("Wrong PIN");
+      }
+    }
+
+    function getLocalDiceCodes() {
+      return JSON.parse(localStorage.getItem("ta2flak_local_dice_codes") || "[]");
+    }
+
+    function saveLocalDiceCodes(list) {
+      localStorage.setItem("ta2flak_local_dice_codes", JSON.stringify(list));
+    }
+
+    async function verifyAndRollDice() {
+      const es = (state.lang || 'en') === 'es';
+      const inputEl = document.getElementById("receipt-code-input");
+      const errorEl = document.getElementById("dice-error-msg");
+      const btnEl = document.getElementById("unlock-dice-btn");
+      const code = inputEl.value.trim().toUpperCase();
+
+      errorEl.textContent = "";
+
+      if (!code) {
+        errorEl.textContent = es
+          ? "Por favor ingresa el código de tu recibo digital."
+          : "Please enter the code from your digital receipt.";
+        return;
+      }
+
+      btnEl.disabled = true;
+      btnEl.textContent = es ? "Verificando Código..." : "Checking Code...";
+
+      try {
+        const rolled = DICE_DEALS[Math.floor(Math.random() * DICE_DEALS.length)];
+        const prizeText = es ? rolled.es : rolled.en;
+        const nowIso = new Date().toISOString();
+
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from("dice_codes")
+            .select("*")
+            .eq("code", code)
+            .maybeSingle();
+
+          if (error) throw error;
+
+          if (!data) {
+            errorEl.textContent = es
+              ? "Código inválido. Revisa tu recibo e inténtalo de nuevo."
+              : "Invalid code. Double-check your receipt and try again.";
+            btnEl.disabled = false;
+            btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+            return;
+          }
+
+          if (data.used) {
+            errorEl.textContent = es
+              ? `El código ${code} ya fue usado (${data.prize_won || "Usado"}).`
+              : `Code ${code} was already rolled (${data.prize_won || "Used"}).`;
+            btnEl.disabled = false;
+            btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+            return;
+          }
+
+          const { data: updated, error: updateErr } = await supabaseClient
+            .from("dice_codes")
+            .update({ used: true, prize_won: prizeText, used_at: nowIso })
+            .eq("code", code)
+            .eq("used", false)
+            .select();
+
+          if (updateErr || !updated || updated.length === 0) {
+            errorEl.textContent = es ? "Este código ya fue canjeado." : "This code has already been redeemed.";
+            btnEl.disabled = false;
+            btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+            return;
+          }
+        } else {
+          // Local storage fallback when Supabase keys are not yet entered
+          const localList = getLocalDiceCodes();
+          const item = localList.find(c => c.code === code);
+          if (!item) {
+            errorEl.textContent = es
+              ? "Código inválido. Revisa tu recibo e inténtalo de nuevo."
+              : "Invalid code. Double-check your receipt and try again.";
+            btnEl.disabled = false;
+            btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+            return;
+          }
+          if (item.used) {
+            errorEl.textContent = es
+              ? `El código ${code} ya fue usado (${item.prize_won || "Usado"}).`
+              : `Code ${code} was already rolled (${item.prize_won || "Used"}).`;
+            btnEl.disabled = false;
+            btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+            return;
+          }
+          item.used = true;
+          item.prize_won = prizeText;
+          item.used_at = nowIso;
+          saveLocalDiceCodes(localList);
+        }
+
+        document.getElementById("dice-gate-box").style.display = "none";
+        document.getElementById("dice-result-box").style.display = "block";
+
+        const faceEl = document.getElementById("dice-face");
+        const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+        let ticks = 0;
+
+        const rollInterval = setInterval(() => {
+          faceEl.textContent = faces[ticks % faces.length];
+          ticks++;
+          if (ticks > 12) {
+            clearInterval(rollInterval);
+            faceEl.textContent = rolled.face;
+            document.getElementById("dice-prize-text").textContent = prizeText;
+            document.getElementById("dice-coupon-meta").textContent = es
+              ? `Código: ${code} • Tirado el ${new Date().toLocaleDateString()}`
+              : `Code: ${code} • Rolled ${new Date().toLocaleDateString()}`;
+            document.getElementById("dice-coupon-card").style.display = "block";
+          }
+        }, 90);
+
+      } catch (err) {
+        console.error("Dice verification error:", err);
+        errorEl.textContent = es
+          ? "Error de conexión. Inténtalo de nuevo."
+          : "Connection error. Please try again.";
+        btnEl.disabled = false;
+        btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
+      }
+    }
+
+    async function generateReceiptDiceCode() {
+      const clientName = document.getElementById("admin-dice-client").value.trim();
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let suffix = "";
+      for (let i = 0; i < 4; i++) {
+        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const newCode = `FLAK-${suffix}`;
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from("dice_codes")
+          .insert([{ code: newCode, client_name: clientName || null }]);
+
+        if (error) {
+          alert("Error creating code: " + error.message);
+          return;
+        }
+      } else {
+        const localList = getLocalDiceCodes();
+        localList.unshift({
+          code: newCode,
+          client_name: clientName || null,
+          used: false,
+          prize_won: null,
+          created_at: new Date().toISOString()
+        });
+        saveLocalDiceCodes(localList);
+      }
+
+      document.getElementById("admin-generated-code-box").style.display = "block";
+      document.getElementById("admin-generated-code-val").textContent = newCode;
+      document.getElementById("admin-dice-client").value = "";
+
+      const receiptMsg =
+        `Thanks for booking with TA2FLAK! 🖤\n` +
+        `Your VIP Roll-the-Dice Receipt Code is: ${newCode}\n` +
+        `Enter it in the app to unlock a flash deal for your next tattoo or piercing: https://ta2flak-app.vercel.app`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(receiptMsg).catch(() => {});
+      }
+
+      loadRecentDiceCodes();
+    }
+
+    async function loadRecentDiceCodes() {
+      const listEl = document.getElementById("admin-dice-codes-list");
+      if (!listEl) return;
+
+      let rows = [];
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from("dice_codes")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(15);
+
+        if (error || !data) {
+          listEl.innerHTML = "<div style='color:#888;'>Could not load codes.</div>";
+          return;
+        }
+        rows = data;
+      } else {
+        rows = getLocalDiceCodes().slice(0, 15);
+      }
+
+      if (rows.length === 0) {
+        listEl.innerHTML = "<div style='color:#888;'>No receipt codes generated yet.</div>";
+        return;
+      }
+
+      listEl.innerHTML = rows.map(row => `
+        <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #eee;">
+          <div>
+            <strong>${row.code}</strong> ${row.client_name ? `(${row.client_name})` : ""}
+            ${row.prize_won ? `<div style="color:#555; font-size:11px;">Won: ${row.prize_won}</div>` : ""}
+          </div>
+          <span style="font-weight:700; color:${row.used ? "#888" : "#2b9348"};">
+            ${row.used ? "USED" : "ACTIVE"}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // MAIN RENDER LOOP
+    // =========================================================================
     function renderAll() {
       const lang = state.lang || 'en';
       document.documentElement.lang = lang;
@@ -1103,334 +1386,9 @@
         })
         .join('');
 
-      document.getElementById('raffleEntries').textContent = state.raffleEntries;
-      document.getElementById('raffleTasks').innerHTML = tasks
-        .map(t => {
-          const done = state.completedTasks.includes(t.id);
-          return `
-            <button onclick="toggleTask('${t.id}', ${t.bonus})" class="w-full p-3 rounded-xl border text-left flex items-center justify-between transition ${
-              done ? 'bg-emerald-50 border-emerald-400 text-zinc-600' : 'bg-zinc-50 border-zinc-300 text-zinc-950 hover:border-zinc-950'
-            }">
-              <span class="text-xs font-medium">${done ? '✓ ' : ''}${t[lang]}</span>
-              <span class="text-[11px] font-mono font-bold ${done ? 'text-emerald-700' : 'text-zinc-950'}">+${t.bonus} PTS</span>
-            </button>
-          `;
-        })
-        .join('');
-    }
-const STUDIO_ADMIN_PIN = "0422"; // Change to your private PIN
-
-function openAdminModal() {
-  document.getElementById("admin-modal").style.display = "block";
-}
-
-function unlockAdminModal() {
-  const entered = document.getElementById("admin-pin-input").value.trim();
-  if (entered === STUDIO_ADMIN_PIN) {
-    document.getElementById("admin-pin-gate").style.display = "none";
-    document.getElementById("admin-unlocked-content").style.display = "block";
-    loadRecentDiceCodes();
-  } else {
-    alert("Wrong PIN");
-  }
-}
-// Bilingual Dice Deals (EN + ES)
-const DICE_DEALS = [
-  {
-    face: "⚀",
-    en: "$60 Small Flash Tattoo (Up to 2 in)",
-    es: "Tatuaje Flash Pequeño de $60 (Hasta 2 pulgadas)"
-  },
-  {
-    face: "⚁",
-    en: "Free Basic Ear or Nostril Piercing (Jewelry Included)",
-    es: "Perforación Básica de Oreja o Nariz Gratis (Joyería Incluida)"
-  },
-  {
-    face: "⚂",
-    en: "$30 Off Any Tattoo Session ($120+)",
-    es: "$30 de Descuento en Cualquier Sesión de Tatuaje ($120+)"
-  },
-  {
-    face: "⚃",
-    en: "Buy 1 Piercing, Get 2nd Piercing 50% Off",
-    es: "Compra 1 Perforación y Obtén la 2da al 50% de Descuento"
-  },
-  {
-    face: "⚄",
-    en: "$40 Off Custom Fine-Line or Script Piece",
-    es: "$40 de Descuento en Pieza Personalizada Fine-Line o Letras"
-  },
-  {
-    face: "⚅",
-    en: "VIP Jackpot: $75 Off Next Tattoo + Free Aftercare",
-    es: "Premio Mayor VIP: $75 de Descuento en tu Próximo Tatuaje + Crema Gratis"
-  }
-];
-
-function isSpanishActive() {
-  if (typeof state !== "undefined" && (state.lang === "es" || state.language === "es")) return true;
-  if (typeof currentLang !== "undefined" && currentLang === "es") return true;
-  const langBtn = Array.from(document.querySelectorAll("button")).find(b =>
-    /español|english/i.test(b.textContent)
-  );
-  return langBtn ? /english/i.test(langBtn.textContent.trim()) : false;
-}
-
-function updateDiceLanguage() {
-  const es = isSpanishActive();
-  const badge = document.getElementById("dice-badge");
-  const title = document.getElementById("dice-title");
-  const subtitle = document.getElementById("dice-subtitle");
-  const btn = document.getElementById("unlock-dice-btn");
-  const unlockedLabel = document.getElementById("dice-unlocked-label");
-  const couponNote = document.getElementById("dice-coupon-note");
-
-  if (badge) badge.textContent = es ? "OFERTA VIP PARA CLIENTES" : "VIP CLIENT BOUNCE-BACK DEAL";
-  if (title) title.textContent = es ? "🎲 Tira los Dados" : "🎲 Roll the Dice";
-  if (subtitle) {
-    subtitle.textContent = es
-      ? "Ingresa el código único de tu recibo digital de TA2FLAK para desbloquear una oferta flash para tu próxima sesión."
-      : "Enter the one-time code from your TA2FLAK digital receipt to unlock a flash deal for your next session.";
-  }
-  if (btn && !btn.disabled) {
-    btn.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-  }
-  if (unlockedLabel) unlockedLabel.textContent = es ? "Oferta Desbloqueada" : "Unlocked Deal";
-  if (couponNote) {
-    couponNote.textContent = es
-      ? "Toma captura de pantalla de este cupón o muéstralo al reservar tu próxima sesión. Un solo uso."
-      : "Screenshot this coupon or show it when booking your next session. One-time use.";
-  }
-}
-
-// Automatically sync language changes
-document.addEventListener("click", (e) => {
-  if (e.target && /español|english/i.test(e.target.textContent || "")) {
-    setTimeout(updateDiceLanguage, 30);
-  }
-});
-window.addEventListener("load", updateDiceLanguage);
-// CLIENT: Verify receipt code in Supabase, burn it, and roll (Bilingual)
-async function verifyAndRollDice() {
-  const es = isSpanishActive();
-  const inputEl = document.getElementById("receipt-code-input");
-  const errorEl = document.getElementById("dice-error-msg");
-  const btnEl = document.getElementById("unlock-dice-btn");
-  const code = inputEl.value.trim().toUpperCase();
-
-  errorEl.textContent = "";
-
-  if (!code) {
-    errorEl.textContent = es
-      ? "Por favor ingresa el código de tu recibo digital."
-      : "Please enter the code from your digital receipt.";
-    return;
-  }
-
-  btnEl.disabled = true;
-  btnEl.textContent = es ? "Verificando Código..." : "Checking Code...";
-
-  try {
-    const { data, error } = await supabaseClient
-      .from("dice_codes")
-      .select("*")
-      .eq("code", code)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) {
-      errorEl.textContent = es
-        ? "Código inválido. Revisa tu recibo e inténtalo de nuevo."
-        : "Invalid code. Double-check your receipt and try again.";
-      btnEl.disabled = false;
-      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-      return;
+      updateDiceLanguage();
     }
 
-    if (data.used) {
-      errorEl.textContent = es
-        ? `El código ${code} ya fue usado (${data.prize_won || "Usado"}).`
-        : `Code ${code} was already rolled (${data.prize_won || "Used"}).`;
-      btnEl.disabled = false;
-      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-      return;
-    }
-
-    const rolled = DICE_DEALS[Math.floor(Math.random() * DICE_DEALS.length)];
-    const prizeText = es ? rolled.es : rolled.en;
-    const nowIso = new Date().toISOString();
-
-    const { data: updated, error: updateErr } = await supabaseClient
-      .from("dice_codes")
-      .update({
-        used: true,
-        prize_won: prizeText,
-        used_at: nowIso
-      })
-      .eq("code", code)
-      .eq("used", false)
-      .select();
-
-    if (updateErr || !updated || updated.length === 0) {
-      errorEl.textContent = es
-        ? "Este código ya fue canjeado."
-        : "This code has already been redeemed.";
-      btnEl.disabled = false;
-      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-      return;
-    }
-
-    document.getElementById("dice-gate-box").style.display = "none";
-    document.getElementById("dice-result-box").style.display = "block";
-
-    const faceEl = document.getElementById("dice-face");
-    const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-    let ticks = 0;
-
-    const rollInterval = setInterval(() => {
-      faceEl.textContent = faces[ticks % faces.length];
-      ticks++;
-      if (ticks > 12) {
-        clearInterval(rollInterval);
-        faceEl.textContent = rolled.face;
-        document.getElementById("dice-prize-text").textContent = prizeText;
-        document.getElementById("dice-coupon-meta").textContent = es
-          ? `Código: ${code} • Tirado el ${new Date().toLocaleDateString()}`
-          : `Code: ${code} • Rolled ${new Date().toLocaleDateString()}`;
-        document.getElementById("dice-coupon-card").style.display = "block";
-      }
-    }, 90);
-
-  } catch (err) {
-    console.error("Dice verification error:", err);
-    errorEl.textContent = es
-      ? "Error de conexión. Inténtalo de nuevo."
-      : "Connection error. Please try again.";
-    btnEl.disabled = false;
-    btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-  }
-}
-// Automatically sync whenever user taps the top language toggle or page loads
-document.addEventListener("click", (e) => {
-  if (e.target && /español|english/i.test(e.target.textContent || "")) {
-    setTimeout(updateDiceLanguage, 30);
-  }
-});
-window.addEventListener("load", updateDiceLanguage);
-
-// CLIENT: Verify receipt code in Supabase, burn it, and roll (Bilingual)
-async function verifyAndRollDice() {
-  const es = isSpanishActive();
-  const inputEl = document.getElementById("receipt-code-input");
-  const errorEl = document.getElementById("dice-error-msg");
-  const btnEl = document.getElementById("unlock-dice-btn");
-  const code = inputEl.value.trim().toUpperCase();
-
-  errorEl.textContent = "";
-
-  if (!code) {
-    errorEl.textContent = es
-      ? "Por favor ingresa el código de tu recibo digital."
-      : "Please enter the code from your digital receipt.";
-    return;
-  }
-
-  btnEl.disabled = true;
-  btnEl.textContent = es ? "Verificando Código..." : "Checking Code...";
-
-  try {
-    const { data, error } = await supabaseClient
-      .from("dice_codes")
-      .select("*")
-      .eq("code", code)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) {
-      errorEl.textContent = es
-        ? "Código inválido. Revisa tu recibo e inténtalo de nuevo."
-        : "Invalid code. Double-check your receipt and try again.";
-      btnEl.disabled = false;
-      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-      return;
-    }
-
-    if (data.used) {
-      errorEl.textContent = es
-        ? `El código ${code} ya fue usado (${data.prize_won || "Usado"}).`
-        : `Code ${code} was already rolled (${data.prize_won || "Used"}).`;
-      btnEl.disabled = false;
-      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-      return;
-    }
-
-    const rolled = DICE_DEALS[Math.floor(Math.random() * DICE_DEALS.length)];
-    const prizeText = es ? rolled.es : rolled.en;
-    const nowIso = new Date().toISOString();
-
-    const { data: updated, error: updateErr } = await supabaseClient
-      .from("dice_codes")
-      .update({
-        used: true,
-        prize_won: prizeText,
-        used_at: nowIso
-      })
-      .eq("code", code)
-      .eq("used", false)
-      .select();
-
-    if (updateErr || !updated || updated.length === 0) {
-      errorEl.textContent = es
-        ? "Este código ya fue canjeado."
-        : "This code has already been redeemed.";
-      btnEl.disabled = false;
-      btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-      return;
-    }
-
-    document.getElementById("dice-gate-box").style.display = "none";
-    document.getElementById("dice-result-box").style.display = "block";
-
-    const faceEl = document.getElementById("dice-face");
-    const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-    let ticks = 0;
-
-    const rollInterval = setInterval(() => {
-      faceEl.textContent = faces[ticks % faces.length];
-      ticks++;
-      if (ticks > 12) {
-        clearInterval(rollInterval);
-        faceEl.textContent = rolled.face;
-        document.getElementById("dice-prize-text").textContent = prizeText;
-        document.getElementById("dice-coupon-meta").textContent = es
-          ? `Código: ${code} • Tirado el ${new Date().toLocaleDateString()}`
-          : `Code: ${code} • Rolled ${new Date().toLocaleDateString()}`;
-        document.getElementById("dice-coupon-card").style.display = "block";
-      }
-    }, 90);
-
-  } catch (err) {
-    console.error("Dice verification error:", err);
-    errorEl.textContent = es
-      ? "Error de conexión. Inténtalo de nuevo."
-      : "Connection error. Please try again.";
-    btnEl.disabled = false;
-    btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-  }
-}
-
-  } catch (err) {
-    console.error("Dice verification error:", err);
-    errorEl.textContent = es
-      ? "Error de conexión. Inténtalo de nuevo."
-      : "Connection error. Please try again.";
-    btnEl.disabled = false;
-    btnEl.textContent = es ? "Desbloquear y Tirar" : "Unlock & Roll Dice";
-  }
-}
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
