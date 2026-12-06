@@ -39,6 +39,66 @@
       50% { opacity: 0.45; }
     }
     .animate-pulse-slow { animation: pulseGlow 2.4s infinite; }
+
+    /* === FULL-SCREEN LIGHTBOX & REVIEW ZOOM === */
+    .tf-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.96);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .tf-lightbox.open {
+      display: flex;
+    }
+    .tf-lb-top {
+      position: absolute;
+      top: max(16px, env(safe-area-inset-top));
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+    .tf-lb-img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .tf-lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .tf-lb-prev { left: 10px; }
+    .tf-lb-next { right: 10px; }
+
+    .tf-star-picker span {
+      color: #d4d4d8;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .tf-star-picker span.active {
+      color: #f59e0b;
+    }
   </style>
 </head>
 <body class="min-h-screen flex justify-center text-zinc-900">
@@ -281,7 +341,116 @@
         </p>
       </section>
 
-      <!-- ==================== TAB 2: STUDIO PASS ==================== -->
+      <!-- ==================== TAB 2: MY WORK & REVIEWS ==================== -->
+      <section id="tab-work" class="hidden space-y-4">
+        <!-- Sub-Tab Toggle: Portfolio vs. Client Reviews -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/95 border border-zinc-300 shadow-sm">
+          <button onclick="setWorkSubTab('gallery')" id="work-sub-gallery" class="py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-zinc-950 text-white transition" data-en="📸 Portfolio" data-es="📸 Portafolio">
+            📸 Portfolio
+          </button>
+          <button onclick="setWorkSubTab('reviews')" id="work-sub-reviews" class="py-2 text-xs font-bold uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition" data-en="⭐ Client Reviews" data-es="⭐ Reseñas">
+            ⭐ Client Reviews
+          </button>
+        </div>
+
+        <!-- SUB-VIEW 1: PORTFOLIO GALLERY -->
+        <div id="workGalleryView" class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm flex items-center justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1">TA2FLAK GALLERY</span>
+              <h3 class="text-sm font-black tracking-tight text-zinc-950" data-en="TAP ANY PIECE TO ZOOM" data-es="TOCA CUALQUIER FOTO PARA AMPLIAR">TAP ANY PIECE TO ZOOM</h3>
+            </div>
+            <span id="portfolioCountBadge" class="text-[11px] font-mono font-bold text-zinc-600 shrink-0">0 PHOTOS</span>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="portfolioFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <!-- 2-Column Square Grid -->
+          <div id="tf-portfolio-grid" class="grid grid-cols-2 gap-2.5 pb-4"></div>
+        </div>
+
+        <!-- SUB-VIEW 2: CLIENT REVIEWS WITH PHOTO UPLOADS -->
+        <div id="workReviewsView" class="hidden space-y-4 pb-4">
+          <!-- Average Rating Summary Card -->
+          <div class="p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-mono uppercase text-zinc-500 font-bold" data-en="VERIFIED CLIENT RATING" data-es="CALIFICACIÓN VERIFICADA">VERIFIED CLIENT RATING</div>
+              <div id="tf-avg-score" class="text-3xl font-black text-zinc-950 font-mono leading-tight mt-0.5">5.0 ★</div>
+              <div id="tf-review-count" class="text-[11px] text-zinc-600 mt-0.5">Loading reviews...</div>
+            </div>
+            <a id="tf-google-review-link" href="#" target="_blank" rel="noopener" class="hidden px-3 py-2 rounded-xl bg-zinc-950 text-white text-[11px] font-black uppercase tracking-wider shrink-0" data-en="Google Review ★" data-es="Reseña Google ★">
+              Google Review ★
+            </a>
+          </div>
+
+          <!-- Leave a Review Form -->
+          <form id="tf-review-form" onsubmit="submitReview(event)" class="p-4 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black uppercase tracking-wider text-zinc-950" data-en="Leave a Studio Review" data-es="Deja tu Reseña del Estudio">Leave a Studio Review</h3>
+              <span class="text-[10px] font-mono text-zinc-500" data-en="Photo Optional" data-es="Foto Opcional">Photo Optional</span>
+            </div>
+
+            <!-- Star Picker -->
+            <div id="tf-star-picker" class="tf-star-picker flex items-center gap-1.5 text-3xl leading-none">
+              <span data-val="1" class="active">★</span>
+              <span data-val="2" class="active">★</span>
+              <span data-val="3" class="active">★</span>
+              <span data-val="4" class="active">★</span>
+              <span data-val="5" class="active">★</span>
+            </div>
+
+            <input
+              type="text"
+              id="tf-rev-name"
+              placeholder="Your Name or IG Handle"
+              required
+              maxlength="50"
+              class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 focus:outline-none focus:border-zinc-950 select-text"
+            />
+
+            <select id="tf-rev-service" class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 font-semibold focus:outline-none focus:border-zinc-950">
+              <option value="Tattoo" data-en="Tattoo Session" data-es="Sesión de Tatuaje">Tattoo Session</option>
+              <option value="Piercing" data-en="Body Piercing" data-es="Perforación">Body Piercing</option>
+              <option value="Touch-Up" data-en="Touch-Up" data-es="Retoque">Touch-Up</option>
+            </select>
+
+            <textarea
+              id="tf-rev-comment"
+              rows="3"
+              placeholder="How was your session?"
+              required
+              maxlength="500"
+              class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 leading-relaxed focus:outline-none focus:border-zinc-950 select-text"
+            ></textarea>
+
+            <!-- Photo Picker -->
+            <label for="tf-rev-photo" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-zinc-50 border border-dashed border-zinc-400 text-xs font-bold text-zinc-800 cursor-pointer hover:border-zinc-950 transition">
+              <span>📷</span>
+              <span data-en="Upload Tattoo / Piercing Photo (Optional)" data-es="Subir Foto de tu Tatuaje / Perforación (Opcional)">Upload Tattoo / Piercing Photo (Optional)</span>
+              <input type="file" id="tf-rev-photo" accept="image/*" class="hidden" onchange="previewReviewPhoto(this)" />
+            </label>
+
+            <!-- Selected Photo Preview -->
+            <div id="tf-photo-preview-wrap" class="hidden relative w-24 h-24">
+              <img id="tf-photo-preview" src="" alt="Preview" class="w-full h-full object-cover rounded-xl border border-zinc-300" />
+              <button type="button" onclick="clearReviewPhoto()" aria-label="Remove photo" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white text-sm font-black leading-none shadow">
+                &times;
+              </button>
+            </div>
+
+            <button type="submit" id="tf-rev-btn" class="w-full py-3 rounded-xl bg-red-600 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-[0.99] transition" data-en="Submit Review" data-es="Enviar Reseña">
+              Submit Review
+            </button>
+            <div id="tf-review-msg" class="text-xs font-semibold text-center min-h-[16px]"></div>
+          </form>
+
+          <!-- Approved Client Reviews List -->
+          <div id="tf-review-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: STUDIO PASS ==================== -->
       <section id="tab-pass" class="hidden space-y-4">
         <div class="p-5 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm relative overflow-hidden">
           <div class="flex items-center justify-between mb-4">
@@ -347,7 +516,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: REWARDS ==================== -->
+      <!-- ==================== TAB 4: REWARDS ==================== -->
       <section id="tab-rewards" class="hidden space-y-4">
         <div class="p-5 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3">
           <div class="flex justify-between items-center">
@@ -364,7 +533,7 @@
             <div id="tierProgressBar" class="bg-zinc-950 h-full transition-all duration-300" style="width: 30%;"></div>
           </div>
           <p id="tierNextText" class="text-[11px] text-zinc-600">350 pts until VIP Priority Weekend Access (500 pts)</p>
-        </div> 
+        </div>
 
         <div class="space-y-2.5">
           <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950 bg-white/80 px-2 py-1 rounded w-fit" data-en="Redeem Studio Perks" data-es="Canjear Beneficios del Estudio">Redeem Studio Perks</h3>
@@ -388,7 +557,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: PROMOS (ROLL THE DICE) ==================== -->
+      <!-- ==================== TAB 5: PROMOS (ROLL THE DICE) ==================== -->
       <section id="tab-giveaways" class="hidden space-y-4">
         <div id="dice-section" style="background:#fff; border:2px solid #111; border-radius:16px; padding:20px; margin:16px 0; text-align:center; color:#111;">
           <div id="dice-badge" style="display:inline-block; background:#111; color:#fff; font-size:11px; font-weight:700; letter-spacing:1px; padding:4px 10px; border-radius:999px; margin-bottom:8px;">
@@ -407,6 +576,7 @@
               placeholder="FLAK-1234"
               maxlength="12"
               autocomplete="off"
+              class="select-text"
               style="width:100%; max-width:260px; padding:12px; font-size:16px; font-weight:700; text-align:center; text-transform:uppercase; letter-spacing:2px; border:2px solid #111; border-radius:10px; margin-bottom:10px;"
             />
             <br />
@@ -444,30 +614,57 @@
 
     </main>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-zinc-200 px-2 py-2 grid grid-cols-4 gap-1 z-40">
+    <!-- Bottom Navigation Bar (5 Tabs) -->
+    <nav class="fixed bottom-0 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-zinc-200 px-1.5 py-2 grid grid-cols-5 gap-1 z-40">
       <button onclick="switchTab('book')" id="nav-book" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-white bg-zinc-950">
         <span class="text-base">📅</span>
-        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5" data-en="Book" data-es="Reservar">Book</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5" data-en="Book" data-es="Reservar">Book</span>
+      </button>
+      <button onclick="switchTab('work')" id="nav-work" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-zinc-500">
+        <span class="text-base">📸</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5" data-en="Work" data-es="Trabajo">Work</span>
       </button>
       <button onclick="switchTab('pass')" id="nav-pass" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-zinc-500">
         <span class="text-base">🔑</span>
-        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5" data-en="Pass" data-es="Pase">Pass</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5" data-en="Pass" data-es="Pase">Pass</span>
       </button>
       <button onclick="switchTab('rewards')" id="nav-rewards" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-zinc-500">
         <span class="text-base">⭐</span>
-        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5" data-en="Rewards" data-es="Puntos">Rewards</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5" data-en="Rewards" data-es="Puntos">Rewards</span>
       </button>
       <button onclick="switchTab('giveaways')" id="nav-giveaways" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-zinc-500">
         <span class="text-base">🎲</span>
-        <span class="text-[10px] font-bold uppercase tracking-wider mt-0.5" data-en="Promos" data-es="Ofertas">Promos</span>
+        <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5" data-en="Promos" data-es="Ofertas">Promos</span>
       </button>
     </nav>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-950 text-white text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-950 text-white text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200 text-center max-w-[90%]">
       Notification
     </div>
+  </div>
+
+  <!-- FULL-SCREEN PORTFOLIO LIGHTBOX -->
+  <div id="tf-lightbox" class="tf-lightbox" onclick="if (event.target.id === 'tf-lightbox') closeLightbox()">
+    <div class="tf-lb-top">
+      <span id="tf-lb-counter" class="text-zinc-300 text-xs font-mono font-bold">1 / 1</span>
+      <button onclick="closeLightbox()" aria-label="Close" class="w-10 h-10 rounded-full bg-white/15 text-white text-2xl leading-none flex items-center justify-center">&times;</button>
+    </div>
+
+    <button class="tf-lb-nav tf-lb-prev" onclick="stepLightbox(-1)" aria-label="Previous">&#8249;</button>
+    <img id="tf-lb-img" class="tf-lb-img" src="" alt="Portfolio work" />
+    <button class="tf-lb-nav tf-lb-next" onclick="stepLightbox(1)" aria-label="Next">&#8250;</button>
+
+    <div id="tf-lb-caption" class="text-white text-sm font-bold mt-4 text-center px-4"></div>
+    <button onclick="bookFromLightbox()" class="mt-3 px-5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-black uppercase tracking-wider" data-en="Book This Style →" data-es="Reservar Este Estilo →">
+      Book This Style →
+    </button>
+  </div>
+
+  <!-- CLIENT REVIEW PHOTO ZOOM MODAL -->
+  <div id="tf-rev-zoom" class="tf-lightbox" onclick="this.classList.remove('open')">
+    <button onclick="document.getElementById('tf-rev-zoom').classList.remove('open')" aria-label="Close" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 text-white text-2xl leading-none flex items-center justify-center">&times;</button>
+    <img id="tf-rev-zoom-img" class="tf-lb-img" src="" alt="Client review photo" />
   </div>
 
   <!-- PIN-LOCKED STUDIO ADMIN MODAL -->
@@ -478,7 +675,7 @@
 
       <!-- PIN Gate -->
       <div id="admin-pin-gate">
-        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter Admin PIN" style="width:100%; padding:10px; font-size:16px; border:1px solid #ccc; border-radius:8px; margin-bottom:10px; box-sizing:border-box;" />
+        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter Admin PIN" class="select-text" style="width:100%; padding:10px; font-size:16px; border:1px solid #ccc; border-radius:8px; margin-bottom:10px; box-sizing:border-box;" />
         <button onclick="unlockAdminModal()" style="width:100%; padding:12px; background:#d90429; color:#fff; font-weight:700; border:none; border-radius:8px; cursor:pointer;">Unlock Admin</button>
       </div>
 
@@ -490,6 +687,7 @@
             id="admin-dice-client"
             type="text"
             placeholder="Client name or IG handle (optional)"
+            class="select-text"
             style="width:100%; padding:10px; font-size:14px; border:1px solid #ccc; border-radius:8px; margin-bottom:10px; box-sizing:border-box;"
           />
           <button
@@ -518,7 +716,11 @@
   </div>
 
   <script>
+    // =========================================================================
+    // 1. STUDIO CONFIG — UPDATE YOUR KEYS, LINKS & PORTFOLIO PHOTOS HERE
+    // =========================================================================
     const SQUARE_BOOKING_URL = "";
+    const GOOGLE_REVIEW_URL = ""; // Paste your Google Business Profile review link here (optional)
 
     // PASTE YOUR SUPABASE URL & ANON KEY BELOW (Falls back to local device storage if blank)
     const SUPABASE_URL = "YOUR_SUPABASE_URL";
@@ -527,13 +729,27 @@
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
-    const STUDIO_ADMIN_PIN = "0422"; // Change to your new private 4-digit PIN
+    const STUDIO_ADMIN_PIN = "0422"; // Change to your private 4-digit PIN
 
+    // ADD YOUR UPLOADED GITHUB PHOTO FILENAMES HERE (keep filenames lowercase, no spaces)
+    // Categories: 'tattoos' | 'script' | 'piercings'
+    const PORTFOLIO_ITEMS = [
+      { src: './images/fineline-1.jpg', category: 'tattoos',   en: 'Fine-Line Realism',      es: 'Realismo Línea Fina' },
+      { src: './images/script-1.jpg',   category: 'script',    en: 'Custom Chicano Script',  es: 'Letras Chicanas' },
+      { src: './images/portrait-1.jpg', category: 'tattoos',   en: 'Black & Grey Portrait',  es: 'Retrato Blanco y Negro' },
+      { src: './images/piercing-1.jpg', category: 'piercings', en: 'Curated Ear Piercing',   es: 'Perforación de Oreja' }
+    ];
+
+    // =========================================================================
+    // 2. APP STATE & SERVICE DATA
+    // =========================================================================
     const defaultState = {
       points: 150,
       depositPaid: false,
       selectedCategory: 'tattoo',
       tattooSubTab: 'quote',
+      workSubTab: 'gallery',
+      portfolioFilter: 'all',
       selectedServiceIdx: 0,
       aiQuoteSummary: '',
       aiQuotePriceRange: '',
@@ -567,6 +783,8 @@
     let state = JSON.parse(localStorage.getItem('ta2flak_state')) || defaultState;
     if (!state.lang) state.lang = 'en';
     if (!state.tattooSubTab || state.tattooSubTab === 'builder') state.tattooSubTab = 'quote';
+    if (!state.workSubTab) state.workSubTab = 'gallery';
+    if (!state.portfolioFilter) state.portfolioFilter = 'all';
     if (!slots.includes(state.selectedTime)) state.selectedTime = '2:00 PM';
     if (!state.selectedPiercingName) {
       state.selectedPiercingName = 'Ear Lobes (Pair)';
@@ -633,7 +851,410 @@
     ];
 
     // =========================================================================
-    // FREE TATTOO QUOTE ESTIMATOR LOGIC
+    // 3. PORTFOLIO GALLERY & FULL-SCREEN LIGHTBOX
+    // =========================================================================
+    const portfolioFilterOptions = [
+      { id: 'all',       en: 'All Work',  es: 'Todo' },
+      { id: 'tattoos',   en: 'Tattoos',   es: 'Tatuajes' },
+      { id: 'script',    en: 'Script',    es: 'Letras' },
+      { id: 'piercings', en: 'Piercings', es: 'Perforaciones' }
+    ];
+
+    let tfFilteredPortfolio = [...PORTFOLIO_ITEMS];
+    let tfCurrentLightboxIdx = 0;
+    let tfTouchStartX = 0;
+
+    function setWorkSubTab(sub) {
+      state.workSubTab = sub;
+      saveState();
+      if (sub === 'reviews') loadReviews();
+    }
+
+    function filterPortfolio(cat) {
+      state.portfolioFilter = cat;
+      saveState();
+    }
+
+    function renderPortfolio() {
+      const lang = state.lang || 'en';
+      const filterBar = document.getElementById('portfolioFilters');
+      const grid = document.getElementById('tf-portfolio-grid');
+      const countBadge = document.getElementById('portfolioCountBadge');
+      if (!filterBar || !grid) return;
+
+      filterBar.innerHTML = portfolioFilterOptions.map(opt => {
+        const active = state.portfolioFilter === opt.id;
+        return `<button onclick="filterPortfolio('${opt.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition ${
+          active
+            ? 'bg-red-600 text-white border-red-600 shadow-sm'
+            : 'bg-white/95 text-zinc-800 border-zinc-300 hover:border-zinc-950'
+        }">${opt[lang]}</button>`;
+      }).join('');
+
+      tfFilteredPortfolio = state.portfolioFilter === 'all'
+        ? [...PORTFOLIO_ITEMS]
+        : PORTFOLIO_ITEMS.filter(item => item.category === state.portfolioFilter);
+
+      if (countBadge) {
+        countBadge.textContent = `${tfFilteredPortfolio.length} ${lang === 'es' ? 'FOTOS' : 'PHOTOS'}`;
+      }
+
+      if (tfFilteredPortfolio.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 p-6 rounded-2xl bg-white/95 border border-zinc-300 text-center text-xs text-zinc-500">${
+          lang === 'es' ? 'Aún no hay fotos en esta categoría.' : 'No photos in this category yet.'
+        }</div>`;
+        return;
+      }
+
+      grid.innerHTML = tfFilteredPortfolio.map((item, idx) => {
+        const caption = item[lang] || item.en;
+        return `
+          <div onclick="openLightbox(${idx})" class="relative aspect-square rounded-2xl overflow-hidden bg-zinc-100 border-2 border-zinc-950 shadow-sm cursor-pointer active:scale-[0.98] transition">
+            <img
+              src="${escapeHtml(item.src)}"
+              alt="${escapeHtml(caption)}"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover block"
+            />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-zinc-100 text-zinc-500 text-[11px] font-mono">
+              <span class="text-xl mb-1">📷</span>
+              <span>Upload ${escapeHtml(item.src)}</span>
+            </div>
+            <span class="absolute bottom-2 left-2 right-2 truncate bg-black/75 text-white text-[10px] font-bold px-2 py-1 rounded-lg backdrop-blur-sm">
+              ${escapeHtml(caption)}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openLightbox(index) {
+      if (!tfFilteredPortfolio.length) return;
+      tfCurrentLightboxIdx = index;
+      updateLightbox();
+      document.getElementById('tf-lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('tf-lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(direction) {
+      if (!tfFilteredPortfolio.length) return;
+      tfCurrentLightboxIdx = (tfCurrentLightboxIdx + direction + tfFilteredPortfolio.length) % tfFilteredPortfolio.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const lang = state.lang || 'en';
+      const item = tfFilteredPortfolio[tfCurrentLightboxIdx];
+      document.getElementById('tf-lb-img').src = item.src;
+      document.getElementById('tf-lb-caption').textContent = item[lang] || item.en;
+      document.getElementById('tf-lb-counter').textContent = `${tfCurrentLightboxIdx + 1} / ${tfFilteredPortfolio.length}`;
+    }
+
+    function bookFromLightbox() {
+      const item = tfFilteredPortfolio[tfCurrentLightboxIdx];
+      closeLightbox();
+      if (item && item.category === 'piercings') {
+        state.selectedCategory = 'piercing';
+      } else {
+        state.selectedCategory = 'tattoo';
+        state.tattooSubTab = 'quote';
+      }
+      saveState();
+      switchTab('book');
+    }
+
+    // Swipe left/right inside full-screen lightbox on iPhone
+    const lbEl = document.getElementById('tf-lightbox');
+    if (lbEl) {
+      lbEl.addEventListener('touchstart', e => {
+        tfTouchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      lbEl.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].screenX - tfTouchStartX;
+        if (Math.abs(diff) > 40) {
+          stepLightbox(diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    // =========================================================================
+    // 4. CLIENT REVIEWS + PHOTO UPLOAD (SUPABASE + LOCAL FALLBACK)
+    // =========================================================================
+    let tfSelectedRating = 5;
+    let tfLoadedReviews = [];
+
+    document.querySelectorAll('#tf-star-picker span').forEach(star => {
+      star.addEventListener('click', () => {
+        tfSelectedRating = Number(star.dataset.val);
+        document.querySelectorAll('#tf-star-picker span').forEach(s => {
+          s.classList.toggle('active', Number(s.dataset.val) <= tfSelectedRating);
+        });
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function previewReviewPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      document.getElementById('tf-photo-preview').src = URL.createObjectURL(file);
+      document.getElementById('tf-photo-preview-wrap').classList.remove('hidden');
+    }
+
+    function clearReviewPhoto() {
+      const input = document.getElementById('tf-rev-photo');
+      if (input) input.value = '';
+      document.getElementById('tf-photo-preview').src = '';
+      document.getElementById('tf-photo-preview-wrap').classList.add('hidden');
+    }
+
+    function zoomReviewPhoto(idx) {
+      const review = tfLoadedReviews[idx];
+      if (!review || !review.photo_url) return;
+      document.getElementById('tf-rev-zoom-img').src = review.photo_url;
+      document.getElementById('tf-rev-zoom').classList.add('open');
+    }
+
+    // Auto-compress iPhone photos to max 1080px JPEG before upload
+    function compressImage(file, maxSize = 1080, quality = 0.8) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const objUrl = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(objUrl);
+          let { width, height } = img;
+          if (width > maxSize || height > maxSize) {
+            if (width > height) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            } else {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          canvas.toBlob(blob => resolve(blob || file), 'image/jpeg', quality);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(objUrl);
+          resolve(file);
+        };
+        img.src = objUrl;
+      });
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function getLocalReviews() {
+      return JSON.parse(localStorage.getItem('ta2flak_local_reviews') || '[]');
+    }
+
+    function saveLocalReviews(list) {
+      try {
+        localStorage.setItem('ta2flak_local_reviews', JSON.stringify(list));
+      } catch (e) {
+        // Storage quota fallback if large local image
+      }
+    }
+
+    async function loadReviews() {
+      const lang = state.lang || 'en';
+      const list = document.getElementById('tf-review-list');
+      const avgEl = document.getElementById('tf-avg-score');
+      const countEl = document.getElementById('tf-review-count');
+      const googleBtn = document.getElementById('tf-google-review-link');
+      if (!list) return;
+
+      if (googleBtn) {
+        if (GOOGLE_REVIEW_URL && GOOGLE_REVIEW_URL.startsWith('http')) {
+          googleBtn.href = GOOGLE_REVIEW_URL;
+          googleBtn.classList.remove('hidden');
+        } else {
+          googleBtn.classList.add('hidden');
+        }
+      }
+
+      let rows = [];
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from('reviews')
+          .select('client_name, service_type, rating, comment, photo_url, created_at')
+          .eq('approved', true)
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          countEl.textContent = lang === 'es' ? 'No se pudieron cargar reseñas' : 'Could not load reviews';
+          return;
+        }
+        rows = data || [];
+      } else {
+        rows = getLocalReviews();
+      }
+
+      tfLoadedReviews = rows;
+
+      if (rows.length === 0) {
+        avgEl.textContent = '5.0 ★';
+        countEl.textContent = lang === 'es' ? 'Sé el primero en dejar una reseña' : 'Be the first to leave a review';
+        list.innerHTML = `<div class="p-4 rounded-2xl bg-white/95 border border-zinc-300 text-center text-xs text-zinc-500">${
+          lang === 'es' ? 'Las reseñas verificadas de clientes aparecerán aquí.' : 'Verified client reviews and tattoo photos will appear here.'
+        }</div>`;
+        return;
+      }
+
+      const avg = (rows.reduce((sum, r) => sum + Number(r.rating || 5), 0) / rows.length).toFixed(1);
+      avgEl.textContent = `${avg} ★`;
+      countEl.textContent = lang === 'es'
+        ? `Basado en ${rows.length} reseña${rows.length === 1 ? '' : 's'} verificada${rows.length === 1 ? '' : 's'}`
+        : `Based on ${rows.length} verified review${rows.length === 1 ? '' : 's'}`;
+
+      list.innerHTML = rows.map((r, idx) => {
+        const rating = Math.min(5, Math.max(1, Number(r.rating || 5)));
+        const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        const date = new Date(r.created_at).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', {
+          month: 'short', day: 'numeric', year: 'numeric'
+        });
+
+        const validPhoto = r.photo_url && (r.photo_url.startsWith('https://') || r.photo_url.startsWith('data:image/'));
+        const photoHtml = validPhoto
+          ? `<img src="${escapeHtml(r.photo_url)}" onclick="zoomReviewPhoto(${idx})" alt="Client tattoo or piercing" loading="lazy" class="w-full max-h-64 object-cover rounded-xl mt-2.5 border border-zinc-200 cursor-pointer" />`
+          : '';
+
+        return `
+          <div class="p-4 rounded-2xl bg-white/95 border border-zinc-300 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-extrabold text-zinc-950">${escapeHtml(r.client_name)}</span>
+              <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-100 border border-zinc-300 text-zinc-700">${escapeHtml(r.service_type || 'Tattoo')}</span>
+            </div>
+            <div class="text-amber-500 text-sm tracking-wider mt-1">${stars}</div>
+            <p class="text-xs text-zinc-800 leading-relaxed mt-2">${escapeHtml(r.comment)}</p>
+            ${photoHtml}
+            <div class="text-[10px] font-mono text-zinc-400 mt-2.5">${date}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function submitReview(e) {
+      e.preventDefault();
+      const lang = state.lang || 'en';
+      const btn = document.getElementById('tf-rev-btn');
+      const msg = document.getElementById('tf-review-msg');
+
+      const client_name = document.getElementById('tf-rev-name').value.trim();
+      const service_type = document.getElementById('tf-rev-service').value;
+      const comment = document.getElementById('tf-rev-comment').value.trim();
+      const fileInput = document.getElementById('tf-rev-photo');
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!client_name || !comment) return;
+
+      btn.disabled = true;
+      btn.textContent = file
+        ? (lang === 'es' ? 'Subiendo foto...' : 'Uploading photo...')
+        : (lang === 'es' ? 'Enviando...' : 'Submitting...');
+      msg.textContent = '';
+
+      let photo_url = null;
+
+      try {
+        if (supabaseClient) {
+          if (file) {
+            const compressed = await compressImage(file);
+            const fileName = `review-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+
+            const { error: uploadError } = await supabaseClient.storage
+              .from('review-photos')
+              .upload(fileName, compressed, { contentType: 'image/jpeg' });
+
+            if (uploadError) {
+              throw new Error(lang === 'es' ? 'Error al subir la foto. Intenta sin foto.' : 'Photo failed to upload. Try a smaller image.');
+            }
+
+            const { data: urlData } = supabaseClient.storage
+              .from('review-photos')
+              .getPublicUrl(fileName);
+            photo_url = urlData.publicUrl;
+          }
+
+          const { error } = await supabaseClient.from('reviews').insert([{
+            client_name,
+            service_type,
+            rating: tfSelectedRating,
+            comment,
+            photo_url,
+            approved: false
+          }]);
+
+          if (error) throw error;
+
+          msg.className = 'text-xs font-bold text-center text-emerald-700';
+          msg.textContent = lang === 'es'
+            ? '¡Gracias! Tu reseña fue enviada para verificación.'
+            : 'Thank you! Your review has been sent for verification.';
+        } else {
+          // Local preview mode when Supabase keys aren't pasted yet
+          if (file) {
+            const compressed = await compressImage(file, 720, 0.72);
+            photo_url = await blobToDataUrl(compressed);
+          }
+          const localList = getLocalReviews();
+          localList.unshift({
+            client_name,
+            service_type,
+            rating: tfSelectedRating,
+            comment,
+            photo_url,
+            created_at: new Date().toISOString()
+          });
+          saveLocalReviews(localList);
+          loadReviews();
+
+          msg.className = 'text-xs font-bold text-center text-emerald-700';
+          msg.textContent = lang === 'es'
+            ? '¡Reseña guardada (modo vista previa local)!'
+            : 'Review posted (local preview mode — add Supabase keys to go live for everyone).';
+        }
+
+        document.getElementById('tf-review-form').reset();
+        clearReviewPhoto();
+        tfSelectedRating = 5;
+        document.querySelectorAll('#tf-star-picker span').forEach(s => s.classList.add('active'));
+      } catch (err) {
+        console.error('Review submit error:', err);
+        msg.className = 'text-xs font-bold text-center text-red-600';
+        msg.textContent = err.message || (lang === 'es' ? 'Error al enviar la reseña.' : 'Error sending review. Please try again.');
+      }
+
+      btn.disabled = false;
+      btn.textContent = lang === 'es' ? 'Enviar Reseña' : 'Submit Review';
+    }
+
+    // =========================================================================
+    // 5. FREE TATTOO QUOTE ESTIMATOR LOGIC
     // =========================================================================
     const quoteSizes = [
       { id: 'micro', en: 'Tiny / Micro (1–2")', es: 'Mini / Micro (1–2")', min: 100, max: 140, hrs: '1 Hr', dep: 50 },
@@ -785,7 +1406,7 @@
     }
 
     // =========================================================================
-    // APP STATE & NAVIGATION HANDLERS
+    // 6. APP STATE & NAVIGATION HANDLERS
     // =========================================================================
     function saveState() {
       localStorage.setItem('ta2flak_state', JSON.stringify(state));
@@ -809,10 +1430,11 @@
     function toggleAppLang() {
       state.lang = state.lang === 'es' ? 'en' : 'es';
       saveState();
+      loadReviews();
     }
 
     function switchTab(tabName) {
-      ['book', 'pass', 'rewards', 'giveaways'].forEach(t => {
+      ['book', 'work', 'pass', 'rewards', 'giveaways'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
         const nav = document.getElementById('nav-' + t);
         if (t === tabName) {
@@ -823,6 +1445,11 @@
           nav.classList.add('text-zinc-500');
         }
       });
+
+      if (tabName === 'work') {
+        renderPortfolio();
+        loadReviews();
+      }
     }
 
     function setServiceCategory(cat) {
@@ -927,7 +1554,7 @@
     }
 
     // =========================================================================
-    // BILINGUAL RECEIPT-GATED ROLL THE DICE + ADMIN GENERATOR
+    // 7. BILINGUAL RECEIPT-GATED ROLL THE DICE + ADMIN GENERATOR
     // =========================================================================
     const DICE_DEALS = [
       {
@@ -1077,7 +1704,6 @@
             return;
           }
         } else {
-          // Local storage fallback when Supabase keys are not yet entered
           const localList = getLocalDiceCodes();
           const item = localList.find(c => c.code === code);
           if (!item) {
@@ -1208,8 +1834,8 @@
       listEl.innerHTML = rows.map(row => `
         <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #eee;">
           <div>
-            <strong>${row.code}</strong> ${row.client_name ? `(${row.client_name})` : ""}
-            ${row.prize_won ? `<div style="color:#555; font-size:11px;">Won: ${row.prize_won}</div>` : ""}
+            <strong>${escapeHtml(row.code)}</strong> ${row.client_name ? `(${escapeHtml(row.client_name)})` : ""}
+            ${row.prize_won ? `<div style="color:#555; font-size:11px;">Won: ${escapeHtml(row.prize_won)}</div>` : ""}
           </div>
           <span style="font-weight:700; color:${row.used ? "#888" : "#2b9348"};">
             ${row.used ? "USED" : "ACTIVE"}
@@ -1219,7 +1845,7 @@
     }
 
     // =========================================================================
-    // MAIN RENDER LOOP
+    // 8. MAIN RENDER LOOP
     // =========================================================================
     function renderAll() {
       const lang = state.lang || 'en';
@@ -1234,6 +1860,16 @@
         ideaBox.placeholder = lang === 'es'
           ? 'ej. Letras chicanas "Bronx" con una rosa en línea fina y reloj en mi antebrazo...'
           : 'e.g. Chicano script "Bronx" with a fine-line rose and clock on my inner forearm...';
+      }
+
+      const revNameBox = document.getElementById('tf-rev-name');
+      if (revNameBox) {
+        revNameBox.placeholder = lang === 'es' ? 'Tu Nombre o Usuario de IG' : 'Your Name or IG Handle';
+      }
+
+      const revCommentBox = document.getElementById('tf-rev-comment');
+      if (revCommentBox) {
+        revCommentBox.placeholder = lang === 'es' ? '¿Cómo fue tu experiencia en el estudio?' : 'How was your session?';
       }
 
       const toggleLabel = lang === 'es' ? 'ENGLISH' : 'ESPAÑOL';
@@ -1252,6 +1888,23 @@
               ? `Faltan ${500 - state.points} pts para Acceso Prioritario VIP (500 pts)`
               : `${500 - state.points} pts until VIP Priority Weekend Access (500 pts)`);
 
+      // Work sub-tab state
+      const isGalleryTab = state.workSubTab !== 'reviews';
+      const galBtn = document.getElementById('work-sub-gallery');
+      const revBtn = document.getElementById('work-sub-reviews');
+      if (galBtn && revBtn) {
+        galBtn.className = isGalleryTab
+          ? 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-zinc-950 text-white transition'
+          : 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+        revBtn.className = !isGalleryTab
+          ? 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-zinc-950 text-white transition'
+          : 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg text-zinc-600 hover:text-zinc-950 transition';
+        document.getElementById('workGalleryView').classList.toggle('hidden', !isGalleryTab);
+        document.getElementById('workReviewsView').classList.toggle('hidden', isGalleryTab);
+      }
+      renderPortfolio();
+
+      // Book category state
       const isTattoo = state.selectedCategory === 'tattoo';
       document.getElementById('cat-tattoo').className = isTattoo
         ? 'py-2 text-xs font-bold uppercase tracking-wider rounded-lg bg-zinc-950 text-white transition'
@@ -1397,6 +2050,7 @@
     }
 
     renderAll();
+    loadReviews();
   </script>
 </body>
 </html>
