@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ta2flak-cache-v6.2';
+const CACHE_NAME = 'ta2flak-cache-v6.3';
 const ASSETS = [
   './',
   './index.html',
