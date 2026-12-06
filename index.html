@@ -363,8 +363,8 @@
             <span id="portfolioCountBadge" class="text-[11px] font-mono font-bold text-zinc-600 shrink-0">0 PHOTOS</span>
           </div>
 
-          <!-- Category Filter Pills -->
-          <div id="portfolioFilters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <!-- Category Filter Pills (Auto-rendered by JS) -->
+          <div id="portfolioFilters" class="flex gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pb-1"></div>
 
           <!-- 2-Column Square Grid -->
           <div id="tf-portfolio-grid" class="grid grid-cols-2 gap-2.5 pb-4"></div>
@@ -731,24 +731,24 @@
 
     const STUDIO_ADMIN_PIN = "0422"; // Change to your private 4-digit PIN
 
-    // ADD YOUR UPLOADED GITHUB PHOTO FILENAMES HERE (keep filenames lowercase, no spaces)
-    // Categories: 'tattoos' | 'script' | 'piercings'
+    // PORTFOLIO PHOTOS & STYLE TAGS
+    // Style IDs: 'portraits' | 'black-grey' | 'fineline' | 'color' | 'lettering' | 'cover-ups' | 'traditional' | 'mini'
     const PORTFOLIO_ITEMS = [
-  { src: './Portrait.jpeg',           category: 'tattoos', title: 'Portrait' },
-  { src: './Names.jpeg',              category: 'script',  title: 'Names' },
-  { src: './FinelineColor.jpeg',      category: 'tattoos', title: 'Fineline Color' },
-  { src: './Black&greyRealism.jpeg',  category: 'tattoos', title: 'Black & Grey Realism' },
-  { src: './FinelineBlack&grey.jpeg', category: 'tattoos', title: 'Fineline Black & Grey' },
-  { src: './Chicano.jpeg',            category: 'tattoos', title: 'Chicano' },
-  { src: './Color.jpeg',              category: 'tattoos', title: 'Color' },
-  { src: './Black&grey.jpeg',         category: 'tattoos', title: 'Black & Grey' },
-  { src: './Matching2.jpeg',          category: 'tattoos', title: 'Matching 2' },
-  { src: './Matching.jpeg',           category: 'tattoos', title: 'Matching' },
-  { src: './Coverup2.jpeg',           category: 'tattoos', title: 'Coverup 2' },
-  { src: './Coverup1.jpeg',           category: 'tattoos', title: 'Coverup 1' },
-  { src: './Custom.jpeg',             category: 'tattoos', title: 'Custom' },
-  { src: './FinelineScript .jpeg',    category: 'script',  title: 'Fineline Script' },
-];
+      { src: './Portrait.jpeg',           category: ['portraits', 'black-grey'],              title: 'Portrait' },
+      { src: './Names.jpeg',              category: ['lettering', 'portraits', 'black-grey'], title: 'Names' },
+      { src: './FinelineColor.jpeg',      category: ['fineline', 'color'],                    title: 'Fineline Color' },
+      { src: './Black&greyRealism.jpeg',  category: ['black-grey', 'portraits'],              title: 'Black & Grey Realism' },
+      { src: './FinelineBlack&grey.jpeg', category: ['fineline', 'black-grey'],               title: 'Fineline Black & Grey' },
+      { src: './Chicano.jpeg',            category: ['black-grey', 'lettering'],              title: 'Chicano' },
+      { src: './Color.jpeg',              category: ['color', 'traditional'],                 title: 'Color' },
+      { src: './Black&grey.jpeg',         category: ['black-grey', 'traditional'],            title: 'Black & Grey' },
+      { src: './Matching2.jpeg',          category: ['mini', 'fineline'],                     title: 'Matching 2' },
+      { src: './Matching.jpeg',           category: ['mini', 'fineline'],                     title: 'Matching' },
+      { src: './Coverup2.jpeg',           category: ['cover-ups'],                            title: 'Coverup 2' },
+      { src: './Coverup1.jpeg',           category: ['cover-ups'],                            title: 'Coverup 1' },
+      { src: './Custom.jpeg',             category: ['black-grey'],                           title: 'Custom' },
+      { src: './FinelineScript .jpeg',    category: ['fineline', 'lettering', 'color'],       title: 'Fineline Script' }
+    ];
 
     // =========================================================================
     // 2. APP STATE & SERVICE DATA
@@ -864,11 +864,20 @@
     // 3. PORTFOLIO GALLERY & FULL-SCREEN LIGHTBOX
     // =========================================================================
     const portfolioFilterOptions = [
-      { id: 'all',       en: 'All Work',  es: 'Todo' },
-      { id: 'tattoos',   en: 'Tattoos',   es: 'Tatuajes' },
-      { id: 'script',    en: 'Script',    es: 'Letras' },
-      { id: 'piercings', en: 'Piercings', es: 'Perforaciones' }
+      { id: 'all',         en: 'All Work',     es: 'Todo' },
+      { id: 'portraits',   en: 'Portraits',    es: 'Retratos' },
+      { id: 'black-grey',  en: 'Black & Grey', es: 'Negro y Gris' },
+      { id: 'fineline',    en: 'Fineline',     es: 'Línea Fina' },
+      { id: 'color',       en: 'Color',        es: 'Color' },
+      { id: 'lettering',   en: 'Lettering',    es: 'Letras' },
+      { id: 'cover-ups',   en: 'Cover Ups',    es: 'Cover Ups' },
+      { id: 'traditional', en: 'Traditional',  es: 'Tradicional' },
+      { id: 'mini',        en: 'Mini',         es: 'Mini' }
     ];
+
+    if (!portfolioFilterOptions.some(o => o.id === state.portfolioFilter)) {
+      state.portfolioFilter = 'all';
+    }
 
     let tfFilteredPortfolio = [...PORTFOLIO_ITEMS];
     let tfCurrentLightboxIdx = 0;
@@ -894,7 +903,7 @@
 
       filterBar.innerHTML = portfolioFilterOptions.map(opt => {
         const active = state.portfolioFilter === opt.id;
-        return `<button onclick="filterPortfolio('${opt.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 border transition ${
+        return `<button onclick="filterPortfolio('${opt.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 whitespace-nowrap border transition ${
           active
             ? 'bg-red-600 text-white border-red-600 shadow-sm'
             : 'bg-white/95 text-zinc-800 border-zinc-300 hover:border-zinc-950'
@@ -903,7 +912,11 @@
 
       tfFilteredPortfolio = state.portfolioFilter === 'all'
         ? [...PORTFOLIO_ITEMS]
-        : PORTFOLIO_ITEMS.filter(item => item.category === state.portfolioFilter);
+        : PORTFOLIO_ITEMS.filter(item =>
+            Array.isArray(item.category)
+              ? item.category.includes(state.portfolioFilter)
+              : item.category === state.portfolioFilter
+          );
 
       if (countBadge) {
         countBadge.textContent = `${tfFilteredPortfolio.length} ${lang === 'es' ? 'FOTOS' : 'PHOTOS'}`;
@@ -917,7 +930,7 @@
       }
 
       grid.innerHTML = tfFilteredPortfolio.map((item, idx) => {
-        const caption = item[lang] || item.en;
+        const caption = item[lang] || item.en || item.title || '';
         return `
           <div onclick="openLightbox(${idx})" class="relative aspect-square rounded-2xl overflow-hidden bg-zinc-100 border-2 border-zinc-950 shadow-sm cursor-pointer active:scale-[0.98] transition">
             <img
@@ -962,14 +975,19 @@
       const lang = state.lang || 'en';
       const item = tfFilteredPortfolio[tfCurrentLightboxIdx];
       document.getElementById('tf-lb-img').src = item.src;
-      document.getElementById('tf-lb-caption').textContent = item[lang] || item.en;
+      document.getElementById('tf-lb-caption').textContent = item[lang] || item.en || item.title || '';
       document.getElementById('tf-lb-counter').textContent = `${tfCurrentLightboxIdx + 1} / ${tfFilteredPortfolio.length}`;
     }
 
     function bookFromLightbox() {
       const item = tfFilteredPortfolio[tfCurrentLightboxIdx];
+      const isPiercing = item && (
+        Array.isArray(item.category)
+          ? item.category.includes('piercings')
+          : item.category === 'piercings'
+      );
       closeLightbox();
-      if (item && item.category === 'piercings') {
+      if (isPiercing) {
         state.selectedCategory = 'piercing';
       } else {
         state.selectedCategory = 'tattoo';
