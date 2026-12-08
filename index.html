@@ -886,7 +886,7 @@
         titleEs: "Camiseta Logo TA2FLAK",
         subtitle: "Heavyweight White • S-2XL",
         subtitleEs: "Algodón Grueso Blanco • S-2XL",
-        price: "$35",
+        price: "$50",
         category: "apparel",
         badge: "NEW",
         checkoutUrl: "",
@@ -898,7 +898,32 @@
         titleEs: "Camiseta El Tiguere Bronx",
         subtitle: "Heavyweight Black • S-2XL",
         subtitleEs: "Algodón Grueso Negro • S-2XL",
-        price: "$55",
+        price: "$50",
+        category: "apparel",
+        badge: "NEW",
+        checkoutUrl: "",
+        soldOut: true
+      },
+      {
+        src: "Angel.JPG",
+        title: "TA2FLAK Angel Tee",
+        titleEs: "Camiseta Ángel TA2FLAK",
+        subtitle: "Heavyweight Tee • S-2XL",
+        subtitleEs: "Algodón Grueso • S-2XL",
+        price: "$50",
+        category: "apparel",
+        badge: "NEW",
+        checkoutUrl: "",
+        soldOut: false
+      },
+      {
+        src: "Call me front.JPG",
+        backSrc: "Call me back .JPG",
+        title: "TA2FLAK Call Me Tee",
+        titleEs: "Camiseta Call Me TA2FLAK",
+        subtitle: "Front & Back Print • S-2XL",
+        subtitleEs: "Estampado Frente y Espalda • S-2XL",
+        price: "$50",
         category: "apparel",
         badge: "NEW",
         checkoutUrl: "",
@@ -1264,6 +1289,25 @@
       openStudioSMS(lines.join('\n'));
     }
 
+        function toggleMerchSide(idx) {
+      const lang = state.lang || 'en';
+      const item = MERCH_ITEMS[idx];
+      const img = document.getElementById(`merch-img-${idx}`);
+      const badge = document.getElementById(`merch-side-badge-${idx}`);
+      if (!item || !item.backSrc || !img) return;
+
+      const showingBack = img.getAttribute('data-side') === 'back';
+      if (showingBack) {
+        img.src = item.src;
+        img.setAttribute('data-side', 'front');
+        if (badge) badge.textContent = lang === 'es' ? 'FRENTE ↻' : 'FRONT ↻';
+      } else {
+        img.src = item.backSrc;
+        img.setAttribute('data-side', 'back');
+        if (badge) badge.textContent = lang === 'es' ? 'ESPALDA ↻' : 'BACK ↻';
+      }
+    }
+
     function renderMerch() {
       const lang = state.lang || 'en';
       const filterBar = document.getElementById('merchFilters');
@@ -1295,6 +1339,7 @@
         const title = (lang === 'es' && item.titleEs) ? item.titleEs : item.title;
         const subtitle = (lang === 'es' && item.subtitleEs) ? item.subtitleEs : item.subtitle;
         const isApparel = item.category === 'apparel';
+        const hasBack = Boolean(item.backSrc);
         const btnText = item.soldOut
           ? (lang === 'es' ? 'Agotado' : 'Sold Out')
           : (lang === 'es' ? 'Ordenar 💬' : 'Order 💬');
@@ -1318,9 +1363,12 @@
 
         return `
           <div class="rounded-2xl overflow-hidden bg-white/95 border-2 border-zinc-950 shadow-sm flex flex-col justify-between">
-            <div class="relative aspect-square bg-zinc-100">
+            <div class="relative aspect-square bg-zinc-100 ${hasBack ? 'cursor-pointer' : ''}" ${hasBack ? `onclick="toggleMerchSide(${realIdx})"` : ''}>
               ${item.badge ? `<span class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md shadow">${escapeHtml(item.badge)}</span>` : ''}
+              ${hasBack ? `<span id="merch-side-badge-${realIdx}" class="absolute bottom-2 right-2 z-10 bg-zinc-950/85 text-white text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-md shadow backdrop-blur-sm">${lang === 'es' ? 'FRENTE ↻' : 'FRONT ↻'}</span>` : ''}
               <img
+                id="merch-img-${realIdx}"
+                data-side="front"
                 src="${escapeHtml(item.src)}"
                 alt="${escapeHtml(title)}"
                 loading="lazy"
