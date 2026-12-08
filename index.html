@@ -2450,6 +2450,26 @@
 
     renderAll();
     loadReviews();
-  </script>
+  </script><script>
+  // Replace with 1 + your 10-digit studio phone number (numbers only)
+  const TA2FLAK_PHONE = "13472138989";
+
+  function sendMerchOrderSMS(itemName, price, sizeId, fulfillmentId, customerNameId) {
+    const size = document.getElementById(sizeId)?.value || "Standard";
+    const fulfillment = document.getElementById(fulfillmentId)?.value || "Bronx Pickup";
+    const name = document.getElementById(customerNameId)?.value.trim() || "Client";
+
+    const orderText =
+      `Yo Ta2flak, I want to lock in a merch order:\n` +
+      `• Item: ${itemName} ($${price})\n` +
+      `• Size: ${size}\n` +
+      `• Method: ${fulfillment}\n` +
+      `• Name: ${name}`;
+
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const separator = isIOS ? "&" : "?";
+    window.location.href = `sms:${TA2FLAK_PHONE}${separator}body=${encodeURIComponent(orderText)}`;
+  }
+</script>
 </body>
 </html>
