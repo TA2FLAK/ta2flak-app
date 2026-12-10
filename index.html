@@ -139,8 +139,8 @@
           <div class="w-8 h-8 rounded-xl bg-zinc-100 border border-zinc-300 flex items-center justify-center shrink-0 text-sm">🔒</div>
           <div>
             <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-950" data-en="Deposit-Gated Private Location" data-es="Ubicación Privada con Depósito">Deposit-Gated Private Location</h2>
-            <p class="text-xs text-zinc-600 mt-0.5 leading-relaxed" data-en="Exact Throggs Neck (10465) street address & entry code unlock automatically once your deposit clears." data-es="La dirección exacta en Throggs Neck (10465) y el código de entrada se desbloquean al confirmar tu depósito.">
-              Exact Throggs Neck (10465) street address &amp; entry code unlock automatically once your deposit clears.
+            <p class="text-xs text-zinc-600 mt-0.5 leading-relaxed" data-en="Exact Throggs Neck (10465) street address & entry code unlock only after your deposit payment is confirmed." data-es="La dirección exacta en Throggs Neck (10465) y el código de entrada se desbloquean solo cuando se confirma el pago de tu depósito.">
+              Exact Throggs Neck (10465) street address &amp; entry code unlock only after your deposit payment is confirmed.
             </p>
           </div>
         </div>
@@ -337,7 +337,7 @@
           </button>
         </div>
         <p class="text-[11px] text-center text-zinc-600 bg-white/80 py-1 px-3 rounded-full mx-auto w-fit">
-          <span data-en="Direct Square / Apple Pay checkout • Earns" data-es="Pago directo Square / Apple Pay • Gana">Direct Square / Apple Pay checkout • Earns</span> <span class="text-zinc-950 font-bold">+50 Loyalty PTS</span>
+          <span data-en="Address unlocks once deposit is confirmed • Earns" data-es="Dirección se desbloquea al confirmar depósito • Gana">Address unlocks once deposit is confirmed • Earns</span> <span class="text-zinc-950 font-bold">+50 Loyalty PTS</span>
         </p>
       </section>
 
@@ -460,25 +460,58 @@
             </span>
           </div>
 
-          <!-- Locked State -->
+          <!-- Locked State (Never shows street address until deposit is verified) -->
           <div id="passLockedView" class="space-y-4">
             <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
               <div class="text-xs text-zinc-500 uppercase font-mono" data-en="Studio Zone" data-es="Zona del Estudio">Studio Zone</div>
               <div class="text-base font-bold text-zinc-950">Throggs Neck / Bronx, NY 10465</div>
               <div class="pt-2 border-t border-zinc-200">
                 <div class="text-[11px] text-zinc-500 uppercase font-mono" data-en="Exact Street & Entry Code" data-es="Calle Exacta y Código de Entrada">Exact Street &amp; Entry Code</div>
-                <div class="text-sm font-mono text-zinc-400 blur-sm select-none mt-0.5">525 Hollywood Ave, Studio Suite • Code #4650</div>
+                <div class="text-sm font-mono text-zinc-400 select-none mt-0.5">•••••••••••••••••••••• • Code #••••</div>
+              </div>
+              <div id="pendingSessionBox" class="hidden pt-2 border-t border-zinc-200">
+                <div class="text-[10px] text-amber-700 uppercase font-mono font-bold" data-en="Requested Slot (Awaiting Deposit)" data-es="Cita Solicitada (Esperando Depósito)">Requested Slot (Awaiting Deposit)</div>
+                <div id="pendingSessionText" class="text-xs font-bold text-zinc-950 mt-0.5"></div>
               </div>
             </div>
-            <p class="text-xs text-zinc-600 leading-relaxed" data-en="To protect private studio security and 1-on-1 sessions, your exact address and buzzer instructions reveal here immediately after your deposit clears." data-es="Para proteger la seguridad del estudio privado, la dirección exacta y el código se revelan aquí al confirmar tu depósito.">
-              To protect private studio security and 1-on-1 sessions, your exact address and buzzer instructions reveal here immediately after your deposit clears.
+
+            <p class="text-xs text-zinc-600 leading-relaxed" data-en="To protect private studio security and 1-on-1 sessions, your exact address and entry code stay hidden until your deposit payment is confirmed." data-es="Para proteger la seguridad del estudio privado, la dirección exacta y el código permanecen ocultos hasta confirmar el pago de tu depósito.">
+              To protect private studio security and 1-on-1 sessions, your exact address and entry code stay hidden until your deposit payment is confirmed.
             </p>
-            <button onclick="switchTab('book')" class="w-full py-3 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase tracking-wider" data-en="Book Session to Unlock Address" data-es="Reservar Sesión para Ver Dirección">
-              Book Session to Unlock Address
+
+            <!-- Deposit Unlock Code Gate -->
+            <div class="p-3.5 rounded-xl bg-zinc-950 text-white space-y-2.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold" data-en="Already Paid Your Deposit?" data-es="¿Ya Pagaste Tu Depósito?">Already Paid Your Deposit?</div>
+              <p class="text-[11px] text-zinc-300 leading-snug" data-en="Enter the studio unlock code Ta2flak texted you after confirming your deposit:" data-es="Ingresa el código que Ta2flak te envió por mensaje tras confirmar tu depósito:">
+                Enter the studio unlock code Ta2flak texted you after confirming your deposit:
+              </p>
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="studioUnlockInput"
+                  placeholder="Enter Code"
+                  maxlength="16"
+                  autocomplete="off"
+                  class="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-mono font-bold uppercase text-white focus:outline-none focus:border-emerald-400 select-text"
+                />
+                <button
+                  type="button"
+                  onclick="verifyStudioUnlockCode()"
+                  class="px-3.5 py-2 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-black uppercase tracking-wider shrink-0"
+                  data-en="Unlock"
+                  data-es="Abrir"
+                >
+                  Unlock
+                </button>
+              </div>
+            </div>
+
+            <button onclick="switchTab('book')" class="w-full py-3 rounded-xl bg-zinc-100 border border-zinc-300 text-zinc-950 text-xs font-black uppercase tracking-wider" data-en="Book Session / Send Deposit Request" data-es="Reservar Sesión / Enviar Solicitud de Depósito">
+              Book Session / Send Deposit Request
             </button>
           </div>
 
-          <!-- Unlocked State -->
+          <!-- Unlocked State (Only shown after deposit unlock code is verified) -->
           <div id="passUnlockedView" class="hidden space-y-4">
             <div class="p-4 rounded-xl bg-zinc-50 border-2 border-emerald-600 space-y-2.5">
               <div class="flex justify-between items-start">
@@ -844,7 +877,21 @@
 
       <!-- Hidden Admin Tools (Only shown after PIN) -->
       <div id="admin-unlocked-content" style="display:none;">
-        <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:12px; padding:16px; margin-top:8px; text-align:left; color:#111;">
+        <!-- Studio Address Unlock Code Card -->
+        <div style="background:#111; color:#fff; border-radius:12px; padding:14px; margin-top:8px; margin-bottom:12px; text-align:left;">
+          <div style="font-size:11px; font-weight:700; color:#34d399; letter-spacing:1px;">DEPOSIT ADDRESS UNLOCK CODE</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span id="admin-studio-unlock-val" style="font-size:20px; font-weight:800; letter-spacing:2px;">10465VIP</span>
+            <button onclick="copyUnlockPassMessage()" style="padding:7px 12px; background:#10b981; color:#111; font-size:12px; font-weight:800; border:none; border-radius:8px; cursor:pointer;">
+              Copy Text for Client
+            </button>
+          </div>
+          <div style="font-size:11px; color:#ccc; margin-top:6px;">
+            Text this code to clients ONLY after their deposit payment clears so they can unlock 525 Hollywood Ave in the Pass tab.
+          </div>
+        </div>
+
+        <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:12px; padding:16px; text-align:left; color:#111;">
           <h4 style="margin:0 0 8px; font-size:16px; font-weight:800;">🎟️ Generate Receipt Dice Code</h4>
           <input
             id="admin-dice-client"
@@ -884,6 +931,7 @@
     // =========================================================================
     const SQUARE_BOOKING_URL = "";
     const GOOGLE_REVIEW_URL = ""; // Paste your Google Business Profile review link here (optional)
+    const STUDIO_UNLOCK_CODE = "10465VIP"; // Secret code you text clients ONLY after deposit clears
 
     // PASTE YOUR SUPABASE URL & ANON KEY BELOW (Falls back to local device storage if blank)
     const SUPABASE_URL = "YOUR_SUPABASE_URL";
@@ -1144,6 +1192,7 @@
     const defaultState = {
       points: 150,
       depositPaid: false,
+      pendingBooking: false,
       selectedCategory: 'tattoo',
       tattooSubTab: 'quote',
       workSubTab: 'gallery',
@@ -1533,7 +1582,6 @@
       const topTotal = document.getElementById('merchCartTopBarTotal');
       if (!itemsEl || !summaryEl) return;
 
-      // Clean out any invalid indices
       state.merchCart = state.merchCart.filter(c => MERCH_ITEMS[c.itemIdx] && !MERCH_ITEMS[c.itemIdx].soldOut);
 
       const totals = calculateCombinedMerchTotals();
@@ -2246,7 +2294,7 @@
     }
 
     // =========================================================================
-    // 7. APP STATE & NAVIGATION HANDLERS
+    // 7. APP STATE & NAVIGATION HANDLERS (DEPOSIT-GATED ADDRESS)
     // =========================================================================
     function saveState() {
       localStorage.setItem('ta2flak_state', JSON.stringify(state));
@@ -2265,6 +2313,14 @@
         navigator.clipboard.writeText(txt).catch(() => {});
       }
       showToast((state.lang === 'es' ? 'Copiado: ' : 'Copied: ') + txt);
+    }
+
+    function copyUnlockPassMessage() {
+      const msg =
+        `Your TA2FLAK deposit is confirmed! 🔒✅\n` +
+        `Open https://www.ta2flak.com → tap the PASS tab and enter unlock code: ${STUDIO_UNLOCK_CODE}\n` +
+        `That will reveal the exact 10465 studio address and arrival check-in details.`;
+      copyText(msg);
     }
 
     function toggleAppLang() {
@@ -2336,29 +2392,62 @@
         return;
       }
 
+      let depositAmt = 50;
       if (state.selectedCategory === 'tattoo') {
         if (state.selectedServiceIdx === -1 && state.aiQuoteSummary) {
+          depositAmt = state.aiQuoteDepositAmt || 50;
           state.bookedServiceName = `${state.aiQuoteSummary} [${state.aiQuotePriceRange}] (${state.selectedDate} • ${state.selectedTime})`;
         } else {
           const idx = Math.max(0, state.selectedServiceIdx);
           const svc = tattooServices[idx];
+          depositAmt = svc.deposit;
           state.bookedServiceName = `${svc[lang]} (${state.selectedDate} • ${state.selectedTime})`;
         }
       } else {
+        depositAmt = 20;
         const pName = lang === 'es' ? (state.selectedPiercingNameEs || state.selectedPiercingName) : state.selectedPiercingName;
         state.bookedServiceName = `${lang === 'es' ? 'Perforación' : 'Piercing'}: ${pName} (${state.selectedDate} • ${state.selectedTime})`;
       }
 
+      // Keep depositPaid FALSE until payment is confirmed and unlock code is entered
+      state.pendingBooking = true;
+      saveState();
+      switchTab('pass');
+
       if (SQUARE_BOOKING_URL && SQUARE_BOOKING_URL.startsWith('http')) {
-        window.open(SQUARE_BOOKING_URL, '_blank');
+        showToast(lang === 'es' ? 'Completa tu depósito para desbloquear la dirección' : 'Complete your deposit to unlock the studio address');
+        window.open(SQUARE_BOOKING_URL, '_blank', 'noopener');
         return;
       }
 
-      state.depositPaid = true;
-      state.points += 50;
-      saveState();
-      showToast(lang === 'es' ? '¡Depósito Pagado! Dirección 10465 Desbloqueada +50 PTS' : 'Deposit Paid! 10465 Address Unlocked +50 PTS');
-      switchTab('pass');
+      const smsText = lang === 'es'
+        ? `Qué lo qué Ta2flak, quiero reservar y enviar mi depósito de $${depositAmt}:\n• Servicio: ${state.bookedServiceName}\n• Zona: Throggs Neck (10465)\nEnvíame el enlace de pago para desbloquear la dirección.`
+        : `Yo Ta2flak, I want to lock in my slot and pay the $${depositAmt} deposit:\n• Session: ${state.bookedServiceName}\n• Studio: Throggs Neck (10465)\nSend me the deposit link so I can unlock the studio address.`;
+
+      showToast(lang === 'es' ? 'Solicitud lista — envía el depósito para desbloquear dirección' : 'Slot requested — send deposit to unlock studio address');
+      openStudioSMS(smsText);
+    }
+
+    function verifyStudioUnlockCode() {
+      const lang = state.lang || 'en';
+      const inputEl = document.getElementById('studioUnlockInput');
+      if (!inputEl) return;
+      const entered = inputEl.value.trim().toUpperCase();
+
+      if (!entered) {
+        showToast(lang === 'es' ? 'Ingresa el código de desbloqueo' : 'Enter your studio unlock code');
+        return;
+      }
+
+      if (entered === STUDIO_UNLOCK_CODE.toUpperCase()) {
+        state.depositPaid = true;
+        state.pendingBooking = false;
+        state.points += 50;
+        saveState();
+        showToast(lang === 'es' ? '¡Depósito Confirmado! Dirección 10465 Desbloqueada +50 PTS' : 'Deposit Confirmed! 10465 Address Unlocked +50 PTS');
+      } else {
+        showToast(lang === 'es' ? 'Código inválido. Verifica el mensaje de Ta2flak.' : 'Invalid code. Check the text sent by Ta2flak.');
+      }
     }
 
     function redeemPerk(idx) {
@@ -2462,6 +2551,8 @@
     }
 
     function openAdminModal() {
+      const codeDisplay = document.getElementById("admin-studio-unlock-val");
+      if (codeDisplay) codeDisplay.textContent = STUDIO_UNLOCK_CODE;
       document.getElementById("admin-modal").style.display = "block";
     }
 
@@ -2721,6 +2812,11 @@
         revCommentBox.placeholder = lang === 'es' ? '¿Cómo fue tu experiencia en el estudio?' : 'How was your session?';
       }
 
+      const unlockInputBox = document.getElementById('studioUnlockInput');
+      if (unlockInputBox) {
+        unlockInputBox.placeholder = lang === 'es' ? 'Código de Desbloqueo' : 'Enter Unlock Code';
+      }
+
       // Merch Cart & Custom Merch Form placeholders
       const merchNameBox = document.getElementById('merchCustomerName');
       if (merchNameBox) merchNameBox.placeholder = lang === 'es' ? 'Tu Nombre' : 'Your Name';
@@ -2876,7 +2972,10 @@
         })
         .join('');
 
+      // Studio Pass state (Strict deposit-confirmed gate)
       const badge = document.getElementById('passStatusBadge');
+      const pendingBox = document.getElementById('pendingSessionBox');
+      const pendingText = document.getElementById('pendingSessionText');
       if (state.depositPaid) {
         document.getElementById('passLockedView').classList.add('hidden');
         document.getElementById('passUnlockedView').classList.remove('hidden');
@@ -2884,7 +2983,18 @@
         badge.textContent = lang === 'es' ? 'DESBLOQUEADO • 10465' : 'UNLOCKED • 10465';
         badge.className = 'text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold';
       } else {
-        badge.textContent = lang === 'es' ? 'DEPÓSITO REQUERIDO' : 'DEPOSIT REQUIRED';
+        document.getElementById('passLockedView').classList.remove('hidden');
+        document.getElementById('passUnlockedView').classList.add('hidden');
+        if (state.pendingBooking && state.bookedServiceName) {
+          badge.textContent = lang === 'es' ? 'DEPÓSITO PENDIENTE' : 'PENDING DEPOSIT';
+          if (pendingBox && pendingText) {
+            pendingText.textContent = state.bookedServiceName;
+            pendingBox.classList.remove('hidden');
+          }
+        } else {
+          badge.textContent = lang === 'es' ? 'DEPÓSITO REQUERIDO' : 'DEPOSIT REQUIRED';
+          if (pendingBox) pendingBox.classList.add('hidden');
+        }
       }
 
       document.getElementById('perksList').innerHTML = perks
