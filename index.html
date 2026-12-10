@@ -912,7 +912,16 @@
             <div id="admin-pass-codes-list" style="font-size:12px; max-height:160px; overflow-y:auto;"></div>
           </div>
         </div>
-
+        <!-- Tool 3: Pending Reviews -->
+        <div style="background:#111; color:#fff; border-radius:12px; padding:14px; margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h4 style="margin:0; font-size:15px;">Pending Reviews</h4>
+            <button type="button" onclick="loadAdminReviews()" style="background:#262626; color:#fff; border:1px solid #444; border-radius:6px; padding:5px 10px; font-size:11px;">
+              Refresh
+            </button>
+          </div>
+          <div id="admin-reviews-list"></div>
+        </div>
         <!-- Tool 2: Receipt Roll-the-Dice Code Generator -->
         <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:12px; padding:16px; text-align:left; color:#111;">
           <h4 style="margin:0 0 8px; font-size:16px; font-weight:800;">🎟️ Generate Receipt Dice Code</h4>
@@ -2115,7 +2124,75 @@
         `;
       }).join('');
     }
+  async function loadAdminReviews() {
+    const container = document.getElementById('admin-reviews-list');
+    if (!container || !supabaseClient) return;
+    container.innerHTML = '<p style="color:#aaa;font-size:13px;">Loading reviews...</p>';
 
+    const { data, error } = await supabaseClient
+      .from('reviews')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      container.innerHTML = `<p style="color:#ff5555;font-size:13px;">Error: ${error.message}</p>`;
+      return;
+    }
+
+    const pending = (data || []).filter(r => !r.approved);
+    if (pending.length === 0) {
+      container.innerHTML = '<p style="color:#888;font-size:13px;">No pending reviews right now.</p>';
+      return;
+    }
+
+    container.innerHTML = pending.map(r => {
+      const name = r.client_name || r.name || 'Client';
+      const service = r.service_type ? ` • ${r.service_type}` : '';
+      const stars = '★'.repeat(Number(r.rating) || 5);
+      const text = r.comment || r.review || r.text || '';
+      return `
+        <div style="border:1px solid #333;border-radius:10px;padding:12px;margin-bottom:10px;background:#161616;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="color:#fff;font-size:14px;">${name}<span style="color:#999;font-weight:normal;">${service}</span></strong>
+            <span style="color:#f5c518;font-size:13px;">${stars}</span>
+          </div>
+          <p style="color:#ddd;font-size:13px;margin:6px 0 10px;">${text}</p>
+          <div style="display:flex;gap:8px;">
+            <button type="button" onclick="approveReview('${r.id}')" style="flex:1;background:#16a34a;color:#fff;border:none;border-radius:8px;padding:10px;font-weight:bold;font-size:13px;">Approve</button>
+            <button type="button" onclick="deleteReview('${r.id}')" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-weight:bold;font-size:13px;">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function approveReview(id) {
+    const { error } = await supabaseClient
+      .from('reviews')
+      .update({ approved: true })
+      .eq('id', id);
+
+    if (error) {
+      alert('Failed to approve: ' + error.message);
+      return;
+    }
+    await loadAdminReviews();
+    if (typeof loadReviews === 'function') loadReviews();
+  }
+
+  async function deleteReview(id) {
+    if (!confirm('Delete this review permanently?')) return;
+    const { error } = await supabaseClient
+      .from('reviews')
+      .delete()
+      .eq('id', id);
+
+    if (error) {
+      alert('Failed to delete: ' + error.message);
+      return;
+    }
+    await loadAdminReviews();
+  }
     async function submitReview(e) {
       e.preventDefault();
       const lang = state.lang || 'en';
