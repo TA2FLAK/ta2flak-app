@@ -923,7 +923,7 @@
           <div id="admin-reviews-list"></div>
         </div>
         <!-- Tool 2: Receipt Roll-the-Dice Code Generator -->
-        <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:12px; padding:16px; text-align:left; color:#111;">
+        <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:12px; padding:16px; text-align:left; color:#111; margin-top:12px;">
           <h4 style="margin:0 0 8px; font-size:16px; font-weight:800;">🎟️ Generate Receipt Dice Code</h4>
           <input
             id="admin-dice-client"
@@ -965,8 +965,8 @@
     const GOOGLE_REVIEW_URL = ""; // Paste your Google Business Profile review link here (optional)
 
     // PASTE YOUR SUPABASE URL & ANON KEY BELOW (Falls back to local device storage if blank)
-    const SUPABASE_URL = "https://onojvayxrffjbukswiid.supabase.co"
-    const SUPABASE_ANON_KEY = "sb_publishable_ebPkFlezGypez7tbeuDd0Q_sM7pTmci"
+    const SUPABASE_URL = "https://onojvayxrffjbukswiid.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_ebPkFlezGypez7tbeuDd0Q_sM7pTmci";
     const supabaseClient = (window.supabase && SUPABASE_URL.startsWith("http"))
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
@@ -1034,98 +1034,85 @@
     // Categories: 'art' | 'custom' | 'apparel'
     // Leave checkoutUrl blank ("") to use direct multi-item SMS cart ordering
     const MERCH_ITEMS = [
-        {
-    src: "OG TEE.JPG",
-    views: [
-      { label: "Black", src: "OG TEE.JPG" },
-      { label: "White", src: "OG TEE white.JPG" }
-    ],
-    title: "TA2FLAK Bronx OG Tee",
-    titleEs: "Camiseta TA2FLAK Bronx OG",
-    subtitle: "7.5oz Heavyweight USA Cotton • Boxy Drop-Shoulder • S-2XL",
-    subtitleEs: "Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
-    price: "$35",
-    category: "apparel",
-    badge: "NEW",
-    checkoutUrl: "",
-    soldOut: false
-  },
-  {
-    src: "Bako black front .JPG",
-    views: [
-      { label: "Black Front", src: "Bako black front .JPG" },
-      { label: "Black Back", src: "Bako black back.JPG" },
-      { label: "White Front", src: "Bako front white .JPG" },
-      { label: "White Back", src: "Bako back white .JPG" }
-    ],
-    title: "Bako Lowrider Tee (Front & Back)",
-    titleEs: "Camiseta Bako Lowrider (Frente y Espalda)",
-    subtitle: "Two-Sided • 7.5oz Heavyweight USA Cotton • Boxy Fit • S-2XL",
-    subtitleEs: "Doble Cara • Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
-    price: "$50",
-    category: "apparel",
-    badge: "NEW",
-    checkoutUrl: "",
-    soldOut: false
-  },
-  {
-    src: "Call me front black.JPG",
-    views: [
-      { label: "Black Front", src: "Call me front black.JPG" },
-      { label: "Black Back", src: "Call me back black.JPG" },
-      { label: "White Front", src: "Call me white front.JPG" },
-      { label: "White Back", src: "Call me white back.JPG" }
-    ],
-    title: "Call Me Martini Tee (Front & Back)",
-    titleEs: "Camiseta Call Me Martini (Frente y Espalda)",
-    subtitle: "Two-Sided • 7.5oz Heavyweight USA Cotton • Boxy Fit • S-2XL",
-    subtitleEs: "Doble Cara • Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
-    price: "$50",
-    category: "apparel",
-    badge: "NEW",
-    checkoutUrl: "",
-    soldOut: false
-  },
-  {
-    src: "Showing love.JPG",
-    views: [
-      { label: "Black", src: "Showing love.JPG" },
-      { label: "White", src: "Showing love white .JPG" }
-    ],
-    title: "Showing Love Heart Tee",
-    titleEs: "Camiseta Corazón Showing Love",
-    subtitle: "7.5oz Heavyweight USA Cotton • Boxy Drop-Shoulder • S-2XL",
-    subtitleEs: "Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
-    price: "$35",
-    category: "apparel",
-    badge: "NEW",
-    checkoutUrl: "",
-    soldOut: false
-  },
-  {
-    src: "The light.JPG",
-    views: [
-      { label: "Black", src: "The light.JPG" },
-      { label: "White", src: "The light white.JPG" }
-    ],
-    title: "The Light Angel Tee",
-    titleEs: "Camiseta Ángel The Light",
-    subtitle: "7.5oz Heavyweight USA Cotton • Boxy Drop-Shoulder • S-2XL",
-    subtitleEs: "Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
-    price: "$35",
-    category: "apparel",
-    badge: "NEW",
-    checkoutUrl: "",
-    soldOut: false
-  },
       {
-        src: "Call me front.JPG",
-        backSrc: "Call me back .JPG",
-        title: "TA2FLAK Call Me Tee",
-        titleEs: "Camiseta Call Me TA2FLAK",
-        subtitle: "Front & Back Print • S-2XL",
-        subtitleEs: "Estampado Frente y Espalda • S-2XL",
+        src: "Bx black .jpg",
+        views: [
+          { label: "Black", src: "Bx black .jpg" },
+          { label: "White", src: "Bx.JPG" }
+        ],
+        title: "TA2FLAK Bronx OG Tee",
+        titleEs: "Camiseta TA2FLAK Bronx OG",
+        subtitle: "7.5oz Heavyweight USA Cotton • Boxy Drop-Shoulder • S-2XL",
+        subtitleEs: "Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
+        price: "$35",
+        category: "apparel",
+        badge: "NEW",
+        checkoutUrl: "",
+        soldOut: false
+      },
+      {
+        src: "Bako black front .JPG",
+        views: [
+          { label: "Black Front", src: "Bako black front .JPG" },
+          { label: "Black Back", src: "Bako black back.JPG" },
+          { label: "White Front", src: "Bako front white .JPG" },
+          { label: "White Back", src: "Bako back white .JPG" }
+        ],
+        title: "Bako Lowrider Tee (Front & Back)",
+        titleEs: "Camiseta Bako Lowrider (Frente y Espalda)",
+        subtitle: "Two-Sided • 7.5oz Heavyweight USA Cotton • Boxy Fit • S-2XL",
+        subtitleEs: "Doble Cara • Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
         price: "$50",
+        category: "apparel",
+        badge: "NEW",
+        checkoutUrl: "",
+        soldOut: false
+      },
+      {
+        src: "Call me front black.JPG",
+        views: [
+          { label: "Black Front", src: "Call me front black.JPG" },
+          { label: "Black Back", src: "Call me back black.JPG" },
+          { label: "White Front", src: "Call me white front.JPG" },
+          { label: "White Back", src: "Call me white back.JPG" }
+        ],
+        title: "Call Me Martini Tee (Front & Back)",
+        titleEs: "Camiseta Call Me Martini (Frente y Espalda)",
+        subtitle: "Two-Sided • 7.5oz Heavyweight USA Cotton • Boxy Fit • S-2XL",
+        subtitleEs: "Doble Cara • Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
+        price: "$50",
+        category: "apparel",
+        badge: "NEW",
+        checkoutUrl: "",
+        soldOut: false
+      },
+      {
+        src: "Showing love black.JPG",
+        views: [
+          { label: "Black", src: "Showing love black.JPG" },
+          { label: "White", src: "Showing love white .JPG" }
+        ],
+        title: "Showing Love Heart Tee",
+        titleEs: "Camiseta Corazón Showing Love",
+        subtitle: "7.5oz Heavyweight USA Cotton • Boxy Drop-Shoulder • S-2XL",
+        subtitleEs: "Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
+        price: "$35",
+        category: "apparel",
+        badge: "NEW",
+        checkoutUrl: "",
+        soldOut: false
+      },
+      {
+        src: "The light.JPG",
+        views: [
+          { label: "Black", src: "The light.JPG" },
+          { label: "White", src: "The light white.JPG" }
+        ],
+        title: "The Light Angel Tee",
+        titleEs: "Camiseta Ángel The Light",
+        subtitle: "7.5oz Heavyweight USA Cotton • Boxy Drop-Shoulder • S-2XL",
+        subtitleEs: "Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
+        price: "$35",
         category: "apparel",
         badge: "NEW",
         checkoutUrl: "",
@@ -1135,8 +1122,8 @@
         src: "OOOG WHITE.JPG",
         title: "TA2FLAK OOOG (White)",
         titleEs: "Camiseta OOG TA2FLAK (Blanca)",
-        subtitle: "Heavyweight White • S-2XL",
-        subtitleEs: "Algodón Grueso Blanco • S-2XL",
+        subtitle: "7.5oz Heavyweight USA Cotton • Boxy Fit • S-2XL",
+        subtitleEs: "Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
         price: "$35",
         category: "apparel",
         badge: "NEW",
@@ -1147,8 +1134,8 @@
         src: "OOOG Black.JPG",
         title: "TA2FLAK OOOG (Black)",
         titleEs: "Camiseta OOG TA2FLAK (Negra)",
-        subtitle: "Heavyweight Black • S-2XL",
-        subtitleEs: "Algodón Grueso Negro • S-2XL",
+        subtitle: "7.5oz Heavyweight USA Cotton • Boxy Fit • S-2XL",
+        subtitleEs: "Algodón Grueso 7.5oz • Corte Boxy • S-2XL",
         price: "$35",
         category: "apparel",
         badge: "NEW",
@@ -1593,26 +1580,101 @@
       { id: 'custom',  en: 'Custom Made',        es: 'Personalizado' },
       { id: 'apparel', en: 'Apparel & Stickers', es: 'Ropa y Stickers' }
     ];
-function renderMerchMedia(item, idx) {
-  const views = item.views || [{ label: "", src: item.src }];
-  if (views.length <= 1) {
-    return `<img src="${item.src}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;">`;
-  }
-  return `
-    <div style="position:relative;width:100%;height:100%;">
-      <img id="merch-img-${idx}" src="${views[0].src}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;">
-      <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:rgba(0,0,0,0.75);padding:4px 6px;border-radius:999px;width:max-content;max-width:92%;">
-        ${views.map((v, i) => `
-          <button type="button"
-            onclick="event.stopPropagation();const img=document.getElementById('merch-img-${idx}');img.src='${v.src}';this.parentElement.querySelectorAll('button').forEach(b=>{b.style.background='transparent';b.style.color='#fff';});this.style.background='#fff';this.style.color='#000';"
-            style="border:none;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:700;cursor:pointer;background:${i === 0 ? '#fff' : 'transparent'};color:${i === 0 ? '#000' : '#fff'};">
-            ${v.label}
-          </button>
-        `).join("")}
-      </div>
-    </div>
-  `;
-}
+
+    function handleMerchImgError(imgEl, rawSrc) {
+      const attempt = Number(imgEl.dataset.retry || 0);
+      imgEl.dataset.retry = String(attempt + 1);
+
+      if (attempt === 0) {
+        const swapped = /\.JPG$/.test(rawSrc)
+          ? rawSrc.replace(/\.JPG$/, '.jpg')
+          : rawSrc.replace(/\.jpg$/, '.JPG');
+        if (swapped !== rawSrc) {
+          imgEl.src = swapped;
+          return;
+        }
+      }
+      if (attempt <= 1) {
+        const noSpace = rawSrc.replace(/\s+\.(jpg|JPG|jpeg|JPEG|png|PNG)$/, '.$1');
+        if (noSpace !== rawSrc && noSpace !== imgEl.getAttribute('src')) {
+          imgEl.src = noSpace;
+          return;
+        }
+      }
+      if (attempt <= 2) {
+        const noSpaceLower = rawSrc
+          .replace(/\s+\.(jpg|JPG|jpeg|JPEG|png|PNG)$/, '.$1')
+          .replace(/\.JPG$/, '.jpg');
+        if (noSpaceLower !== imgEl.getAttribute('src')) {
+          imgEl.src = noSpaceLower;
+          return;
+        }
+      }
+
+      imgEl.style.display = 'none';
+      if (imgEl.nextElementSibling) {
+        imgEl.nextElementSibling.style.display = 'flex';
+      }
+    }
+
+    function switchMerchView(btnEl, idx, nextSrc) {
+      const img = document.getElementById(`merch-img-${idx}`);
+      if (img) {
+        img.dataset.retry = '0';
+        img.style.display = 'block';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = 'none';
+        }
+        img.src = nextSrc;
+      }
+      btnEl.parentElement.querySelectorAll('button').forEach(b => {
+        b.style.background = 'transparent';
+        b.style.color = '#fff';
+      });
+      btnEl.style.background = '#fff';
+      btnEl.style.color = '#000';
+    }
+
+    function renderMerchMedia(item, idx) {
+      const views = item.views || [{ label: "", src: item.src }];
+      const firstSrc = escapeHtml(views[0].src);
+      const safeTitle = escapeHtml(item.title);
+      const fallbackBox = `
+        <div style="display:none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-zinc-100 text-zinc-500 text-[10px] font-mono">
+          <span class="text-lg mb-1">📷</span>
+          <span>Upload ${firstSrc}</span>
+        </div>
+      `;
+
+      if (views.length <= 1) {
+        return `
+          <img id="merch-img-${idx}" src="${firstSrc}" alt="${safeTitle}" loading="lazy"
+            onerror="handleMerchImgError(this, '${firstSrc}')"
+            style="width:100%;height:100%;object-fit:cover;display:block;">
+          ${fallbackBox}
+        `;
+      }
+
+      const pillRadius = views.length > 2 ? '14px' : '999px';
+      return `
+        <div style="position:relative;width:100%;height:100%;">
+          <img id="merch-img-${idx}" src="${firstSrc}" alt="${safeTitle}" loading="lazy"
+            onerror="handleMerchImgError(this, '${firstSrc}')"
+            style="width:100%;height:100%;object-fit:cover;display:block;">
+          ${fallbackBox}
+          <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:rgba(0,0,0,0.8);padding:4px 6px;border-radius:${pillRadius};width:max-content;max-width:92%;z-index:10;">
+            ${views.map((v, i) => `
+              <button type="button"
+                onclick="event.stopPropagation();switchMerchView(this, ${idx}, '${escapeHtml(v.src)}');"
+                style="border:none;border-radius:999px;padding:3px 8px;font-size:10px;font-weight:700;cursor:pointer;background:${i === 0 ? '#fff' : 'transparent'};color:${i === 0 ? '#000' : '#fff'};">
+                ${escapeHtml(v.label)}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function filterMerch(cat) {
       state.merchFilter = cat;
       saveState();
@@ -1917,7 +1979,7 @@ function renderMerchMedia(item, idx) {
               ${item.badge ? `<span class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md shadow">${escapeHtml(item.badge)}</span>` : ''}
               ${inCartQty > 0 ? `<span class="absolute top-2 right-2 z-10 bg-emerald-600 text-white text-[9px] font-mono font-black px-2 py-0.5 rounded-md shadow">${inCartQty} ${lang === 'es' ? 'EN CARRITO' : 'IN CART'}</span>` : ''}
               ${hasBack ? `<span id="merch-side-badge-${realIdx}" class="absolute bottom-2 right-2 z-10 bg-zinc-950/85 text-white text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-md shadow backdrop-blur-sm">${lang === 'es' ? 'FRENTE ↻' : 'FRONT ↻'}</span>` : ''}
-${renderMerchMedia(item, realIdx)}
+              ${renderMerchMedia(item, realIdx)}
             </div>
             <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
               <div>
@@ -2184,75 +2246,77 @@ ${renderMerchMedia(item, realIdx)}
         `;
       }).join('');
     }
-  async function loadAdminReviews() {
-    const container = document.getElementById('admin-reviews-list');
-    if (!container || !supabaseClient) return;
-    container.innerHTML = '<p style="color:#aaa;font-size:13px;">Loading reviews...</p>';
 
-    const { data, error } = await supabaseClient
-      .from('reviews')
-      .select('*')
-      .order('created_at', { ascending: false });
+    async function loadAdminReviews() {
+      const container = document.getElementById('admin-reviews-list');
+      if (!container || !supabaseClient) return;
+      container.innerHTML = '<p style="color:#aaa;font-size:13px;">Loading reviews...</p>';
 
-    if (error) {
-      container.innerHTML = `<p style="color:#ff5555;font-size:13px;">Error: ${error.message}</p>`;
-      return;
-    }
+      const { data, error } = await supabaseClient
+        .from('reviews')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-    const pending = (data || []).filter(r => !r.approved);
-    if (pending.length === 0) {
-      container.innerHTML = '<p style="color:#888;font-size:13px;">No pending reviews right now.</p>';
-      return;
-    }
+      if (error) {
+        container.innerHTML = `<p style="color:#ff5555;font-size:13px;">Error: ${error.message}</p>`;
+        return;
+      }
 
-    container.innerHTML = pending.map(r => {
-      const name = r.client_name || r.name || 'Client';
-      const service = r.service_type ? ` • ${r.service_type}` : '';
-      const stars = '★'.repeat(Number(r.rating) || 5);
-      const text = r.comment || r.review || r.text || '';
-      return `
-        <div style="border:1px solid #333;border-radius:10px;padding:12px;margin-bottom:10px;background:#161616;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="color:#fff;font-size:14px;">${name}<span style="color:#999;font-weight:normal;">${service}</span></strong>
-            <span style="color:#f5c518;font-size:13px;">${stars}</span>
+      const pending = (data || []).filter(r => !r.approved);
+      if (pending.length === 0) {
+        container.innerHTML = '<p style="color:#888;font-size:13px;">No pending reviews right now.</p>';
+        return;
+      }
+
+      container.innerHTML = pending.map(r => {
+        const name = r.client_name || r.name || 'Client';
+        const service = r.service_type ? ` • ${r.service_type}` : '';
+        const stars = '★'.repeat(Number(r.rating) || 5);
+        const text = r.comment || r.review || r.text || '';
+        return `
+          <div style="border:1px solid #333;border-radius:10px;padding:12px;margin-bottom:10px;background:#161616;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="color:#fff;font-size:14px;">${name}<span style="color:#999;font-weight:normal;">${service}</span></strong>
+              <span style="color:#f5c518;font-size:13px;">${stars}</span>
+            </div>
+            <p style="color:#ddd;font-size:13px;margin:6px 0 10px;">${text}</p>
+            <div style="display:flex;gap:8px;">
+              <button type="button" onclick="approveReview('${r.id}')" style="flex:1;background:#16a34a;color:#fff;border:none;border-radius:8px;padding:10px;font-weight:bold;font-size:13px;">Approve</button>
+              <button type="button" onclick="deleteReview('${r.id}')" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-weight:bold;font-size:13px;">Delete</button>
+            </div>
           </div>
-          <p style="color:#ddd;font-size:13px;margin:6px 0 10px;">${text}</p>
-          <div style="display:flex;gap:8px;">
-            <button type="button" onclick="approveReview('${r.id}')" style="flex:1;background:#16a34a;color:#fff;border:none;border-radius:8px;padding:10px;font-weight:bold;font-size:13px;">Approve</button>
-            <button type="button" onclick="deleteReview('${r.id}')" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-weight:bold;font-size:13px;">Delete</button>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  async function approveReview(id) {
-    const { error } = await supabaseClient
-      .from('reviews')
-      .update({ approved: true })
-      .eq('id', id);
-
-    if (error) {
-      alert('Failed to approve: ' + error.message);
-      return;
+        `;
+      }).join('');
     }
-    await loadAdminReviews();
-    if (typeof loadReviews === 'function') loadReviews();
-  }
 
-  async function deleteReview(id) {
-    if (!confirm('Delete this review permanently?')) return;
-    const { error } = await supabaseClient
-      .from('reviews')
-      .delete()
-      .eq('id', id);
+    async function approveReview(id) {
+      const { error } = await supabaseClient
+        .from('reviews')
+        .update({ approved: true })
+        .eq('id', id);
 
-    if (error) {
-      alert('Failed to delete: ' + error.message);
-      return;
+      if (error) {
+        alert('Failed to approve: ' + error.message);
+        return;
+      }
+      await loadAdminReviews();
+      if (typeof loadReviews === 'function') loadReviews();
     }
-    await loadAdminReviews();
-  }
+
+    async function deleteReview(id) {
+      if (!confirm('Delete this review permanently?')) return;
+      const { error } = await supabaseClient
+        .from('reviews')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        alert('Failed to delete: ' + error.message);
+        return;
+      }
+      await loadAdminReviews();
+    }
+
     async function submitReview(e) {
       e.preventDefault();
       const lang = state.lang || 'en';
@@ -2849,6 +2913,7 @@ ${renderMerchMedia(item, realIdx)}
         document.getElementById("admin-pin-gate").style.display = "none";
         document.getElementById("admin-unlocked-content").style.display = "block";
         loadRecentDepositCodes();
+        loadAdminReviews();
         loadRecentDiceCodes();
       } else {
         alert("Wrong PIN");
