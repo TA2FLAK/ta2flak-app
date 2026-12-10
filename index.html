@@ -956,8 +956,8 @@
     const GOOGLE_REVIEW_URL = ""; // Paste your Google Business Profile review link here (optional)
 
     // PASTE YOUR SUPABASE URL & ANON KEY BELOW (Falls back to local device storage if blank)
-    const SUPABASE_URL = "YOUR_SUPABASE_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const SUPABASE_URL = "https://onojvayxrffjbukswiid.supabase.co/rest/v1/"
+    const SUPABASE_ANON_KEY = "sb_publishable_ebPkFlezGypez7tbeuDd0Q_sM7pTmci"
     const supabaseClient = (window.supabase && SUPABASE_URL.startsWith("http"))
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
