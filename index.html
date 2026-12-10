@@ -252,7 +252,7 @@
         <div id="piercingMenuCard" class="hidden p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-4">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="STERILE • TITANIUM INCLUDED" data-es="ESTÉRIL • TITANIO INCLUIDO">STERILE • TITANIO INCLUDED</span>
+              <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="STERILE • TITANIUM INCLUDED" data-es="ESTÉRIL • TITANIO INCLUIDO">STERILE • TITANIUM INCLUDED</span>
               <h3 class="text-base font-black tracking-tight text-zinc-950" data-en="PIERCING MENU" data-es="MENÚ DE PERFORACIONES">PIERCING MENU</h3>
               <p class="text-[11px] text-zinc-500" data-en="Tap any option below to select for booking • 18+ ID" data-es="Toca una opción para reservar • ID 18+">Tap any option below to select for booking • 18+ ID</p>
             </div>
@@ -460,7 +460,7 @@
             </span>
           </div>
 
-          <!-- Locked State (Never shows street address until deposit is verified) -->
+          <!-- Locked State (Never shows street address until one-time deposit code is verified) -->
           <div id="passLockedView" class="space-y-4">
             <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
               <div class="text-xs text-zinc-500 uppercase font-mono" data-en="Studio Zone" data-es="Zona del Estudio">Studio Zone</div>
@@ -479,23 +479,24 @@
               To protect private studio security and 1-on-1 sessions, your exact address and entry code stay hidden until your deposit payment is confirmed.
             </p>
 
-            <!-- Deposit Unlock Code Gate -->
+            <!-- One-Time Deposit Unlock Code Gate -->
             <div class="p-3.5 rounded-xl bg-zinc-950 text-white space-y-2.5">
               <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold" data-en="Already Paid Your Deposit?" data-es="¿Ya Pagaste Tu Depósito?">Already Paid Your Deposit?</div>
-              <p class="text-[11px] text-zinc-300 leading-snug" data-en="Enter the studio unlock code Ta2flak texted you after confirming your deposit:" data-es="Ingresa el código que Ta2flak te envió por mensaje tras confirmar tu depósito:">
-                Enter the studio unlock code Ta2flak texted you after confirming your deposit:
+              <p class="text-[11px] text-zinc-300 leading-snug" data-en="Enter the one-time unlock code Ta2flak texted you after confirming your deposit:" data-es="Ingresa el código único que Ta2flak te envió por mensaje tras confirmar tu depósito:">
+                Enter the one-time unlock code Ta2flak texted you after confirming your deposit:
               </p>
               <div class="flex gap-2">
                 <input
                   type="text"
                   id="studioUnlockInput"
-                  placeholder="Enter Code"
+                  placeholder="PASS-XXXX"
                   maxlength="16"
                   autocomplete="off"
                   class="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-mono font-bold uppercase text-white focus:outline-none focus:border-emerald-400 select-text"
                 />
                 <button
                   type="button"
+                  id="studioUnlockBtn"
                   onclick="verifyStudioUnlockCode()"
                   class="px-3.5 py-2 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-black uppercase tracking-wider shrink-0"
                   data-en="Unlock"
@@ -511,7 +512,7 @@
             </button>
           </div>
 
-          <!-- Unlocked State (Only shown after deposit unlock code is verified) -->
+          <!-- Unlocked State (Only shown after one-time deposit unlock code is verified) -->
           <div id="passUnlockedView" class="hidden space-y-4">
             <div class="p-4 rounded-xl bg-zinc-50 border-2 border-emerald-600 space-y-2.5">
               <div class="flex justify-between items-start">
@@ -877,20 +878,42 @@
 
       <!-- Hidden Admin Tools (Only shown after PIN) -->
       <div id="admin-unlocked-content" style="display:none;">
-        <!-- Studio Address Unlock Code Card -->
-        <div style="background:#111; color:#fff; border-radius:12px; padding:14px; margin-top:8px; margin-bottom:12px; text-align:left;">
-          <div style="font-size:11px; font-weight:700; color:#34d399; letter-spacing:1px;">DEPOSIT ADDRESS UNLOCK CODE</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-            <span id="admin-studio-unlock-val" style="font-size:20px; font-weight:800; letter-spacing:2px;">10465VIP</span>
-            <button onclick="copyUnlockPassMessage()" style="padding:7px 12px; background:#10b981; color:#111; font-size:12px; font-weight:800; border:none; border-radius:8px; cursor:pointer;">
-              Copy Text for Client
-            </button>
+        <!-- Tool 1: One-Time Deposit Address Unlock Code Generator -->
+        <div style="background:#111; color:#fff; border-radius:12px; padding:16px; margin-top:8px; margin-bottom:14px; text-align:left;">
+          <h4 style="margin:0 0 6px; font-size:15px; font-weight:800; color:#34d399;">🔐 Generate One-Time Deposit Unlock Code</h4>
+          <p style="margin:0 0 10px; font-size:11px; color:#ccc; line-height:1.4;">
+            Creates a single-use code to unlock <strong>525 Hollywood Ave</strong> in the Pass tab after deposit clears.
+          </p>
+          <input
+            id="admin-pass-client"
+            type="text"
+            placeholder="Client name or IG handle (optional)"
+            class="select-text"
+            style="width:100%; padding:10px; font-size:14px; background:#222; color:#fff; border:1px solid #444; border-radius:8px; margin-bottom:10px; box-sizing:border-box;"
+          />
+          <button
+            onclick="generateDepositUnlockCode()"
+            style="width:100%; padding:12px; background:#10b981; color:#111; font-size:14px; font-weight:800; border:none; border-radius:8px; cursor:pointer;"
+          >
+            + Create Unlock Code &amp; Copy Text
+          </button>
+
+          <div id="admin-generated-pass-box" style="display:none; margin-top:12px; background:#1c1c1e; border:1px dashed #34d399; border-radius:8px; padding:10px;">
+            <div style="font-size:11px; color:#aaa;">One-Time Pass Code (Client Text Copied):</div>
+            <div id="admin-generated-pass-val" style="font-size:20px; font-weight:800; color:#34d399; letter-spacing:2px; margin-top:2px;"></div>
           </div>
-          <div style="font-size:11px; color:#ccc; margin-top:6px;">
-            Text this code to clients ONLY after their deposit payment clears so they can unlock 525 Hollywood Ave in the Pass tab.
+
+          <!-- Recent Deposit Codes Log -->
+          <div style="margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:11px; font-weight:700; color:#aaa;">RECENT DEPOSIT UNLOCK CODES</span>
+              <button onclick="loadRecentDepositCodes()" style="font-size:11px; background:none; border:none; color:#34d399; font-weight:700; cursor:pointer;">Refresh</button>
+            </div>
+            <div id="admin-pass-codes-list" style="font-size:12px; max-height:160px; overflow-y:auto;"></div>
           </div>
         </div>
 
+        <!-- Tool 2: Receipt Roll-the-Dice Code Generator -->
         <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:12px; padding:16px; text-align:left; color:#111;">
           <h4 style="margin:0 0 8px; font-size:16px; font-weight:800;">🎟️ Generate Receipt Dice Code</h4>
           <input
@@ -931,7 +954,6 @@
     // =========================================================================
     const SQUARE_BOOKING_URL = "";
     const GOOGLE_REVIEW_URL = ""; // Paste your Google Business Profile review link here (optional)
-    const STUDIO_UNLOCK_CODE = "10465VIP"; // Secret code you text clients ONLY after deposit clears
 
     // PASTE YOUR SUPABASE URL & ANON KEY BELOW (Falls back to local device storage if blank)
     const SUPABASE_URL = "YOUR_SUPABASE_URL";
@@ -2294,7 +2316,7 @@
     }
 
     // =========================================================================
-    // 7. APP STATE & NAVIGATION HANDLERS (DEPOSIT-GATED ADDRESS)
+    // 7. APP STATE & NAVIGATION HANDLERS (ONE-TIME DEPOSIT CODE GATE)
     // =========================================================================
     function saveState() {
       localStorage.setItem('ta2flak_state', JSON.stringify(state));
@@ -2313,14 +2335,6 @@
         navigator.clipboard.writeText(txt).catch(() => {});
       }
       showToast((state.lang === 'es' ? 'Copiado: ' : 'Copied: ') + txt);
-    }
-
-    function copyUnlockPassMessage() {
-      const msg =
-        `Your TA2FLAK deposit is confirmed! 🔒✅\n` +
-        `Open https://www.ta2flak.com → tap the PASS tab and enter unlock code: ${STUDIO_UNLOCK_CODE}\n` +
-        `That will reveal the exact 10465 studio address and arrival check-in details.`;
-      copyText(msg);
     }
 
     function toggleAppLang() {
@@ -2409,7 +2423,7 @@
         state.bookedServiceName = `${lang === 'es' ? 'Perforación' : 'Piercing'}: ${pName} (${state.selectedDate} • ${state.selectedTime})`;
       }
 
-      // Keep depositPaid FALSE until payment is confirmed and unlock code is entered
+      // Keep depositPaid FALSE until payment is confirmed and one-time unlock code is entered
       state.pendingBooking = true;
       saveState();
       switchTab('pass');
@@ -2428,25 +2442,115 @@
       openStudioSMS(smsText);
     }
 
-    function verifyStudioUnlockCode() {
+    function getLocalDepositCodes() {
+      return JSON.parse(localStorage.getItem("ta2flak_local_deposit_codes") || "[]");
+    }
+
+    function saveLocalDepositCodes(list) {
+      localStorage.setItem("ta2flak_local_deposit_codes", JSON.stringify(list));
+    }
+
+    async function verifyStudioUnlockCode() {
       const lang = state.lang || 'en';
       const inputEl = document.getElementById('studioUnlockInput');
+      const btnEl = document.getElementById('studioUnlockBtn');
       if (!inputEl) return;
       const entered = inputEl.value.trim().toUpperCase();
 
       if (!entered) {
-        showToast(lang === 'es' ? 'Ingresa el código de desbloqueo' : 'Enter your studio unlock code');
+        showToast(lang === 'es' ? 'Ingresa tu código de desbloqueo' : 'Enter your studio unlock code');
         return;
       }
 
-      if (entered === STUDIO_UNLOCK_CODE.toUpperCase()) {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = lang === 'es' ? '...' : 'Checking...';
+      }
+
+      try {
+        const nowIso = new Date().toISOString();
+
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from('deposit_codes')
+            .select('*')
+            .eq('code', entered)
+            .maybeSingle();
+
+          if (error) throw error;
+
+          if (!data) {
+            showToast(lang === 'es' ? 'Código inválido. Verifica el mensaje de Ta2flak.' : 'Invalid code. Check the text sent by Ta2flak.');
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = lang === 'es' ? 'Abrir' : 'Unlock';
+            }
+            return;
+          }
+
+          if (data.used) {
+            showToast(lang === 'es' ? `El código ${entered} ya fue usado.` : `Code ${entered} has already been used.`);
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = lang === 'es' ? 'Abrir' : 'Unlock';
+            }
+            return;
+          }
+
+          const { data: updated, error: updateErr } = await supabaseClient
+            .from('deposit_codes')
+            .update({ used: true, used_at: nowIso })
+            .eq('code', entered)
+            .eq('used', false)
+            .select();
+
+          if (updateErr || !updated || updated.length === 0) {
+            showToast(lang === 'es' ? 'Este código ya fue canjeado.' : 'This code has already been redeemed.');
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = lang === 'es' ? 'Abrir' : 'Unlock';
+            }
+            return;
+          }
+        } else {
+          // Local fallback when Supabase keys aren't pasted yet
+          const localList = getLocalDepositCodes();
+          const item = localList.find(c => c.code === entered);
+          if (!item) {
+            showToast(lang === 'es' ? 'Código inválido. Verifica el mensaje de Ta2flak.' : 'Invalid code. Check the text sent by Ta2flak.');
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = lang === 'es' ? 'Abrir' : 'Unlock';
+            }
+            return;
+          }
+          if (item.used) {
+            showToast(lang === 'es' ? `El código ${entered} ya fue usado.` : `Code ${entered} has already been used.`);
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = lang === 'es' ? 'Abrir' : 'Unlock';
+            }
+            return;
+          }
+          item.used = true;
+          item.used_at = nowIso;
+          saveLocalDepositCodes(localList);
+        }
+
+        inputEl.value = '';
         state.depositPaid = true;
         state.pendingBooking = false;
         state.points += 50;
         saveState();
         showToast(lang === 'es' ? '¡Depósito Confirmado! Dirección 10465 Desbloqueada +50 PTS' : 'Deposit Confirmed! 10465 Address Unlocked +50 PTS');
-      } else {
-        showToast(lang === 'es' ? 'Código inválido. Verifica el mensaje de Ta2flak.' : 'Invalid code. Check the text sent by Ta2flak.');
+      } catch (err) {
+        console.error('Deposit unlock error:', err);
+        showToast(lang === 'es' ? 'Error de conexión. Inténtalo de nuevo.' : 'Connection error. Please try again.');
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = lang === 'es' ? 'Abrir' : 'Unlock';
+        }
       }
     }
 
@@ -2488,7 +2592,7 @@
     }
 
     // =========================================================================
-    // 8. BILINGUAL RECEIPT-GATED ROLL THE DICE + ADMIN GENERATOR
+    // 8. BILINGUAL RECEIPT-GATED ROLL THE DICE + ADMIN GENERATORS
     // =========================================================================
     const DICE_DEALS = [
       {
@@ -2551,8 +2655,6 @@
     }
 
     function openAdminModal() {
-      const codeDisplay = document.getElementById("admin-studio-unlock-val");
-      if (codeDisplay) codeDisplay.textContent = STUDIO_UNLOCK_CODE;
       document.getElementById("admin-modal").style.display = "block";
     }
 
@@ -2561,10 +2663,107 @@
       if (entered === STUDIO_ADMIN_PIN) {
         document.getElementById("admin-pin-gate").style.display = "none";
         document.getElementById("admin-unlocked-content").style.display = "block";
+        loadRecentDepositCodes();
         loadRecentDiceCodes();
       } else {
         alert("Wrong PIN");
       }
+    }
+
+    function buildDepositUnlockSMS(code) {
+      return (
+        `Your TA2FLAK deposit is confirmed! 🔒✅\n` +
+        `Open https://www.ta2flak.com → tap the PASS tab and enter your one-time unlock code: ${code}\n` +
+        `That will reveal the exact 10465 studio address and arrival check-in details.`
+      );
+    }
+
+    function copyDepositCodeSMS(code) {
+      copyText(buildDepositUnlockSMS(code));
+    }
+
+    async function generateDepositUnlockCode() {
+      const clientName = document.getElementById("admin-pass-client").value.trim();
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let suffix = "";
+      for (let i = 0; i < 4; i++) {
+        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const newCode = `PASS-${suffix}`;
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from("deposit_codes")
+          .insert([{ code: newCode, client_name: clientName || null }]);
+
+        if (error) {
+          alert("Error creating unlock code: " + error.message);
+          return;
+        }
+      } else {
+        const localList = getLocalDepositCodes();
+        localList.unshift({
+          code: newCode,
+          client_name: clientName || null,
+          used: false,
+          used_at: null,
+          created_at: new Date().toISOString()
+        });
+        saveLocalDepositCodes(localList);
+      }
+
+      document.getElementById("admin-generated-pass-box").style.display = "block";
+      document.getElementById("admin-generated-pass-val").textContent = newCode;
+      document.getElementById("admin-pass-client").value = "";
+
+      const smsMsg = buildDepositUnlockSMS(newCode);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(smsMsg).catch(() => {});
+      }
+      showToast(`Created ${newCode} & copied client text`);
+      loadRecentDepositCodes();
+    }
+
+    async function loadRecentDepositCodes() {
+      const listEl = document.getElementById("admin-pass-codes-list");
+      if (!listEl) return;
+
+      let rows = [];
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from("deposit_codes")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(15);
+
+        if (error || !data) {
+          listEl.innerHTML = "<div style='color:#888;'>Could not load deposit codes. Run the SQL table setup first.</div>";
+          return;
+        }
+        rows = data;
+      } else {
+        rows = getLocalDepositCodes().slice(0, 15);
+      }
+
+      if (rows.length === 0) {
+        listEl.innerHTML = "<div style='color:#888;'>No deposit unlock codes generated yet.</div>";
+        return;
+      }
+
+      listEl.innerHTML = rows.map(row => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #2a2a2e; gap:8px;">
+          <div style="min-width:0;">
+            <strong style="color:#fff;">${escapeHtml(row.code)}</strong>
+            ${row.client_name ? `<span style="color:#bbb;"> (${escapeHtml(row.client_name)})</span>` : ""}
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; shrink:0;">
+            ${!row.used ? `<button onclick="copyDepositCodeSMS('${escapeHtml(row.code)}')" style="font-size:10px; padding:2px 6px; border-radius:4px; border:1px solid #34d399; background:none; color:#34d399; font-weight:700; cursor:pointer;">Copy</button>` : ""}
+            <span style="font-weight:700; color:${row.used ? "#888" : "#34d399"};">
+              ${row.used ? "USED" : "ACTIVE"}
+            </span>
+          </div>
+        </div>
+      `).join("");
     }
 
     function getLocalDiceCodes() {
@@ -2814,7 +3013,7 @@
 
       const unlockInputBox = document.getElementById('studioUnlockInput');
       if (unlockInputBox) {
-        unlockInputBox.placeholder = lang === 'es' ? 'Código de Desbloqueo' : 'Enter Unlock Code';
+        unlockInputBox.placeholder = lang === 'es' ? 'PASS-XXXX' : 'PASS-XXXX';
       }
 
       // Merch Cart & Custom Merch Form placeholders
@@ -2972,7 +3171,7 @@
         })
         .join('');
 
-      // Studio Pass state (Strict deposit-confirmed gate)
+      // Studio Pass state (Strict one-time deposit-confirmed gate)
       const badge = document.getElementById('passStatusBadge');
       const pendingBox = document.getElementById('pendingSessionBox');
       const pendingText = document.getElementById('pendingSessionText');
