@@ -612,7 +612,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 6: MERCH & CUSTOM ART STORE ==================== -->
+      <!-- ==================== TAB 6: MERCH & CUSTOM ART STORE (MULTI-ITEM CART + COMBINED SHIPPING) ==================== -->
       <section id="tab-merch" class="hidden space-y-4 pb-4">
         <!-- Store Header Banner -->
         <div class="p-3.5 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm flex items-center justify-between gap-2">
@@ -620,12 +620,18 @@
             <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="TA2FLAK OFFICIAL DROPS" data-es="TIENDA OFICIAL TA2FLAK">TA2FLAK OFFICIAL DROPS</span>
             <h3 class="text-sm font-black tracking-tight text-zinc-950" data-en="ART & CUSTOM MERCH" data-es="ARTE Y MERCH PERSONALIZADO">ART &amp; CUSTOM MERCH</h3>
           </div>
-          <span class="text-[10px] font-mono font-bold text-zinc-600 text-right shrink-0" data-en="10465 Pickup<br>or Shipping" data-es="Recogida 10465<br>o Envío">10465 Pickup<br>or Shipping</span>
-        </div>        <!-- Made-to-Order Notice -->
-        <div class="p-3 rounded-2xl bg-red-50/95 border-2 border-red-600 shadow-sm">
-          <p class="text-xs font-black text-red-600 leading-snug" data-en="⚠️ PLEASE NOTE: Every order is made to order. Please have patience when ordering—especially on custom-made pieces." data-es="⚠️ AVISO: Cada orden se hace por encargo. Por favor ten paciencia al ordenar, especialmente en piezas personalizadas.">
-            ⚠️ PLEASE NOTE: Every order is made to order. Please have patience when ordering—especially on custom-made pieces.
+          <span class="text-[10px] font-mono font-bold text-red-600 text-right shrink-0" data-en="DELIVERY ONLY<br>Combined Shipping" data-es="SOLO ENVÍO<br>Envío Combinado">DELIVERY ONLY<br>Combined Shipping</span>
+        </div>
+
+        <!-- Made-to-Order & Combined Shipping Notice -->
+        <div class="p-3 rounded-2xl bg-red-50/95 border-2 border-red-600 shadow-sm space-y-2">
+          <p class="text-xs font-black text-red-600 leading-snug" data-en="⚠️ DELIVERY ONLY (NO PICKUP): Every order is made to order—please have patience, especially on custom pieces. Add multiple items to your cart below for combined US shipping ($8.50 1st item + $2.00 each extra apparel item)." data-es="⚠️ SOLO ENVÍO (SIN RECOGIDA): Cada orden se hace por encargo—ten paciencia, especialmente en piezas personalizadas. Agrega varios artículos a tu carrito abajo para envío combinado ($8.50 1er artículo + $2.00 por prenda extra).">
+            ⚠️ DELIVERY ONLY (NO PICKUP): Every order is made to order—please have patience, especially on custom pieces. Add multiple items to your cart below for combined US shipping ($8.50 1st item + $2.00 each extra apparel item).
           </p>
+          <button type="button" onclick="scrollToMerchCart()" class="w-full py-2 px-3 rounded-xl bg-zinc-950 text-white text-xs font-black uppercase tracking-wider flex items-center justify-between">
+            <span id="merchCartTopBarLabel">🛒 Delivery Cart (0 items)</span>
+            <span id="merchCartTopBarTotal" class="font-mono text-emerald-400">$0.00</span>
+          </button>
         </div>
 
         <!-- Merch Category Filters -->
@@ -634,13 +640,73 @@
         <!-- 2-Column Merch & Art Grid -->
         <div id="tf-merch-grid" class="grid grid-cols-2 gap-2.5"></div>
 
+        <!-- Multi-Item Delivery Cart & Combined Order Checkout -->
+        <div id="merchCartBox" class="p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-zinc-200 pb-2">
+            <div>
+              <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-950 text-white mb-1" data-en="COMBINED DELIVERY ORDER" data-es="ORDEN COMBINADA DE ENVÍO">COMBINED DELIVERY ORDER</span>
+              <h3 class="text-sm font-black uppercase tracking-tight text-zinc-950" data-en="Your Delivery Cart" data-es="Tu Carrito de Envío">Your Delivery Cart</h3>
+            </div>
+            <button type="button" onclick="clearMerchCart()" class="text-[11px] font-mono font-bold text-zinc-500 hover:text-red-600 underline" data-en="Clear" data-es="Vaciar">
+              Clear
+            </button>
+          </div>
+
+          <!-- Cart Items List -->
+          <div id="merchCartItems" class="space-y-2"></div>
+
+          <!-- Combined Totals Breakdown -->
+          <div id="merchCartSummary" class="hidden p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1.5 text-xs">
+            <div class="flex justify-between text-zinc-600">
+              <span data-en="Items Subtotal" data-es="Subtotal de Artículos">Items Subtotal</span>
+              <span id="cartSubtotalVal" class="font-mono font-bold text-zinc-950">$0.00</span>
+            </div>
+            <div class="flex justify-between text-zinc-600">
+              <span id="cartShippingLabel" data-en="Combined US Shipping" data-es="Envío Combinado EE.UU.">Combined US Shipping</span>
+              <span id="cartShippingVal" class="font-mono font-bold text-zinc-950">$0.00</span>
+            </div>
+            <div class="flex justify-between text-sm font-black text-zinc-950 pt-1.5 border-t border-zinc-200">
+              <span data-en="Estimated Total" data-es="Total Estimado">Estimated Total</span>
+              <span id="cartGrandTotalVal" class="font-mono text-red-600">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Customer Name & Shipping Address -->
+          <div class="space-y-2">
+            <input
+              type="text"
+              id="merchCustomerName"
+              placeholder="Your Name"
+              maxlength="60"
+              class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 focus:outline-none focus:border-zinc-950 select-text"
+            />
+            <input
+              type="text"
+              id="merchShippingAddress"
+              placeholder="Full Shipping Address (Street, Apt, City, State, ZIP)"
+              maxlength="160"
+              class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 focus:outline-none focus:border-zinc-950 select-text"
+            />
+          </div>
+
+          <button
+            type="button"
+            onclick="sendCombinedMerchSMS()"
+            class="w-full py-3.5 rounded-xl bg-red-600 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-[0.99] transition"
+            data-en="Send Combined Order Text 💬"
+            data-es="Enviar Orden Combinada por Texto 💬"
+          >
+            Send Combined Order Text 💬
+          </button>
+        </div>
+
         <!-- Custom Art & Custom Merch Commission Form -->
         <form id="customMerchForm" onsubmit="submitCustomMerchOrder(event)" class="p-4 rounded-2xl bg-white/95 border-2 border-zinc-950 shadow-sm space-y-3">
           <div>
-            <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-red-600 text-white mb-1" data-en="1-OF-1 COMMISSIONS" data-es="PEDIDOS 1-DE-1">1-OF-1 COMMISSIONS</span>
+            <span class="inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-red-600 text-white mb-1" data-en="1-OF-1 COMMISSIONS • DELIVERY ONLY" data-es="PEDIDOS 1-DE-1 • SOLO ENVÍO">1-OF-1 COMMISSIONS • DELIVERY ONLY</span>
             <h3 class="text-sm font-black uppercase tracking-tight text-zinc-950" data-en="Order Custom Art or Merch" data-es="Ordena Arte o Merch Personalizado">Order Custom Art or Merch</h3>
-            <p class="text-[11px] text-zinc-600 mt-0.5" data-en="Want a custom canvas, hand-painted jacket/shoes, or custom piece made by Ta2flak? Send your idea below." data-es="¿Quieres un lienzo, ropa/tenis pintados a mano o merch hecho por Ta2flak? Envía tu idea abajo.">
-              Want a custom canvas, hand-painted jacket/shoes, or custom piece made by Ta2flak? Send your idea below.
+            <p class="text-[11px] text-zinc-600 mt-0.5" data-en="Want a custom canvas, hand-painted jacket/shoes, or custom piece shipped to your door? Send your idea below." data-es="¿Quieres un lienzo, ropa/tenis pintados a mano o merch enviado a tu puerta? Envía tu idea abajo.">
+              Want a custom canvas, hand-painted jacket/shoes, or custom piece shipped to your door? Send your idea below.
             </p>
           </div>
 
@@ -680,10 +746,14 @@
             class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 focus:outline-none focus:border-zinc-950 select-text"
           />
 
-          <select id="cmDelivery" class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 font-semibold focus:outline-none focus:border-zinc-950">
-            <option value="Shipping" data-en="Ship to Me" data-es="Envío a Domicilio">Ship to Me</option>
-            <option value="Bronx Studio Pickup" data-en="Bronx Studio Pickup (10465)" data-es="Recoger en Estudio Bronx (10465)">Bronx Studio Pickup (10465)</option>
-          </select>
+          <input
+            type="text"
+            id="cmAddress"
+            placeholder="Delivery Address (Street, City, State, ZIP)"
+            required
+            maxlength="140"
+            class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 focus:outline-none focus:border-zinc-950 select-text"
+          />
 
           <textarea
             id="cmDetails"
@@ -694,8 +764,8 @@
             class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 leading-relaxed focus:outline-none focus:border-zinc-950 select-text"
           ></textarea>
 
-          <button type="submit" id="cmSubmitBtn" class="w-full py-3 rounded-xl bg-red-600 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-[0.99] transition" data-en="Request Custom Quote" data-es="Solicitar Cotización Personalizada">
-            Request Custom Quote
+          <button type="submit" id="cmSubmitBtn" class="w-full py-3 rounded-xl bg-red-600 text-white text-xs font-black uppercase tracking-wider shadow-sm active:scale-[0.99] transition" data-en="Request Custom Delivery Quote" data-es="Solicitar Cotización con Envío">
+            Request Custom Delivery Quote
           </button>
           <div id="cmStatus" class="text-xs font-semibold text-center min-h-[16px]"></div>
         </form>
@@ -883,7 +953,7 @@
 
     // MERCH & ART STORE ITEMS
     // Categories: 'art' | 'custom' | 'apparel'
-    // Leave checkoutUrl blank ("") to use direct SMS ordering to your phone
+    // Leave checkoutUrl blank ("") to use direct multi-item SMS cart ordering
     const MERCH_ITEMS = [
       {
         src: "OG TEE.JPG",
@@ -933,7 +1003,7 @@
         badge: "NEW",
         checkoutUrl: "",
         soldOut: false
-      },      
+      },
       {
         src: "OOOG WHITE.JPG",
         title: "TA2FLAK OOOG (White)",
@@ -1079,6 +1149,7 @@
       workSubTab: 'gallery',
       portfolioFilter: 'all',
       merchFilter: 'all',
+      merchCart: [],
       selectedServiceIdx: 0,
       aiQuoteSummary: '',
       aiQuotePriceRange: '',
@@ -1115,6 +1186,7 @@
     if (!state.workSubTab) state.workSubTab = 'gallery';
     if (!state.portfolioFilter) state.portfolioFilter = 'all';
     if (!state.merchFilter) state.merchFilter = 'all';
+    if (!Array.isArray(state.merchCart)) state.merchCart = [];
     if (!slots.includes(state.selectedTime)) state.selectedTime = '2:00 PM';
     if (!state.selectedPiercingName) {
       state.selectedPiercingName = 'Ear Lobes (Pair)';
@@ -1333,9 +1405,11 @@
     }
 
     // =========================================================================
-    // 4. MERCH & CUSTOM ART STORE (DIRECT SMS ORDERING TO 13472138989)
+    // 4. MERCH & CUSTOM ART STORE — MULTI-ITEM CART + COMBINED SHIPPING
     // =========================================================================
     const TA2FLAK_PHONE = "13472138989";
+    const BASE_SHIPPING_RATE = 8.50;
+    const EXTRA_APPAREL_SHIPPING = 2.00;
 
     const merchFilterOptions = [
       { id: 'all',     en: 'All Drops',          es: 'Todo' },
@@ -1355,7 +1429,49 @@
       window.location.href = `sms:${TA2FLAK_PHONE}${separator}body=${encodeURIComponent(messageText)}`;
     }
 
-    function handleMerchBuy(idx) {
+    function scrollToMerchCart() {
+      const box = document.getElementById('merchCartBox');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function scrollToCustomForm(presetItemType) {
+      const form = document.getElementById('customMerchForm');
+      const select = document.getElementById('cmItemType');
+      if (select && presetItemType) select.value = presetItemType;
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function parseItemPrice(priceStr) {
+      const val = parseFloat(String(priceStr || '').replace(/[^0-9.]/g, ''));
+      return isNaN(val) ? null : val;
+    }
+
+    function calculateCombinedMerchTotals() {
+      let totalQty = 0;
+      let apparelQty = 0;
+      let subtotal = 0;
+
+      state.merchCart.forEach(entry => {
+        const item = MERCH_ITEMS[entry.itemIdx];
+        if (!item) return;
+        const unitPrice = parseItemPrice(item.price);
+        if (unitPrice === null) return;
+        const qty = Math.max(1, Number(entry.qty) || 1);
+        totalQty += qty;
+        if (item.category === 'apparel') apparelQty += qty;
+        subtotal += unitPrice * qty;
+      });
+
+      const extraApparelCount = Math.max(0, apparelQty - 1);
+      const shipping = totalQty > 0
+        ? BASE_SHIPPING_RATE + (extraApparelCount * EXTRA_APPAREL_SHIPPING)
+        : 0;
+      const grandTotal = subtotal + shipping;
+
+      return { totalQty, apparelQty, extraApparelCount, subtotal, shipping, grandTotal };
+    }
+
+    function addToMerchCart(idx) {
       const lang = state.lang || 'en';
       const item = MERCH_ITEMS[idx];
       if (!item || item.soldOut) return;
@@ -1365,32 +1481,169 @@
         return;
       }
 
-      const title = (lang === 'es' && item.titleEs) ? item.titleEs : item.title;
+      const unitPrice = parseItemPrice(item.price);
+      if (unitPrice === null) {
+        scrollToCustomForm('Custom Painted Clothing / Shoes');
+        showToast(lang === 'es' ? 'Completa los detalles de tu pieza personalizada abajo' : 'Fill out your custom piece details below');
+        return;
+      }
+
       const sizeEl = document.getElementById(`merch-size-${idx}`);
-      const methodEl = document.getElementById(`merch-method-${idx}`);
-      const selectedSize = sizeEl ? sizeEl.value : null;
-      const selectedMethod = methodEl
-        ? methodEl.value
-        : (lang === 'es' ? 'Recoger en Bronx (10465)' : 'Bronx Pickup (10465)');
+      const size = (item.category === 'apparel' && sizeEl) ? sizeEl.value : null;
 
-      const lines = lang === 'es'
-        ? [
-            'Qué lo qué Ta2flak, quiero ordenar en ta2flak.com:',
-            `• Artículo: ${title} (${item.price})`,
-            ...(selectedSize ? [`• Talla: ${selectedSize}`] : []),
-            `• Entrega: ${selectedMethod}`
-          ]
-        : [
-            'Yo Ta2flak, I want to lock in a merch order from ta2flak.com:',
-            `• Item: ${title} (${item.price})`,
-            ...(selectedSize ? [`• Size: ${selectedSize}`] : []),
-            `• Method: ${selectedMethod}`
-          ];
+      const existing = state.merchCart.find(c => c.itemIdx === idx && (c.size || null) === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.merchCart.push({ itemIdx: idx, size, qty: 1 });
+      }
 
-      openStudioSMS(lines.join('\n'));
+      saveState();
+      const title = (lang === 'es' && item.titleEs) ? item.titleEs : item.title;
+      showToast(
+        lang === 'es'
+          ? `Agregado: ${title}${size ? ` (${size})` : ''}`
+          : `Added to cart: ${title}${size ? ` (${size})` : ''}`
+      );
     }
 
-        function toggleMerchSide(idx) {
+    function updateMerchCartQty(cartIdx, delta) {
+      const entry = state.merchCart[cartIdx];
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) {
+        state.merchCart.splice(cartIdx, 1);
+      }
+      saveState();
+    }
+
+    function clearMerchCart() {
+      const lang = state.lang || 'en';
+      if (!state.merchCart.length) return;
+      state.merchCart = [];
+      saveState();
+      showToast(lang === 'es' ? 'Carrito vaciado' : 'Cart cleared');
+    }
+
+    function renderMerchCart() {
+      const lang = state.lang || 'en';
+      const itemsEl = document.getElementById('merchCartItems');
+      const summaryEl = document.getElementById('merchCartSummary');
+      const topLabel = document.getElementById('merchCartTopBarLabel');
+      const topTotal = document.getElementById('merchCartTopBarTotal');
+      if (!itemsEl || !summaryEl) return;
+
+      // Clean out any invalid indices
+      state.merchCart = state.merchCart.filter(c => MERCH_ITEMS[c.itemIdx] && !MERCH_ITEMS[c.itemIdx].soldOut);
+
+      const totals = calculateCombinedMerchTotals();
+
+      if (topLabel) {
+        topLabel.textContent = lang === 'es'
+          ? `🛒 Carrito de Envío (${totals.totalQty} ${totals.totalQty === 1 ? 'artículo' : 'artículos'}) ↓`
+          : `🛒 Delivery Cart (${totals.totalQty} ${totals.totalQty === 1 ? 'item' : 'items'}) ↓`;
+      }
+      if (topTotal) {
+        topTotal.textContent = `$${totals.grandTotal.toFixed(2)}`;
+      }
+
+      if (state.merchCart.length === 0) {
+        summaryEl.classList.add('hidden');
+        itemsEl.innerHTML = `<div class="p-4 rounded-xl bg-zinc-50 border border-dashed border-zinc-300 text-center text-xs text-zinc-500">${
+          lang === 'es'
+            ? 'Tu carrito está vacío. Toca "Agregar +" en cualquier artículo arriba.'
+            : 'Your cart is empty. Tap "Add +" on any item above to bundle your order.'
+        }</div>`;
+        return;
+      }
+
+      itemsEl.innerHTML = state.merchCart.map((entry, cartIdx) => {
+        const item = MERCH_ITEMS[entry.itemIdx];
+        const title = (lang === 'es' && item.titleEs) ? item.titleEs : item.title;
+        const unitPrice = parseItemPrice(item.price) || 0;
+        const lineTotal = (unitPrice * entry.qty).toFixed(2);
+
+        return `
+          <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-extrabold text-zinc-950 truncate">${escapeHtml(title)}</div>
+              <div class="text-[10.5px] font-mono text-zinc-600 mt-0.5">
+                ${entry.size ? `${lang === 'es' ? 'Talla' : 'Size'}: <strong>${escapeHtml(entry.size)}</strong> • ` : ''}$${unitPrice.toFixed(2)} ${lang === 'es' ? 'c/u' : 'ea'}
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateMerchCartQty(${cartIdx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-zinc-300 text-xs font-black text-zinc-950 flex items-center justify-center">−</button>
+              <span class="text-xs font-mono font-bold w-4 text-center">${entry.qty}</span>
+              <button type="button" onclick="updateMerchCartQty(${cartIdx}, 1)" class="w-6 h-6 rounded-lg bg-zinc-950 text-white text-xs font-black flex items-center justify-center">+</button>
+              <span class="text-xs font-mono font-black text-zinc-950 w-14 text-right">$${lineTotal}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartSubtotalVal').textContent = `$${totals.subtotal.toFixed(2)}`;
+      document.getElementById('cartShippingLabel').textContent = totals.extraApparelCount > 0
+        ? (lang === 'es'
+            ? `Envío Combinado ($8.50 + ${totals.extraApparelCount}x $2.00)`
+            : `Combined US Shipping ($8.50 + ${totals.extraApparelCount}x $2.00)`)
+        : (lang === 'es' ? 'Envío Fijo EE.UU.' : 'Flat-Rate US Shipping');
+      document.getElementById('cartShippingVal').textContent = `$${totals.shipping.toFixed(2)}`;
+      document.getElementById('cartGrandTotalVal').textContent = `$${totals.grandTotal.toFixed(2)}`;
+      summaryEl.classList.remove('hidden');
+    }
+
+    function sendCombinedMerchSMS() {
+      const lang = state.lang || 'en';
+      if (!state.merchCart.length) {
+        showToast(lang === 'es' ? 'Agrega al menos 1 artículo al carrito' : 'Add at least 1 item to your cart first');
+        return;
+      }
+
+      const customerName = (document.getElementById('merchCustomerName')?.value || '').trim();
+      const shippingAddress = (document.getElementById('merchShippingAddress')?.value || '').trim();
+
+      if (!shippingAddress) {
+        showToast(lang === 'es' ? 'Escribe tu dirección de envío primero' : 'Please enter your shipping address first');
+        document.getElementById('merchShippingAddress')?.focus();
+        return;
+      }
+
+      const totals = calculateCombinedMerchTotals();
+      const itemLines = state.merchCart.map((entry, idx) => {
+        const item = MERCH_ITEMS[entry.itemIdx];
+        const title = (lang === 'es' && item.titleEs) ? item.titleEs : item.title;
+        const unitPrice = parseItemPrice(item.price) || 0;
+        const lineTotal = (unitPrice * entry.qty).toFixed(2);
+        const sizePart = entry.size ? ` [${lang === 'es' ? 'Talla' : 'Size'}: ${entry.size}]` : '';
+        return `${idx + 1}. ${entry.qty}x ${title}${sizePart} — $${lineTotal}`;
+      });
+
+      const smsLines = lang === 'es'
+        ? [
+            'Qué lo qué Ta2flak, quiero ordenar para envío combinado en ta2flak.com:',
+            ...itemLines,
+            `• Subtotal (${totals.totalQty} art.): $${totals.subtotal.toFixed(2)}`,
+            `• Envío Combinado EE.UU.: $${totals.shipping.toFixed(2)}`,
+            `• Total Final: $${totals.grandTotal.toFixed(2)}`,
+            '• Método: Solo Envío a Domicilio',
+            ...(customerName ? [`• Nombre: ${customerName}`] : []),
+            `• Dirección de Envío: ${shippingAddress}`
+          ]
+        : [
+            'Yo Ta2flak, I want to lock in a combined delivery merch order from ta2flak.com:',
+            ...itemLines,
+            `• Subtotal (${totals.totalQty} ${totals.totalQty === 1 ? 'item' : 'items'}): $${totals.subtotal.toFixed(2)}`,
+            `• Combined US Shipping: $${totals.shipping.toFixed(2)}`,
+            `• Grand Total: $${totals.grandTotal.toFixed(2)}`,
+            '• Method: Delivery Only',
+            ...(customerName ? [`• Name: ${customerName}`] : []),
+            `• Shipping Address: ${shippingAddress}`
+          ];
+
+      openStudioSMS(smsLines.join('\n'));
+    }
+
+    function toggleMerchSide(idx) {
       const lang = state.lang || 'en';
       const item = MERCH_ITEMS[idx];
       const img = document.getElementById(`merch-img-${idx}`);
@@ -1432,6 +1685,7 @@
         grid.innerHTML = `<div class="col-span-2 p-6 rounded-2xl bg-white/95 border border-zinc-300 text-center text-xs text-zinc-500">${
           lang === 'es' ? 'Próximamente más piezas en esta categoría.' : 'More drops coming soon in this category.'
         }</div>`;
+        renderMerchCart();
         return;
       }
 
@@ -1440,10 +1694,18 @@
         const title = (lang === 'es' && item.titleEs) ? item.titleEs : item.title;
         const subtitle = (lang === 'es' && item.subtitleEs) ? item.subtitleEs : item.subtitle;
         const isApparel = item.category === 'apparel';
+        const isCustomQuote = parseItemPrice(item.price) === null;
         const hasBack = Boolean(item.backSrc);
+
+        const inCartQty = state.merchCart
+          .filter(c => c.itemIdx === realIdx)
+          .reduce((sum, c) => sum + c.qty, 0);
+
         const btnText = item.soldOut
           ? (lang === 'es' ? 'Agotado' : 'Sold Out')
-          : (lang === 'es' ? 'Ordenar 💬' : 'Order 💬');
+          : isCustomQuote
+            ? (lang === 'es' ? 'Cotizar ↓' : 'Quote ↓')
+            : (lang === 'es' ? 'Agregar +' : 'Add +');
 
         const sizeSelectorHtml = isApparel
           ? `<select id="merch-size-${realIdx}" class="w-full px-2 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-[10px] font-bold text-zinc-950">
@@ -1455,17 +1717,11 @@
             </select>`
           : '';
 
-        const methodSelectorHtml = `
-          <select id="merch-method-${realIdx}" class="w-full px-2 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-[10px] font-bold text-zinc-950">
-            <option value="${lang === 'es' ? 'Recoger en Bronx (10465)' : 'Bronx Pickup (10465)'}">${lang === 'es' ? 'Recoger 10465' : '10465 Pickup'}</option>
-            <option value="${lang === 'es' ? 'Envío USPS' : 'USPS Shipping'}">${lang === 'es' ? 'Envío USPS' : 'Ship to Me'}</option>
-          </select>
-        `;
-
         return `
           <div class="rounded-2xl overflow-hidden bg-white/95 border-2 border-zinc-950 shadow-sm flex flex-col justify-between">
             <div class="relative aspect-square bg-zinc-100 ${hasBack ? 'cursor-pointer' : ''}" ${hasBack ? `onclick="toggleMerchSide(${realIdx})"` : ''}>
               ${item.badge ? `<span class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md shadow">${escapeHtml(item.badge)}</span>` : ''}
+              ${inCartQty > 0 ? `<span class="absolute top-2 right-2 z-10 bg-emerald-600 text-white text-[9px] font-mono font-black px-2 py-0.5 rounded-md shadow">${inCartQty} ${lang === 'es' ? 'EN CARRITO' : 'IN CART'}</span>` : ''}
               ${hasBack ? `<span id="merch-side-badge-${realIdx}" class="absolute bottom-2 right-2 z-10 bg-zinc-950/85 text-white text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-md shadow backdrop-blur-sm">${lang === 'es' ? 'FRENTE ↻' : 'FRONT ↻'}</span>` : ''}
               <img
                 id="merch-img-${realIdx}"
@@ -1483,18 +1739,22 @@
               </div>
               <div class="space-y-1.5">
                 ${sizeSelectorHtml}
-                ${methodSelectorHtml}
               </div>
               <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-zinc-200">
-                <span class="text-sm font-black font-mono text-zinc-950">${escapeHtml(item.price)}</span>
+                <div>
+                  <span class="text-sm font-black font-mono text-zinc-950 block leading-none">${escapeHtml(item.price)}</span>
+                  <span class="text-[9px] font-mono text-zinc-500">${lang === 'es' ? 'Solo envío' : 'Delivery only'}</span>
+                </div>
                 <button
                   type="button"
-                  onclick="handleMerchBuy(${realIdx})"
+                  onclick="addToMerchCart(${realIdx})"
                   ${item.soldOut ? 'disabled' : ''}
                   class="px-2.5 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition ${
                     item.soldOut
                       ? 'bg-zinc-200 text-zinc-400 cursor-not-allowed'
-                      : 'bg-red-600 text-white active:scale-95 shadow-sm'
+                      : isCustomQuote
+                        ? 'bg-zinc-950 text-white active:scale-95 shadow-sm'
+                        : 'bg-red-600 text-white active:scale-95 shadow-sm'
                   }"
                 >
                   ${btnText}
@@ -1504,6 +1764,8 @@
           </div>
         `;
       }).join('');
+
+      renderMerchCart();
     }
 
     async function submitCustomMerchOrder(e) {
@@ -1511,13 +1773,15 @@
       const lang = state.lang || 'en';
       const statusEl = document.getElementById('cmStatus');
       const submitBtn = document.getElementById('cmSubmitBtn');
+      const addressVal = document.getElementById('cmAddress').value.trim();
 
       const payload = {
         client_name: document.getElementById('cmName').value.trim(),
         contact: document.getElementById('cmContact').value.trim(),
         item_type: document.getElementById('cmItemType').value,
         specs: document.getElementById('cmSpecs').value.trim(),
-        delivery_method: document.getElementById('cmDelivery').value,
+        delivery_method: 'Delivery Only',
+        shipping_address: addressVal,
         details: document.getElementById('cmDetails').value.trim()
       };
 
@@ -1538,12 +1802,13 @@
       }
 
       const smsLines = [
-        'Yo Ta2flak, Custom Art / Merch Request from ta2flak.com:',
+        'Yo Ta2flak, Custom Art / Merch Delivery Request from ta2flak.com:',
         `• Name: ${payload.client_name}`,
         `• Contact: ${payload.contact}`,
         `• Item: ${payload.item_type}`,
         `• Specs/Size: ${payload.specs}`,
-        `• Method: ${payload.delivery_method}`,
+        `• Method: Delivery Only (+$${BASE_SHIPPING_RATE.toFixed(2)} base shipping)`,
+        `• Delivery Address: ${payload.shipping_address}`,
         `• Idea: ${payload.details}`
       ];
 
@@ -1554,7 +1819,7 @@
       showToast(lang === 'es' ? 'Abriendo mensaje para Ta2flak...' : 'Opening text to Ta2flak...');
 
       submitBtn.disabled = false;
-      submitBtn.textContent = lang === 'es' ? 'Solicitar Cotización Personalizada' : 'Request Custom Quote';
+      submitBtn.textContent = lang === 'es' ? 'Solicitar Cotización con Envío' : 'Request Custom Delivery Quote';
 
       openStudioSMS(smsLines.join('\n'));
     }
@@ -2456,13 +2721,19 @@
         revCommentBox.placeholder = lang === 'es' ? '¿Cómo fue tu experiencia en el estudio?' : 'How was your session?';
       }
 
-      // Custom Merch Form placeholders
+      // Merch Cart & Custom Merch Form placeholders
+      const merchNameBox = document.getElementById('merchCustomerName');
+      if (merchNameBox) merchNameBox.placeholder = lang === 'es' ? 'Tu Nombre' : 'Your Name';
+      const merchAddrBox = document.getElementById('merchShippingAddress');
+      if (merchAddrBox) merchAddrBox.placeholder = lang === 'es' ? 'Dirección de Envío Completa (Calle, Apto, Ciudad, Estado, ZIP)' : 'Full Shipping Address (Street, Apt, City, State, ZIP)';
       const cmNameBox = document.getElementById('cmName');
       if (cmNameBox) cmNameBox.placeholder = lang === 'es' ? 'Tu Nombre' : 'Your Name';
       const cmContactBox = document.getElementById('cmContact');
       if (cmContactBox) cmContactBox.placeholder = lang === 'es' ? 'Teléfono o Instagram @' : 'Phone Number or Instagram @';
       const cmSpecsBox = document.getElementById('cmSpecs');
       if (cmSpecsBox) cmSpecsBox.placeholder = lang === 'es' ? 'Talla / Medidas (ej. Large, lienzo 16x20)' : 'Size / Dimensions (e.g., Large, 16x20 canvas)';
+      const cmAddressBox = document.getElementById('cmAddress');
+      if (cmAddressBox) cmAddressBox.placeholder = lang === 'es' ? 'Dirección de Envío (Calle, Ciudad, Estado, ZIP)' : 'Delivery Address (Street, City, State, ZIP)';
       const cmDetailsBox = document.getElementById('cmDetails');
       if (cmDetailsBox) cmDetailsBox.placeholder = lang === 'es' ? 'Describe tu idea, colores o texto...' : 'Describe your idea, colors, or text...';
 
