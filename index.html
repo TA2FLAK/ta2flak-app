@@ -307,6 +307,20 @@
           </div>
           <div id="datePills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
           <div id="timeSlots" class="grid grid-cols-3 gap-2 pt-1"></div>
+
+          <!-- VIP Evening Fee Notice (Variable Fee Quoted Per Piece — No Fixed Amount) -->
+          <div id="vip-fee-notice" class="p-2.5 rounded-xl border border-red-300 bg-red-50/90 text-red-900 text-[11px] leading-snug transition"></div>
+
+          <!-- Optional Client Name / IG for Upcoming Bookings Log -->
+          <div class="pt-1">
+            <input
+              type="text"
+              id="bookingClientName"
+              placeholder="Your Name or IG Handle (Optional)"
+              maxlength="60"
+              class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-xs text-zinc-950 focus:outline-none focus:border-zinc-950 select-text"
+            />
+          </div>
         </div>
 
         <!-- Studio Waiver Checklist -->
@@ -330,6 +344,7 @@
         <div class="space-y-1.5">
           <div id="selectedSummaryBar" class="text-[11px] font-mono text-center text-zinc-700 bg-white/90 border border-zinc-200 py-1.5 px-3 rounded-xl">
             <span data-en="Selected:" data-es="Seleccionado:">Selected:</span> <strong id="selectedServiceLabel" class="text-zinc-950">Fine-Line / Chicano Script ($180+)</strong>
+            <span id="selectedVipTag" class="hidden ml-1 px-1.5 py-0.5 rounded bg-red-600 text-white text-[9px] font-bold">+VIP FEE</span>
           </div>
           <button onclick="handleBookingCheckout()" class="w-full py-4 rounded-2xl bg-zinc-950 text-white font-black text-sm uppercase tracking-wider shadow-lg active:scale-[0.99] transition flex items-center justify-center gap-2">
             <span id="bookBtnLabel">Lock Slot &amp; Pay $50 Deposit</span>
@@ -912,6 +927,18 @@
             <div id="admin-pass-codes-list" style="font-size:12px; max-height:160px; overflow-y:auto;"></div>
           </div>
         </div>
+
+        <!-- Tool 2: Upcoming Bookings -->
+        <div style="background:#111; color:#fff; border-radius:12px; padding:14px; margin-top:12px; text-align:left;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h4 style="margin:0; font-size:15px; font-weight:800; color:#fca5a5;">📅 Upcoming Bookings</h4>
+            <button type="button" onclick="loadAdminBookings()" style="background:#262626; color:#fff; border:1px solid #444; border-radius:6px; padding:5px 10px; font-size:11px; cursor:pointer;">
+              Refresh
+            </button>
+          </div>
+          <div id="admin-bookings-list" style="max-height:220px; overflow-y:auto;"></div>
+        </div>
+
         <!-- Tool 3: Pending Reviews -->
         <div style="background:#111; color:#fff; border-radius:12px; padding:14px; margin-top:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -922,7 +949,8 @@
           </div>
           <div id="admin-reviews-list"></div>
         </div>
-        <!-- Tool 2: Receipt Roll-the-Dice Code Generator -->
+
+        <!-- Tool 4: Receipt Roll-the-Dice Code Generator -->
         <div style="background:#f8f9fa; border:1px solid #ddd; border-radius:12px; padding:16px; text-align:left; color:#111; margin-top:12px;">
           <h4 style="margin:0 0 8px; font-size:16px; font-weight:800;">🎟️ Generate Receipt Dice Code</h4>
           <input
@@ -1118,40 +1146,40 @@
         checkoutUrl: "",
         soldOut: false
       },
-        {
-    src: "OG SHORTS B.jpg",
-    title: "TA2FLAK OG Shorts",
-    titleEs: "Shorts TA2FLAK OG",
-    subtitle: "Black & White Colorways",
-    subtitleEs: "Colores Negro y Blanco",
-    price: "$35",
-    category: "apparel",
-    badge: "NEW",
-    checkoutUrl: "",
-    soldOut: false,
-    views: [
-      { label: "Black", src: "OG SHORTS B.jpg" },
-      { label: "White", src: "OG shorts w.jpg" }
-    ],
-    sizes: ["S", "M", "L", "XL", "2XL"]
-  },
-  {
-    src: "OG top b.jpg",
-    title: "TA2FLAK OG Top",
-    titleEs: "Top TA2FLAK OG",
-    subtitle: "Black & White Colorways",
-    subtitleEs: "Colores Negro y Blanco",
-    price: "$35",
-    category: "apparel",
-    badge: "NEW",
-    checkoutUrl: "",
-    soldOut: false,
-    views: [
-      { label: "Black", src: "OG top b.jpg" },
-      { label: "White", src: "OG top w .jpg" }
-    ],
-    sizes: ["XS", "S", "M", "L", "XL"]
-  },
+      {
+        src: "OG SHORTS B.jpg",
+        title: "TA2FLAK OG Shorts",
+        titleEs: "Shorts TA2FLAK OG",
+        subtitle: "Black & White Colorways",
+        subtitleEs: "Colores Negro y Blanco",
+        price: "$35",
+        category: "apparel",
+        badge: "NEW",
+        checkoutUrl: "",
+        soldOut: false,
+        views: [
+          { label: "Black", src: "OG SHORTS B.jpg" },
+          { label: "White", src: "OG shorts w.jpg" }
+        ],
+        sizes: ["S", "M", "L", "XL", "2XL"]
+      },
+      {
+        src: "OG top b.jpg",
+        title: "TA2FLAK OG Top",
+        titleEs: "Top TA2FLAK OG",
+        subtitle: "Black & White Colorways",
+        subtitleEs: "Colores Negro y Blanco",
+        price: "$35",
+        category: "apparel",
+        badge: "NEW",
+        checkoutUrl: "",
+        soldOut: false,
+        views: [
+          { label: "Black", src: "OG top b.jpg" },
+          { label: "White", src: "OG top w .jpg" }
+        ],
+        sizes: ["XS", "S", "M", "L", "XL"]
+      },
       {
         src: "Scarface .jpg",
         title: "Scarface (print)",
@@ -1901,13 +1929,10 @@
             ? (lang === 'es' ? 'Cotizar ↓' : 'Quote ↓')
             : (lang === 'es' ? 'Agregar +' : 'Add +');
 
+        const itemSizes = item.sizes || ['S', 'M', 'L', 'XL', '2XL'];
         const sizeSelectorHtml = isApparel
           ? `<select id="merch-size-${realIdx}" class="w-full px-2 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 text-[10px] font-bold text-zinc-950">
-              <option value="S">${lang === 'es' ? 'Talla: S' : 'Size: S'}</option>
-              <option value="M">${lang === 'es' ? 'Talla: M' : 'Size: M'}</option>
-              <option value="L" selected>${lang === 'es' ? 'Talla: L' : 'Size: L'}</option>
-              <option value="XL">${lang === 'es' ? 'Talla: XL' : 'Size: XL'}</option>
-              <option value="2XL">${lang === 'es' ? 'Talla: 2XL' : 'Size: 2XL'}</option>
+              ${itemSizes.map(sz => `<option value="${sz}" ${sz === 'L' ? 'selected' : ''}>${lang === 'es' ? 'Talla' : 'Size'}: ${sz}</option>`).join('')}
             </select>`
           : '';
 
@@ -2214,10 +2239,10 @@
         return `
           <div style="border:1px solid #333;border-radius:10px;padding:12px;margin-bottom:10px;background:#161616;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <strong style="color:#fff;font-size:14px;">${name}<span style="color:#999;font-weight:normal;">${service}</span></strong>
+              <strong style="color:#fff;font-size:14px;">${escapeHtml(name)}<span style="color:#999;font-weight:normal;">${escapeHtml(service)}</span></strong>
               <span style="color:#f5c518;font-size:13px;">${stars}</span>
             </div>
-            <p style="color:#ddd;font-size:13px;margin:6px 0 10px;">${text}</p>
+            <p style="color:#ddd;font-size:13px;margin:6px 0 10px;">${escapeHtml(text)}</p>
             <div style="display:flex;gap:8px;">
               <button type="button" onclick="approveReview('${r.id}')" style="flex:1;background:#16a34a;color:#fff;border:none;border-radius:8px;padding:10px;font-weight:bold;font-size:13px;">Approve</button>
               <button type="button" onclick="deleteReview('${r.id}')" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-weight:bold;font-size:13px;">Delete</button>
@@ -2503,8 +2528,43 @@
     }
 
     // =========================================================================
-    // 7. APP STATE & NAVIGATION HANDLERS (ONE-TIME DEPOSIT CODE GATE)
+    // 7. APP STATE & NAVIGATION HANDLERS (ONE-TIME DEPOSIT CODE GATE + BOOKINGS)
     // =========================================================================
+    function isVipTimeSlot(slotVal) {
+      return String(slotVal || '').toUpperCase().includes('VIP');
+    }
+
+    function getLocalBookings() {
+      return JSON.parse(localStorage.getItem('ta2flak_local_bookings') || '[]');
+    }
+
+    function saveLocalBookings(list) {
+      localStorage.setItem('ta2flak_local_bookings', JSON.stringify(list));
+    }
+
+    async function logBookingRecord(bookingObj) {
+      // Save locally first so Studio Admin always has an instant copy
+      const localList = getLocalBookings();
+      localList.unshift(bookingObj);
+      saveLocalBookings(localList.slice(0, 50));
+
+      // Also sync to Supabase 'bookings' table if available
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('bookings').insert([{
+            client_name: bookingObj.client_name,
+            booking_date: bookingObj.booking_date,
+            time_slot: bookingObj.time_slot,
+            service: bookingObj.service,
+            is_vip: bookingObj.is_vip,
+            deposit_amount: bookingObj.deposit_amount
+          }]);
+        } catch (err) {
+          console.warn('Supabase bookings insert skipped:', err);
+        }
+      }
+    }
+
     function saveState() {
       localStorage.setItem('ta2flak_state', JSON.stringify(state));
       renderAll();
@@ -2583,7 +2643,7 @@
       saveState();
     }
 
-    function handleBookingCheckout() {
+    async function handleBookingCheckout() {
       const lang = state.lang || 'en';
       const w1 = document.getElementById('waiver1').checked;
       const w2 = document.getElementById('waiver2').checked;
@@ -2593,22 +2653,40 @@
         return;
       }
 
+      const clientNameInput = (document.getElementById('bookingClientName')?.value || '').trim();
+      const isVipSlot = isVipTimeSlot(state.selectedTime);
+
       let depositAmt = 50;
+      let serviceCleanName = '';
       if (state.selectedCategory === 'tattoo') {
         if (state.selectedServiceIdx === -1 && state.aiQuoteSummary) {
           depositAmt = state.aiQuoteDepositAmt || 50;
-          state.bookedServiceName = `${state.aiQuoteSummary} [${state.aiQuotePriceRange}] (${state.selectedDate} • ${state.selectedTime})`;
+          serviceCleanName = `${state.aiQuoteSummary} [${state.aiQuotePriceRange}]`;
+          state.bookedServiceName = `${serviceCleanName} (${state.selectedDate} • ${state.selectedTime})`;
         } else {
           const idx = Math.max(0, state.selectedServiceIdx);
           const svc = tattooServices[idx];
           depositAmt = svc.deposit;
-          state.bookedServiceName = `${svc[lang]} (${state.selectedDate} • ${state.selectedTime})`;
+          serviceCleanName = svc[lang];
+          state.bookedServiceName = `${serviceCleanName} (${state.selectedDate} • ${state.selectedTime})`;
         }
       } else {
         depositAmt = 20;
         const pName = lang === 'es' ? (state.selectedPiercingNameEs || state.selectedPiercingName) : state.selectedPiercingName;
-        state.bookedServiceName = `${lang === 'es' ? 'Perforación' : 'Piercing'}: ${pName} (${state.selectedDate} • ${state.selectedTime})`;
+        serviceCleanName = `${lang === 'es' ? 'Perforación' : 'Piercing'}: ${pName}`;
+        state.bookedServiceName = `${serviceCleanName} (${state.selectedDate} • ${state.selectedTime})`;
       }
+
+      await logBookingRecord({
+        id: 'local-' + Date.now(),
+        client_name: clientNameInput || 'Client Booking',
+        booking_date: state.selectedDate,
+        time_slot: state.selectedTime,
+        service: serviceCleanName,
+        is_vip: isVipSlot,
+        deposit_amount: depositAmt,
+        created_at: new Date().toISOString()
+      });
 
       // Keep depositPaid FALSE until payment is confirmed and one-time unlock code is entered
       state.pendingBooking = true;
@@ -2621,9 +2699,19 @@
         return;
       }
 
+      const vipSmsLine = isVipSlot
+        ? (lang === 'es'
+            ? '\n• Horario VIP: Aplica cargo VIP adicional fuera de horario (a cotizar según la pieza)'
+            : '\n• VIP Slot: Additional after-hours VIP fee applies (to be quoted based on piece)')
+        : '';
+
+      const nameSmsLine = clientNameInput
+        ? (lang === 'es' ? `\n• Cliente: ${clientNameInput}` : `\n• Client: ${clientNameInput}`)
+        : '';
+
       const smsText = lang === 'es'
-        ? `Qué lo qué Ta2flak, quiero reservar y enviar mi depósito de $${depositAmt}:\n• Servicio: ${state.bookedServiceName}\n• Zona: Throggs Neck (10465)\nEnvíame el enlace de pago para desbloquear la dirección.`
-        : `Yo Ta2flak, I want to lock in my slot and pay the $${depositAmt} deposit:\n• Session: ${state.bookedServiceName}\n• Studio: Throggs Neck (10465)\nSend me the deposit link so I can unlock the studio address.`;
+        ? `Qué lo qué Ta2flak, quiero reservar y enviar mi depósito de $${depositAmt}:${nameSmsLine}\n• Servicio: ${state.bookedServiceName}${vipSmsLine}\n• Zona: Throggs Neck (10465)\nEnvíame el enlace de pago para desbloquear la dirección.`
+        : `Yo Ta2flak, I want to lock in my slot and pay the $${depositAmt} deposit:${nameSmsLine}\n• Session: ${state.bookedServiceName}${vipSmsLine}\n• Studio: Throggs Neck (10465)\nSend me the deposit link so I can unlock the studio address.`;
 
       showToast(lang === 'es' ? 'Solicitud lista — envía el depósito para desbloquear dirección' : 'Slot requested — send deposit to unlock studio address');
       openStudioSMS(smsText);
@@ -2779,7 +2867,7 @@
     }
 
     // =========================================================================
-    // 8. BILINGUAL RECEIPT-GATED ROLL THE DICE + ADMIN GENERATORS
+    // 8. BILINGUAL RECEIPT-GATED ROLL THE DICE + ADMIN GENERATORS + BOOKINGS
     // =========================================================================
     const DICE_DEALS = [
       {
@@ -2851,11 +2939,94 @@
         document.getElementById("admin-pin-gate").style.display = "none";
         document.getElementById("admin-unlocked-content").style.display = "block";
         loadRecentDepositCodes();
+        loadAdminBookings();
         loadAdminReviews();
         loadRecentDiceCodes();
       } else {
         alert("Wrong PIN");
       }
+    }
+
+    function formatBookingMinutes(mins) {
+      if (typeof mins !== 'number' || isNaN(mins)) return '';
+      const h24 = Math.floor(mins / 60);
+      const m = String(mins % 60).padStart(2, '0');
+      const suffix = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${m} ${suffix}`;
+    }
+
+    async function loadAdminBookings() {
+      const list = document.getElementById('admin-bookings-list');
+      if (!list) return;
+
+      list.innerHTML = '<p style="color:#aaa;font-size:12px;margin:0;">Loading bookings...</p>';
+
+      let rows = [];
+      let sourceType = 'local';
+
+      if (supabaseClient) {
+        const { data, error } = await supabaseClient
+          .from('bookings')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(30);
+
+        if (!error && Array.isArray(data)) {
+          rows = data;
+          sourceType = 'supabase';
+        } else {
+          rows = getLocalBookings();
+        }
+      } else {
+        rows = getLocalBookings();
+      }
+
+      if (!rows || rows.length === 0) {
+        list.innerHTML = '<p style="color:#888;font-size:12px;margin:0;">No upcoming bookings on file yet.</p>';
+        return;
+      }
+
+      list.innerHTML = rows.map(b => {
+        const clientName = b.client_name || b.name || b.customer_name || 'Client Booking';
+        const dateStr = b.booking_date || b.date || '';
+        const timeStr = b.time_slot || b.time || (b.start_minutes != null ? `${formatBookingMinutes(b.start_minutes)}${b.end_minutes ? ' – ' + formatBookingMinutes(b.end_minutes) : ''}` : '');
+        const serviceStr = b.service || b.tattoo_style || b.notes || 'Studio Session';
+        const phoneStr = b.phone || b.client_phone || '';
+        const isVip = b.is_vip || String(timeStr).toUpperCase().includes('VIP');
+
+        return `
+          <div style="border:1px solid #333;border-radius:10px;padding:10px;margin-bottom:8px;background:#161616;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;color:#fff;font-size:13px;">
+                ${escapeHtml(clientName)}
+                ${isVip ? '<span style="background:#dc2626;color:#fff;font-size:9px;padding:1px 5px;border-radius:4px;margin-left:4px;">VIP</span>' : ''}
+              </div>
+              <div style="color:#fca5a5;font-size:11px;margin-top:2px;">${escapeHtml(dateStr)}${timeStr ? ' • ' + escapeHtml(timeStr) : ''}</div>
+              <div style="color:#ccc;font-size:11px;margin-top:2px;">${escapeHtml(serviceStr)}${phoneStr ? ' • ' + escapeHtml(phoneStr) : ''}</div>
+            </div>
+            <button type="button" onclick="cancelAdminBooking('${escapeHtml(String(b.id))}', '${sourceType}')" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:7px 10px;font-weight:700;font-size:11px;cursor:pointer;shrink:0;">
+              Cancel
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function cancelAdminBooking(id, sourceType) {
+      if (!confirm('Cancel this booking and free up the time slot?')) return;
+
+      if (sourceType === 'supabase' && supabaseClient) {
+        const { error } = await supabaseClient.from('bookings').delete().eq('id', id);
+        if (error) {
+          alert('Could not cancel booking: ' + error.message);
+          return;
+        }
+      } else {
+        const updated = getLocalBookings().filter(b => String(b.id) !== String(id));
+        saveLocalBookings(updated);
+      }
+      loadAdminBookings();
     }
 
     function buildDepositUnlockSMS(code) {
@@ -3189,6 +3360,13 @@
           : 'e.g. Chicano script "Bronx" with a fine-line rose and clock on my inner forearm...';
       }
 
+      const bookingNameBox = document.getElementById('bookingClientName');
+      if (bookingNameBox) {
+        bookingNameBox.placeholder = lang === 'es'
+          ? 'Tu Nombre o Instagram @ (Opcional)'
+          : 'Your Name or IG Handle (Optional)';
+      }
+
       const revNameBox = document.getElementById('tf-rev-name');
       if (revNameBox) {
         revNameBox.placeholder = lang === 'es' ? 'Tu Nombre o Usuario de IG' : 'Your Name or IG Handle';
@@ -3358,6 +3536,27 @@
           return `<button onclick="selectTime('${t}')" class="${btnClass}">${t}</button>`;
         })
         .join('');
+
+      // Update VIP Evening Fee Notice (Variable Fee — No Dollar Amount)
+      const vipSelected = isVipTimeSlot(state.selectedTime);
+      const vipNoticeEl = document.getElementById('vip-fee-notice');
+      const vipTagEl = document.getElementById('selectedVipTag');
+      if (vipNoticeEl) {
+        vipNoticeEl.className = vipSelected
+          ? 'p-2.5 rounded-xl border-2 border-red-600 bg-red-600 text-white text-[11px] leading-snug shadow-sm transition'
+          : 'p-2.5 rounded-xl border border-red-300 bg-red-50/90 text-red-900 text-[11px] leading-snug transition';
+        vipNoticeEl.innerHTML = vipSelected
+          ? (lang === 'es'
+              ? '<strong>Horario VIP Seleccionado:</strong> Aplica un <strong>cargo VIP adicional</strong> fuera de horario (cotizado según tu tatuaje o perforación).'
+              : '<strong>VIP Slot Selected:</strong> An additional <strong>after-hours VIP fee</strong> applies (quoted based on your tattoo or piercing).')
+          : (lang === 'es'
+              ? '<strong>Horarios VIP (7:00 PM – 10:00 PM):</strong> Las sesiones privadas fuera de horario incluyen un <strong>cargo VIP adicional</strong> (cotizado según tu tatuaje o perforación).'
+              : '<strong>VIP Evening Slots (7:00 PM – 10:00 PM):</strong> Private after-hours sessions include an additional <strong>VIP fee</strong> (quoted based on your tattoo or piercing).');
+      }
+      if (vipTagEl) {
+        vipTagEl.textContent = lang === 'es' ? '+CARGO VIP' : '+VIP FEE';
+        vipTagEl.classList.toggle('hidden', !vipSelected);
+      }
 
       // Studio Pass state (Strict one-time deposit-confirmed gate)
       const badge = document.getElementById('passStatusBadge');
